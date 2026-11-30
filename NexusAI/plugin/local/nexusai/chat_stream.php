@@ -233,6 +233,12 @@ $curl->post($streamurl, $body);
 // A response without a body never reaches the callback (e.g. a 502 from a proxy in front).
 $finalstatus = $httpstatus ?? (int) ($curl->get_info()['http_code'] ?? 0);
 
+// The moderation rejected the question: it must not stay in the conversation (DEF-11).
+$rejection = \local_nexusai\local\moderation::rejection($finalstatus, (array) $curl->getResponse());
+if ($rejection !== null) {
+    $turn->reject($rejection);
+}
+
 if ($relay->ended()) {
     // The backend already closed the stream with `done` (answer stored) or with its own
     // `error`: nothing to add, even if the connection dropped right after.

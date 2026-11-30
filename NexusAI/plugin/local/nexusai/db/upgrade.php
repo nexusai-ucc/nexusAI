@@ -419,5 +419,21 @@ function xmldb_local_nexusai_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112500, 'local', 'nexusai');
     }
 
+    if ($oldversion < 2026113000) {
+        // Count of chat questions blocked by the moderation (DEF-11): course and day only.
+        $table = new xmldb_table('local_nexusai_mod_blocks');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('timeday', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('courseid', XMLDB_KEY_FOREIGN, ['courseid'], 'course', ['id']);
+        $table->add_index('courseid-timeday', XMLDB_INDEX_NOTUNIQUE, ['courseid', 'timeday']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        upgrade_plugin_savepoint(true, 2026113000, 'local', 'nexusai');
+    }
+
     return true;
 }

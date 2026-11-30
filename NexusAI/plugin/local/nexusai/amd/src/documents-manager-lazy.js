@@ -1616,7 +1616,8 @@ const MOCK_ANALYTICS_DASHBOARD = {
     total_rated: 41,
     useful_pct: 82.9
   },
-  topics_consulted: 9
+  topics_consulted: 9,
+  blocked_messages: 2
 };
 
 /**
@@ -1627,7 +1628,7 @@ const MOCK_ANALYTICS_DASHBOARD = {
  * @param {number} [days] Time window (default 30).
  * @returns {Promise<{course_id:number, period_days:number, top_queries:Array,
  *   daily_message_counts:Array, quiz_score_distribution:Object, gaps_ratio:Object,
- *   topics_consulted:number}>}
+ *   topics_consulted:number, blocked_messages:number}>}
  */
 async function getAnalyticsDashboard(courseId, days = 30) {
   const fetchMany = await getMoodleAjax();
@@ -2386,15 +2387,15 @@ const IconEyeOff = ({
 // ── Lock (a secret stored encrypted) ───────────────────────────────────────
 const IconLock = ({
   size = 14
-}) => /*#__PURE__*/_jsxs("svg", {
+}) => /*#__PURE__*/(0,jsx_runtime.jsxs)("svg", {
   ...baseProps(size),
-  children: [/*#__PURE__*/_jsx("rect", {
+  children: [/*#__PURE__*/(0,jsx_runtime.jsx)("rect", {
     x: "4",
     y: "11",
     width: "16",
     height: "10",
     rx: "2"
-  }), /*#__PURE__*/_jsx("path", {
+  }), /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
     d: "M8 11V7a4 4 0 0 1 8 0v4"
   })]
 });
@@ -4839,6 +4840,7 @@ function AnalyticsDashboardPanel({
     contentGaps: "Vacíos de contenido",
     questionsAsked: "Preguntas al asistente",
     topicsConsulted: "Temas consultados",
+    blockedMessages: "Mensajes bloqueados",
     usefulAnswers: "Respuestas útiles",
     votes: n => ` (${n} votos)`,
     contentHealth: "Salud del contenido",
@@ -4870,6 +4872,7 @@ function AnalyticsDashboardPanel({
     contentGaps: "Content gaps",
     questionsAsked: "Questions to the assistant",
     topicsConsulted: "Topics consulted",
+    blockedMessages: "Blocked messages",
     usefulAnswers: "Helpful answers",
     votes: n => ` (${n} votes)`,
     contentHealth: "Content health",
@@ -4927,13 +4930,15 @@ function AnalyticsDashboardPanel({
     useful_pct: 0
   };
   const topicsConsulted = data?.topics_consulted || 0;
+  // DEF-11 (#722): only how many, never the text or who wrote them.
+  const blockedMessages = data?.blocked_messages || 0;
   const maxDaily = Math.max(1, ...dailyCounts.map(d => d.message_count));
   const maxBucket = Math.max(1, ...quizDist.buckets.map(b => b.count));
   const totalGapsBase = gapsRatio.gaps_detected + gapsRatio.questions_answered;
   const ratioPct = Math.round((gapsRatio.ratio || 0) * 100);
   const ratioLevel = ratioPct >= 30 ? "high" : ratioPct >= 15 ? "mid" : "low";
   const healthPct = 100 - ratioPct;
-  const isEmpty = !loading && !error && topQueries.length === 0 && dailyCounts.every(d => d.message_count === 0) && quizDist.total_attempts === 0 && totalGapsBase === 0 && feedbackRatio.total_rated === 0;
+  const isEmpty = !loading && !error && topQueries.length === 0 && dailyCounts.every(d => d.message_count === 0) && quizDist.total_attempts === 0 && totalGapsBase === 0 && feedbackRatio.total_rated === 0 && blockedMessages === 0;
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
     className: "nexusai-analytics",
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)("p", {
@@ -5036,6 +5041,17 @@ function AnalyticsDashboardPanel({
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "nexusai-analytics__stat-label",
             children: L.topicsConsulted
+          })]
+        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: "nexusai-analytics__stat-card",
+          children: [/*#__PURE__*/(0,jsx_runtime.jsx)(IconLock, {
+            size: 16
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+            className: "nexusai-analytics__stat-value",
+            children: blockedMessages
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+            className: "nexusai-analytics__stat-label",
+            children: L.blockedMessages
           })]
         }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
           className: "nexusai-analytics__stat-card",

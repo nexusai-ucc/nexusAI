@@ -107,6 +107,35 @@ describe("AnalyticsDashboardPanel — empty state", () => {
     });
 });
 
+describe("AnalyticsDashboardPanel — blocked messages (DEF-11)", () => {
+    const blockedCard = async (label) => (await screen.findByText(label)).parentElement;
+
+    it.each([["es", "Mensajes bloqueados"], ["en", "Blocked messages"]])("shows how many were blocked (%s)", async (lang, label) => {
+        getAnalyticsDashboard.mockResolvedValue({ ...FULL_DATA, blocked_messages: 7 });
+
+        render(<AnalyticsDashboardPanel courseId={3} lang={lang} />);
+
+        expect(await blockedCard(label)).toHaveTextContent(`7${label}`);
+    });
+
+    it("shows 0 when the response has no count", async () => {
+        getAnalyticsDashboard.mockResolvedValue(FULL_DATA);
+
+        render(<AnalyticsDashboardPanel courseId={3} />);
+
+        expect(await blockedCard("Mensajes bloqueados")).toHaveTextContent("0Mensajes bloqueados");
+    });
+
+    it("does NOT show the empty state when there are only blocked messages", async () => {
+        getAnalyticsDashboard.mockResolvedValue({ ...EMPTY_DATA, blocked_messages: 1 });
+
+        render(<AnalyticsDashboardPanel courseId={3} />);
+
+        expect(await blockedCard("Mensajes bloqueados")).toHaveTextContent("1Mensajes bloqueados");
+        expect(screen.queryByText(/Todavía no hay actividad suficiente/)).not.toBeInTheDocument();
+    });
+});
+
 describe("AnalyticsDashboardPanel — with data", () => {
     it("renders the stat cards, including the ASIST-01 feedback-ratio card", async () => {
         getAnalyticsDashboard.mockResolvedValue(FULL_DATA);
