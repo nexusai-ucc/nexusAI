@@ -135,7 +135,8 @@ class provider implements
         $tables = [
             'local_nexusai_course' => ['usermodified', 'timemodified'],
             'local_nexusai_chat_sessions' => ['userid', 'courseid', 'courseids', 'timecreated'],
-            'local_nexusai_messages' => ['role', 'content', 'tokensprompt', 'tokenscompletion', 'timecreated'],
+            'local_nexusai_messages' => ['role', 'content', 'standalone', 'category', 'followup', 'topicid', 'tokensprompt',
+                'tokenscompletion', 'timecreated'],
             'local_nexusai_interactions' => ['userid', 'courseid', 'questionchars', 'tokensprompt', 'tokenscompletion',
                 'latencyms', 'timecreated'],
             'local_nexusai_msg_feedback' => ['userid', 'ishelpful', 'comment', 'timecreated'],
@@ -390,9 +391,18 @@ class provider implements
             foreach ($rows as $row) {
                 $item = self::pick($row, $fields);
                 if ($table === 'local_nexusai_chat_sessions') {
+                    $messages = $DB->get_records_sql(
+                        'SELECT m.*, t.name AS topic
+                           FROM {local_nexusai_messages} m
+                      LEFT JOIN {local_nexusai_topics} t ON t.id = m.topicid
+                          WHERE m.sessionid = :sessionid
+                       ORDER BY m.timecreated, m.id',
+                        ['sessionid' => $row->id]
+                    );
                     $item['messages'] = array_values(array_map(
-                        static fn($m) => self::pick($m, ['role', 'content', 'tokensprompt', 'tokenscompletion', 'timecreated']),
-                        $DB->get_records('local_nexusai_messages', ['sessionid' => $row->id], 'timecreated, id')
+                        static fn($m) => self::pick($m, ['role', 'content', 'standalone', 'category', 'followup', 'topic',
+                            'tokensprompt', 'tokenscompletion', 'timecreated']),
+                        $messages
                     ));
                 }
                 $out[] = $item;

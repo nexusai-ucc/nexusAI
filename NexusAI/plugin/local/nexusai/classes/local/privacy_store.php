@@ -43,9 +43,11 @@ class privacy_store {
     public static function export(int $userid, int $courseid): array {
         global $DB;
         $messages = $DB->get_records_sql(
-            "SELECT m.id, s.uuid AS sessionuuid, m.role, m.content, m.timecreated
+            "SELECT m.id, s.uuid AS sessionuuid, m.role, m.content, m.standalone, m.category, m.followup,
+                    t.name AS topic, m.timecreated
                FROM {local_nexusai_messages} m
                JOIN {local_nexusai_chat_sessions} s ON s.id = m.sessionid
+          LEFT JOIN {local_nexusai_topics} t ON t.id = m.topicid
               WHERE s.userid = :userid AND s.courseid = :courseid
            ORDER BY m.timecreated, m.id",
             ['userid' => $userid, 'courseid' => $courseid]
@@ -67,6 +69,10 @@ class privacy_store {
                 'session_id' => $m->sessionuuid,
                 'role' => $m->role,
                 'content' => $m->content,
+                'standalone' => $m->standalone,
+                'category' => $m->category,
+                'followup' => $m->followup,
+                'topic' => $m->topic,
                 'created_at' => store_util::iso((int) $m->timecreated),
             ], $messages)),
             'quiz_attempts' => array_values(array_map(static fn($a) => [

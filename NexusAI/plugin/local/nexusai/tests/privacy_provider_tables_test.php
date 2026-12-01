@@ -55,7 +55,8 @@ final class privacy_provider_tables_test extends \core_privacy\tests\provider_te
         $ids['session'] = $DB->insert_record('local_nexusai_chat_sessions', ['uuid' => $uuid(), 'userid' => $userid,
             'courseid' => $courseid, 'multicourse' => 0, 'timecreated' => $now, 'timemodified' => $now]);
         $ids['question'] = $DB->insert_record('local_nexusai_messages', ['uuid' => $uuid(), 'sessionid' => $ids['session'],
-            'role' => 'user', 'content' => "pregunta $tag", 'timecreated' => $now]);
+            'role' => 'user', 'content' => "pregunta $tag", 'standalone' => "completa $tag", 'category' => 'academic',
+            'followup' => 'clarification', 'topicid' => $this->topic($courseid), 'timecreated' => $now]);
         $ids['answer'] = $DB->insert_record('local_nexusai_messages', ['uuid' => $uuid(), 'sessionid' => $ids['session'],
             'role' => 'assistant', 'content' => "respuesta $tag", 'tokensprompt' => 10, 'tokenscompletion' => 5,
             'timecreated' => $now]);
@@ -95,6 +96,20 @@ final class privacy_provider_tables_test extends \core_privacy\tests\provider_te
         $ids['exam'] = $DB->insert_record('local_nexusai_exams', ['uuid' => $uuid(), 'courseid' => $courseid,
             'userid' => $userid, 'params' => '{}', 'timecreated' => $now]);
         return $ids;
+    }
+
+    /**
+     * The topic every test question of a course is about.
+     *
+     * @param int $courseid Course ID.
+     * @return int Topic ID.
+     */
+    private function topic(int $courseid): int {
+        global $DB;
+        $conditions = ['courseid' => $courseid, 'namehash' => 'topic'];
+        return (int) ($DB->get_field('local_nexusai_topics', 'id', $conditions)
+            ?: $DB->insert_record('local_nexusai_topics', $conditions + ['uuid' => \core\uuid::generate(),
+                'name' => 'Derivadas', 'timecreated' => time()]));
     }
 
     /**
@@ -184,6 +199,10 @@ final class privacy_provider_tables_test extends \core_privacy\tests\provider_te
         $this->assertCount(1, $sessions->items);
         $contents = array_column($sessions->items[0]['messages'], 'content');
         $this->assertSame(['pregunta mio', 'respuesta mio'], $contents);
+        $question = (array) $sessions->items[0]['messages'][0];
+        $this->assertSame('completa mio', $question['standalone']);
+        $this->assertSame('clarification', $question['followup']);
+        $this->assertSame('Derivadas', $question['topic']);
 
         $gaps = writer::with_context($context)->get_data(
             [$root, get_string('privacy:metadata:local_nexusai_gaps', 'local_nexusai')]

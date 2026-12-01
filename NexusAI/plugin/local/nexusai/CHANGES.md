@@ -19,6 +19,30 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   period. The new table `local_nexusai_mod_blocks` keeps only the course and
   the day of each one: no user, text or time. Moderation failures are not
   counted.
+- Added: the chat understands messages that depend on the conversation, such as
+  "explain it better". With the backend updated, it searches the course
+  material with a version of the question that makes sense by itself. The
+  student still sees their own message. "Unanswered" shows that version too.
+- Changed: "Frequent" no longer changes when it is reloaded. A new scheduled
+  task (`classify_messages`, every 15 minutes) classifies each question once,
+  with its conversation and the start of its answer, and Moodle stores its
+  topic and kind. It also classifies the questions of the last year. The panel
+  shows how many questions of each topic ask for a new explanation, how many
+  messages have no topic and how many are not classified yet. These calls are
+  recorded as the system's and do not count towards anyone's token limit. Each
+  run makes up to 60 requests in the whole site.
+- Changed: when a student deletes a conversation, "Unanswered" goes back to
+  what they wrote, without anything taken from the conversation. The student's
+  own data export includes the new fields.
+- Changed: "Most frequent questions" leaves out inappropriate messages and uses
+  the version of a question that makes sense by itself.
+- Requires the backend's `POST /api/v1/analytics/classify-messages`: update the
+  backend before the plugin.
+- Database: new table `local_nexusai_topics` and new fields `standalone`,
+  `category`, `followup`, `topicid` and `classifyattempts` in
+  `local_nexusai_messages` (with an index on `role` and `category`), and new
+  field `messageid` in `local_nexusai_gaps`. They are covered by the
+  privacy API or the course deletion.
 
 ## [0.21.0] — 2026-11-25
 

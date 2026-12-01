@@ -148,7 +148,7 @@ class sse_relay {
                 $this->ended = true;
                 $payload['assistant_message_id'] = $message->uuid;
                 // What the frontend does not need stays on the server.
-                unset($payload['usage'], $payload['gap']);
+                unset($payload['usage'], $payload['gap'], $payload['standalone_question']);
                 break;
         }
         $this->emit('data: ' . json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));

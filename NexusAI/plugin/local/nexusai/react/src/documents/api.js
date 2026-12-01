@@ -492,6 +492,7 @@ const MOCK_FAQ_TOPICS = {
         {
             topic: "Midterm dates and format",
             count: 6,
+            clarifications: 2,
             example_questions: [
                 "which topics are in the midterm?",
                 "is the midterm open book?",
@@ -500,6 +501,7 @@ const MOCK_FAQ_TOPICS = {
         {
             topic: "Determinants and matrices",
             count: 5,
+            clarifications: 1,
             example_questions: [
                 "how do you compute the determinant of a 4x4 matrix?",
             ],
@@ -507,15 +509,23 @@ const MOCK_FAQ_TOPICS = {
         {
             topic: "Chain rule",
             count: 3,
+            clarifications: 1,
             example_questions: [
                 "what is the chain rule for partial derivatives?",
             ],
         },
     ],
+    pending: 2,
+    offtopic: 1,
+    conversation: 4,
+    inappropriate: 0,
+    unclear: 1,
+    nocontext: 1,
 };
 
 /**
- * Students' most frequent questions, grouped by topic (DOC-D02).
+ * Students' questions grouped by topic, and how many have no topic or are not
+ * classified yet (DOC-D02, ASIST-07).
  *
  * @param {number} courseId
  * @param {number} [days] Time window (default 30).
