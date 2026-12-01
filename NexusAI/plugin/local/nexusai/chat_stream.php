@@ -254,10 +254,15 @@ if ($curl->get_errno() || ($finalstatus >= 200 && $finalstatus < 300) || $errorb
     ], JSON_UNESCAPED_UNICODE) . "\n\n";
     @flush();
 } else {
-    echo "data: " . json_encode([
+    $event = [
         'type'   => 'error',
         'detail' => \local_nexusai\external\backend_client::extract_stream_error_detail($errorbuffer, $finalstatus),
-    ]) . "\n\n";
+    ];
+    if ($rejection !== null) {
+        // The widget shows the reason as is, and offers no retry for a blocked question.
+        $event['code'] = $rejection;
+    }
+    echo "data: " . json_encode($event) . "\n\n";
     @flush();
 }
 
