@@ -43,6 +43,9 @@ class message_classifier {
     /** @var int Questions of one course classified in one run. */
     const MAX_PER_COURSE = 100;
 
+    /** @var int Requests in a row that may fail before a course is left for the next run. */
+    const MAX_FAILURES = 4;
+
     /** @var int Times a question is sent before it is left as unclear. */
     const MAX_ATTEMPTS = 3;
 
@@ -94,57 +97,66 @@ class message_classifier {
     /**
      * Classifies the pending questions of a course, up to MAX_PER_COURSE.
      *
-     * A question the backend returns no valid result for is sent again by itself, so it
-     * cannot spoil a whole batch; after MAX_ATTEMPTS it is left as unclear. A failed
-     * request is not an attempt: it says nothing about the questions.
+     * A question the backend returns no valid result for is sent again by itself in the
+     * next run; after MAX_ATTEMPTS it is left as unclear.
+     *
+     * A failed request may be an outage or one question the AI provider always rejects. A
+     * failed batch is sent again question by question. A question that fails alone counts
+     * an attempt only if another request of this run worked, which shows it was not an
+     * outage. After MAX_FAILURES in a row the rest waits for the next run. New questions go
+     * in random order, so the same ones do not fail first every time.
      *
      * @param int $courseid Course.
      * @param backend_client $client Backend client, with the system role.
+     * @param int $requests Requests left for this run; reduced with each one.
      * @return int Questions classified.
-     * @throws \moodle_exception If the backend fails. What was already classified stays.
+     * @throws \moodle_exception If the backend is down. What was already classified stays.
      */
-    public static function classify_course(int $courseid, backend_client $client): int {
-        global $DB;
+    public static function classify_course(
+        int $courseid,
+        backend_client $client,
+        int &$requests = PHP_INT_MAX
+    ): int {
         $context = \context_course::instance($courseid, IGNORE_MISSING);
         if (!$context) {
             return 0;
         }
         $coursename = format_string(get_course($courseid)->fullname, true, ['context' => $context, 'escape' => false]);
 
-        $rows = array_values($DB->get_records_sql(
-            'SELECT DISTINCT m.id, m.classifyattempts ' . self::PENDING_SQL . ' AND i.courseid = :courseid
-           ORDER BY m.classifyattempts, m.id',
-            ['role' => 'user', 'since' => time() - self::MAX_DAYS * DAYSECS, 'courseid' => $courseid],
-            0,
-            self::MAX_PER_COURSE
-        ));
-        $new = [];
-        $batches = [];
-        foreach ($rows as $row) {
-            if ((int) $row->classifyattempts === 0) {
-                $new[] = (int) $row->id;
-            } else {
-                $batches[] = [(int) $row->id];
-            }
-        }
-        $batches = array_merge(array_chunk($new, self::BATCH_SIZE), $batches);
-
+        $queue = self::pending_batches($courseid);
         $classified = 0;
-        foreach ($batches as $ids) {
-            $messages = [];
-            foreach ($DB->get_records_list('local_nexusai_messages', 'id', $ids, 'id') as $message) {
-                $item = self::with_context($message);
-                if ($item !== null) {
-                    $messages[] = $item;
-                } else {
-                    self::store((int) $message->id, 'unclear', 'none', null);
-                }
-            }
+        $worked = false;
+        $failures = 0;
+        $suspects = [];
+        // Failed since the last request that worked: they may be an outage.
+        $recent = [];
+        while ($queue && $requests > 0) {
+            $ids = array_shift($queue);
+            $messages = self::load_messages($ids);
             if (!$messages) {
                 continue;
             }
             $topics = self::topics($courseid);
-            $response = $client->classify_messages($courseid, $coursename, $topics, $messages);
+            $requests--;
+            try {
+                $response = $client->classify_messages($courseid, $coursename, $topics, $messages);
+            } catch (\moodle_exception $e) {
+                if ($e->errorcode === 'errorbackendunreachable' || ++$failures >= self::MAX_FAILURES) {
+                    self::count_attempts($suspects);
+                    throw $e;
+                }
+                if (count($messages) > 1) {
+                    $queue = array_merge(array_chunk(array_column($messages, 'id'), 1), $queue);
+                } else {
+                    $recent[] = $messages[0]['id'];
+                }
+                $lasterror = $e;
+                continue;
+            }
+            $worked = true;
+            $failures = 0;
+            $suspects = array_merge($suspects, $recent);
+            $recent = [];
             $classified += self::store_results(
                 $courseid,
                 array_column($messages, 'id'),
@@ -152,7 +164,60 @@ class message_classifier {
                 is_array($response['results'] ?? null) ? $response['results'] : []
             );
         }
+        if (!$worked && isset($lasterror)) {
+            throw $lasterror;
+        }
+        self::count_attempts(array_merge($suspects, $recent));
         return $classified;
+    }
+
+    /**
+     * The pending questions of a course: first the new ones in batches, then the
+     * ones already tried, one by one.
+     *
+     * @param int $courseid Course.
+     * @return int[][] Message ids.
+     */
+    private static function pending_batches(int $courseid): array {
+        global $DB;
+        $rows = $DB->get_records_sql(
+            'SELECT DISTINCT m.id, m.classifyattempts ' . self::PENDING_SQL . ' AND i.courseid = :courseid
+           ORDER BY m.classifyattempts, m.id',
+            ['role' => 'user', 'since' => time() - self::MAX_DAYS * DAYSECS, 'courseid' => $courseid],
+            0,
+            self::MAX_PER_COURSE
+        );
+        $new = [];
+        $tried = [];
+        foreach ($rows as $row) {
+            if ((int) $row->classifyattempts === 0) {
+                $new[] = (int) $row->id;
+            } else {
+                $tried[] = (int) $row->id;
+            }
+        }
+        shuffle($new);
+        return array_merge(array_chunk($new, self::BATCH_SIZE), array_chunk($tried, 1));
+    }
+
+    /**
+     * Questions with their context. The ones without text are left as unclear.
+     *
+     * @param int[] $ids Message ids.
+     * @return array[] In the backend's format.
+     */
+    private static function load_messages(array $ids): array {
+        global $DB;
+        $messages = [];
+        foreach ($DB->get_records_list('local_nexusai_messages', 'id', $ids, 'id') as $message) {
+            $item = self::with_context($message);
+            if ($item !== null) {
+                $messages[] = $item;
+            } else {
+                self::store((int) $message->id, 'unclear', 'none', null);
+            }
+        }
+        return $messages;
     }
 
     /**
@@ -163,7 +228,7 @@ class message_classifier {
         global $DB;
         $DB->delete_records_select(
             'local_nexusai_topics',
-            'id NOT IN (SELECT m.topicid FROM {local_nexusai_messages} m WHERE m.topicid IS NOT NULL)'
+            'NOT EXISTS (SELECT 1 FROM {local_nexusai_messages} m WHERE m.topicid = {local_nexusai_topics}.id)'
         );
     }
 
@@ -293,14 +358,24 @@ class message_classifier {
             $classified++;
         }
 
-        foreach (array_keys($pending) as $id) {
+        self::count_attempts(array_keys($pending));
+        return $classified;
+    }
+
+    /**
+     * Counts an attempt for each question, and leaves as unclear the ones with no attempts left.
+     *
+     * @param int[] $ids Message ids.
+     */
+    private static function count_attempts(array $ids): void {
+        global $DB;
+        foreach ($ids as $id) {
             $attempts = 1 + (int) $DB->get_field('local_nexusai_messages', 'classifyattempts', ['id' => $id]);
             $DB->set_field('local_nexusai_messages', 'classifyattempts', $attempts, ['id' => $id]);
             if ($attempts >= self::MAX_ATTEMPTS) {
                 self::store($id, 'unclear', 'none', null);
             }
         }
-        return $classified;
     }
 
     /**

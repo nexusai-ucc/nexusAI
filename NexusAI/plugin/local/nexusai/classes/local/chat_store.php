@@ -272,12 +272,43 @@ class chat_store {
         $messageids = $DB->get_fieldset_select('local_nexusai_messages', 'id', "sessionid $sessql", $sesparams);
         if ($messageids) {
             [$msgsql, $msgparams] = $DB->get_in_or_equal($messageids, SQL_PARAMS_NAMED, 'm');
+            self::forget_standalone($msgsql, $msgparams);
             $DB->set_field_select('local_nexusai_interactions', 'messageid', null, "messageid $msgsql", $msgparams);
             $DB->set_field_select('local_nexusai_msg_feedback', 'messageid', null, "messageid $msgsql", $msgparams);
             $DB->delete_records_select('local_nexusai_messages', "id $msgsql", $msgparams);
         }
         $DB->delete_records_select('local_nexusai_chat_sessions', "id $sessql", $sesparams);
         return count($messageids);
+    }
+
+    /**
+     * Puts back what the student wrote in the unanswered questions of messages about to be deleted.
+     *
+     * Unanswered questions outlive their conversation, but a standalone question can repeat
+     * something said earlier in it. The embedding goes too: it comes from that text.
+     *
+     * @param string $msgsql Condition on the message id, as get_in_or_equal() returns it.
+     * @param array $msgparams Its parameters.
+     */
+    private static function forget_standalone(string $msgsql, array $msgparams): void {
+        global $DB;
+        $gaps = $DB->get_records_sql(
+            "SELECT g.id, m.content
+               FROM {local_nexusai_gaps} g
+               JOIN {local_nexusai_messages} m ON m.id = g.messageid
+              WHERE g.messageid $msgsql",
+            $msgparams
+        );
+        foreach ($gaps as $gap) {
+            $text = \core_text::substr(trim($gap->content), 0, 2000);
+            $DB->update_record('local_nexusai_gaps', (object) [
+                'id' => $gap->id,
+                'question' => $text,
+                'questionhash' => store_util::question_hash($text),
+                'embedding' => null,
+                'messageid' => null,
+            ]);
+        }
     }
 
     /**
@@ -366,9 +397,16 @@ class chat_store {
      * @param int $userid User.
      * @param string $question Question text.
      * @param array $gap Gap signal the backend returned (DATA-04).
+     * @param int|null $messageid Question message, when the text is its standalone version (see forget_standalone()).
      * @return bool Whether a gap was saved.
      */
-    public static function record_gap(int $courseid, int $userid, string $question, array $gap): bool {
+    public static function record_gap(
+        int $courseid,
+        int $userid,
+        string $question,
+        array $gap,
+        ?int $messageid = null
+    ): bool {
         global $DB;
         if (empty($gap['is_gap'])) {
             return false;
@@ -383,6 +421,7 @@ class chat_store {
             'maxsimilarity' => isset($gap['max_similarity']) ? (float) $gap['max_similarity'] : null,
             'chunksretrieved' => (int) ($gap['chunks_retrieved'] ?? 0),
             'embedding' => !empty($gap['embedding']) && is_array($gap['embedding']) ? json_encode($gap['embedding']) : null,
+            'messageid' => $messageid,
             'timecreated' => time(),
         ]);
         return true;

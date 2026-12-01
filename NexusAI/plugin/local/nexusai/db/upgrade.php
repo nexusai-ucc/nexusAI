@@ -455,6 +455,23 @@ function xmldb_local_nexusai_upgrade($oldversion) {
             $dbman->add_key($table, new xmldb_key('topicid', XMLDB_KEY_FOREIGN, ['topicid'], 'local_nexusai_topics', ['id']));
         }
 
+        // To find the questions not classified yet without reading every message.
+        $index = new xmldb_index('role-category', XMLDB_INDEX_NOTUNIQUE, ['role', 'category']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_index($table, $index);
+        }
+
+        // To remove what came from a conversation from the unanswered questions when it is deleted.
+        $table = new xmldb_table('local_nexusai_gaps');
+        $field = new xmldb_field('messageid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'timestudentdismissed');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        $index = new xmldb_index('messageid', XMLDB_INDEX_NOTUNIQUE, ['messageid']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_key($table, new xmldb_key('messageid', XMLDB_KEY_FOREIGN, ['messageid'], 'local_nexusai_messages', ['id']));
+        }
+
         upgrade_plugin_savepoint(true, 2026120100, 'local', 'nexusai');
     }
 

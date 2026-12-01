@@ -34,8 +34,11 @@ use local_nexusai\local\message_classifier;
  * Classifies the pending questions of every course with NexusAI on.
  */
 class classify_messages extends \core\task\scheduled_task {
-    /** @var int Failed courses after which the backend is considered down. */
+    /** @var int Courses in a row that may fail before the rest waits for the next run. */
     const MAX_FAILURES = 3;
+
+    /** @var int Requests to the backend in one run, in the whole site (up to 10 questions each). */
+    const MAX_REQUESTS = 60;
 
     /**
      * Task's visible name in Site administration → Server → Scheduled tasks.
@@ -49,35 +52,54 @@ class classify_messages extends \core\task\scheduled_task {
     /**
      * Classifies each course; one that fails does not stop the others.
      *
-     * @throws \moodle_exception If any course failed, so the task shows as failed and runs again.
+     * Each run starts after the last course of the previous one, so no course is always
+     * left out. Failures are only logged: if the task failed, Moodle would wait longer and
+     * longer to run it again (up to a day), even after the backend was back.
      */
     public function execute(): void {
+        if (!course_guard::plugin_enabled()) {
+            return;
+        }
         message_classifier::delete_unused_topics();
-        if (!course_guard::plugin_enabled() || !course_guard::backend_configured()) {
+        if (!course_guard::backend_configured()) {
             return;
         }
 
         $client = new \local_nexusai\external\backend_client();
         $client->set_role('system');
+        $requests = self::MAX_REQUESTS;
         $failures = 0;
-        $lasterror = null;
-        foreach (message_classifier::pending_courses() as $courseid) {
+        foreach (self::in_turn(message_classifier::pending_courses()) as $courseid) {
             if (!course_guard::is_enabled($courseid)) {
                 continue;
             }
+            if ($requests <= 0 || $failures >= self::MAX_FAILURES) {
+                mtrace('[NexusAI] The remaining courses wait for the next run.');
+                break;
+            }
+            set_config('classify_lastcourse', $courseid, 'local_nexusai');
             try {
-                $classified = message_classifier::classify_course($courseid, $client);
+                $classified = message_classifier::classify_course($courseid, $client, $requests);
                 mtrace("[NexusAI] Course $courseid: $classified questions classified.");
-            } catch (\moodle_exception $e) {
+                $failures = 0;
+            } catch (\Throwable $e) {
                 mtrace("[NexusAI] Course $courseid: classification failed: " . $e->getMessage());
-                $lasterror = $e;
-                if (++$failures >= self::MAX_FAILURES) {
-                    break;
-                }
+                $failures++;
             }
         }
-        if ($lasterror !== null) {
-            throw $lasterror;
-        }
+    }
+
+    /**
+     * The courses, starting after the last one of the previous run.
+     *
+     * @param int[] $courseids Course ids, in order.
+     * @return int[]
+     */
+    private static function in_turn(array $courseids): array {
+        $last = (int) get_config('local_nexusai', 'classify_lastcourse');
+        return array_merge(
+            array_filter($courseids, static fn($id) => $id > $last),
+            array_filter($courseids, static fn($id) => $id <= $last)
+        );
     }
 }

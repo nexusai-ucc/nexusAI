@@ -63,6 +63,22 @@ class privacy_export extends external_api {
                     'session_id' => new external_value(PARAM_RAW, 'Chat session UUID'),
                     'role'       => new external_value(PARAM_ALPHA, 'user | assistant'),
                     'content'    => new external_value(PARAM_RAW, 'Message text'),
+                    'standalone' => new external_value(
+                        PARAM_RAW,
+                        'Question rewritten to be understood without its conversation',
+                        VALUE_OPTIONAL,
+                        null,
+                        NULL_ALLOWED
+                    ),
+                    'category'   => new external_value(PARAM_ALPHA, 'Kind of question', VALUE_OPTIONAL, null, NULL_ALLOWED),
+                    'followup'   => new external_value(
+                        PARAM_ALPHA,
+                        'none | followup | clarification',
+                        VALUE_OPTIONAL,
+                        null,
+                        NULL_ALLOWED
+                    ),
+                    'topic'      => new external_value(PARAM_RAW, 'Topic', VALUE_OPTIONAL, null, NULL_ALLOWED),
                     'created_at' => new external_value(PARAM_RAW, 'ISO 8601 timestamp'),
                 ])
             ),

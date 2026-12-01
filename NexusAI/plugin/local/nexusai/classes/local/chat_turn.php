@@ -184,7 +184,13 @@ class chat_turn {
         );
         chat_store::record_interaction($this->courseid, $this->userid, $this->question, $answer, $metrics, $endpoint);
         if (!$this->is_multicourse() && is_array($done['gap'] ?? null)) {
-            chat_store::record_gap($this->courseid, $this->userid, $standalone ?: $this->question->content, $done['gap']);
+            chat_store::record_gap(
+                $this->courseid,
+                $this->userid,
+                $standalone ?: $this->question->content,
+                $done['gap'],
+                $standalone !== '' ? (int) $this->question->id : null
+            );
         }
         if ($withusage && is_array($done['usage'] ?? null)) {
             usage_store::record_calls($this->userid, $this->courseid, $this->role(), $done['usage']);

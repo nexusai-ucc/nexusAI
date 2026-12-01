@@ -40,6 +40,8 @@ use local_nexusai\local\sse_relay;
  * @covers \local_nexusai\task\classify_messages
  * @covers \local_nexusai\local\course_analytics
  * @covers \local_nexusai\local\chat_turn
+ * @covers \local_nexusai\local\chat_store
+ * @covers \local_nexusai\local\privacy_store
  * @covers \local_nexusai\external\analytics_faq_topics
  */
 final class message_classifier_test extends \advanced_testcase {
@@ -307,6 +309,164 @@ final class message_classifier_test extends \advanced_testcase {
         }
         $this->assertNull($this->stored($turn)->category);
         $this->assertSame(0, (int) $this->stored($turn)->classifyattempts);
+    }
+
+    /**
+     * One question the provider always rejects does not stop the others, even in the only batch.
+     */
+    public function test_a_rejected_question_does_not_stop_the_others(): void {
+        $bad = $this->ask('RECHAZADA');
+        $good = [];
+        for ($i = 0; $i < message_classifier::BATCH_SIZE + 3; $i++) {
+            $good[] = $this->ask("pregunta $i");
+        }
+        $reply = static function (array $message): array {
+            if ($message['question'] === 'RECHAZADA') {
+                throw new \moodle_exception('errorbackend', 'local_nexusai');
+            }
+            return ['category' => 'conversation'];
+        };
+
+        $this->assertSame(count($good), $this->classify($reply));
+        foreach ($good as $turn) {
+            $this->assertSame('conversation', $this->stored($turn)->category);
+        }
+        $this->assertNull($this->stored($bad)->category);
+        $this->assertSame(1, (int) $this->stored($bad)->classifyattempts);
+
+        // By itself there is nothing to tell it from an outage; with another question there is.
+        for ($i = 0; $i < message_classifier::MAX_ATTEMPTS - 1; $i++) {
+            $this->ask("otra $i");
+            $this->classify($reply);
+        }
+        $this->assertSame('unclear', $this->stored($bad)->category);
+    }
+
+    /**
+     * An outage in the middle of a run counts no attempts, and the requests stop.
+     *
+     * @dataProvider outage_provider
+     * @param string $errorcode Error the client throws.
+     * @param int $requests Requests expected, the one that works included.
+     */
+    public function test_an_outage_midway_counts_no_attempts(string $errorcode, int $requests): void {
+        global $DB;
+        for ($i = 0; $i < 2 * message_classifier::BATCH_SIZE; $i++) {
+            $this->ask("pregunta $i");
+        }
+        try {
+            $this->classify(function () use ($errorcode): array {
+                if (count($this->requests) > 1) {
+                    throw new \moodle_exception($errorcode, 'local_nexusai');
+                }
+                return ['category' => 'conversation'];
+            });
+            $this->fail('The failure should reach the task.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame($errorcode, $e->errorcode);
+        }
+        $this->assertCount($requests, $this->requests);
+        $this->assertSame(0, $DB->count_records_select('local_nexusai_messages', 'classifyattempts > 0'));
+        $this->assertSame(
+            message_classifier::BATCH_SIZE,
+            $DB->count_records('local_nexusai_messages', ['category' => 'conversation'])
+        );
+    }
+
+    /**
+     * Cases of test_an_outage_midway_counts_no_attempts().
+     *
+     * @return array
+     */
+    public static function outage_provider(): array {
+        return [
+            'error response' => ['errorbackend', 1 + message_classifier::MAX_FAILURES],
+            'no connection' => ['errorbackendunreachable', 2],
+        ];
+    }
+
+    /**
+     * The requests of a run are limited.
+     */
+    public function test_requests_are_limited(): void {
+        for ($i = 0; $i < 2 * message_classifier::BATCH_SIZE; $i++) {
+            $this->ask("pregunta $i");
+        }
+        $requests = 1;
+        $client = $this->backend(fn() => ['category' => 'conversation']);
+        $classified = message_classifier::classify_course((int) $this->course->id, $client, $requests);
+
+        $this->assertSame(message_classifier::BATCH_SIZE, $classified);
+        $this->assertSame(0, $requests);
+    }
+
+    /**
+     * With the backend down the task ends without an error, so Moodle does not delay the next
+     * run, and it starts with the courses the last run did not reach.
+     */
+    public function test_task_does_not_fail_and_takes_turns(): void {
+        global $DB;
+        set_config('api_endpoint', 'http://127.0.0.1:9', 'local_nexusai');
+        set_config('api_key', 'test-key', 'local_nexusai');
+        set_config('shared_secret', 'test-secret', 'local_nexusai');
+        $courses = [];
+        for ($i = 0; $i < task\classify_messages::MAX_FAILURES + 1; $i++) {
+            $this->course = $this->getDataGenerator()->create_course();
+            $this->getDataGenerator()->enrol_user($this->student->id, $this->course->id, 'student');
+            $this->ask('hola');
+            $courses[] = (int) $this->course->id;
+        }
+        $pattern = implode('.*', array_map(static fn($id) => "Course $id: classification failed", [
+            $courses[0], $courses[1], $courses[2], $courses[3], $courses[0], $courses[1],
+        ]));
+        $this->expectOutputRegex("/$pattern/s");
+        (new task\classify_messages())->execute();
+        $this->assertSame((string) $courses[2], get_config('local_nexusai', 'classify_lastcourse'));
+        (new task\classify_messages())->execute();
+        $this->assertSame(0, $DB->count_records_select('local_nexusai_messages', 'classifyattempts > 0'));
+    }
+
+    /**
+     * Deleting a conversation leaves in the unanswered questions only what the student wrote.
+     */
+    public function test_deleting_a_conversation_removes_its_context_from_the_gaps(): void {
+        global $DB;
+        $turn = new chat_turn((int) $this->student->id, (int) $this->course->id, 'y en mi caso?', null, false);
+        $turn->finish('r', ['standalone_question' => 'DATO PERSONAL',
+            'gap' => ['is_gap' => true, 'embedding' => [0.5]]], 'stream', false);
+        $other = $this->ask('otra', 'r', null, 'Otra completa');
+        $this->assertSame(1, $DB->count_records('local_nexusai_gaps', ['messageid' => $turn->question->id]));
+
+        chat_store::delete_session((int) $this->student->id, $turn->session->uuid);
+
+        $gaps = array_values($DB->get_records('local_nexusai_gaps', null, 'id'));
+        $this->assertSame('y en mi caso?', $gaps[0]->question);
+        $this->assertSame(local\store_util::question_hash('y en mi caso?'), $gaps[0]->questionhash);
+        $this->assertNull($gaps[0]->embedding);
+        $this->assertNull($gaps[0]->messageid);
+        $this->assertSame('Otra completa', $gaps[1]->question);
+
+        local\privacy_store::delete((int) $this->student->id, (int) $this->course->id);
+        $this->assertSame('otra', $DB->get_field('local_nexusai_gaps', 'question', ['id' => $gaps[1]->id]));
+    }
+
+    /**
+     * The student's own export includes what was stored about their questions.
+     */
+    public function test_self_service_export_includes_the_classification(): void {
+        $this->ask('explicamelo mejor', 'r', null, 'Explicame qué es una derivada');
+        $this->classify(fn() => ['category' => 'academic', 'followup' => 'clarification', 'new_topic' => 'Derivadas']);
+
+        $export = \core_external\external_api::clean_returnvalue(
+            external\privacy_export::execute_returns(),
+            external\privacy_export::execute((int) $this->course->id)
+        );
+        $question = $export['messages'][0];
+        $this->assertSame(
+            ['Explicame qué es una derivada', 'academic', 'clarification', 'Derivadas'],
+            [$question['standalone'], $question['category'], $question['followup'], $question['topic']]
+        );
+        $this->assertNull($export['messages'][1]['category']);
     }
 
     /**
