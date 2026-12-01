@@ -1748,174 +1748,6 @@
 }
 
 /* ============================================================
-   Dark mode (UX-11, #369) — teacher panel
-   Mirror of the styles.css block: redefines the --nexusai-* tokens and
-   adjusts the not yet tokenized semantic colors of the 5 tabs
-   (Material, Questions, Analytics, Exam, Search). Text contrast on a
-   colored background checked, not inverted mechanically.
-============================================================ */
-@media (prefers-color-scheme: dark) {
-    .nexusai-documents {
-        --nexusai-primary:        #818cf8;
-        --nexusai-primary-hover:  #a5b4fc;
-        --nexusai-primary-solid:       #4f46e5;   /* #818cf8 is too light behind white text (2.98:1) */
-        --nexusai-primary-solid-hover: #4338ca;
-        --nexusai-primary-dark:   #a5b4fc;
-        --nexusai-primary-light:  rgba(129, 140, 248, 0.16);
-        --nexusai-primary-ring:   rgba(129, 140, 248, 0.36);
-        --nexusai-primary-subtle: #1f2942;
-
-        --nexusai-bg:             #0f172a;
-        --nexusai-bg-muted:       #1e293b;
-        --nexusai-bg-subtle:      #283548;
-        --nexusai-surface:        #172131;
-
-        --nexusai-border:         #334155;
-        --nexusai-border-strong:  #475569;
-        --nexusai-border-hover:   #4c5a80;
-
-        --nexusai-fg:             #e2e8f0;
-        --nexusai-fg-muted:       #94a3b8;
-        --nexusai-fg-subtle:      #94a3b8;
-
-        --nexusai-success-bg:     #0f2a1c;
-        --nexusai-success-fg:     #4ade80;
-        --nexusai-success-border: #1f5e3f;
-        --nexusai-danger-bg:      #2c1517;
-        --nexusai-danger-fg:      #f87171;
-        --nexusai-danger-border:  #7f2a2a;
-        --nexusai-danger-solid:   #ef4444;
-        --nexusai-warning-bg:     #2e2410;
-        --nexusai-warning-fg:     #fbbf24;
-        --nexusai-warning-border: #6b5417;
-        --nexusai-info-bg:        #16233d;
-        --nexusai-info-fg:        #93c5fd;
-        --nexusai-info-border:    #2f4a7a;
-
-        --nexusai-shadow-sm:      0 1px 2px 0 rgba(0,0,0,0.4);
-        --nexusai-shadow:         0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -1px rgba(0,0,0,0.4);
-        --nexusai-shadow-md:      0 10px 15px -3px rgba(0,0,0,0.55), 0 4px 6px -2px rgba(0,0,0,0.4);
-
-        /* Moodle's page stays light, so the panel brings its own dark surface:
-           the sidebar and the intro are transparent and light text on the
-           white page failed contrast (2.2–2.6:1). */
-        background: var(--nexusai-bg);
-        padding: 16px;
-        border-radius: var(--nexusai-radius-lg, 12px);
-    }
-
-    /* ---- Sidebar ---- */
-    .nexusai-documents .nexusai-doc-sidebar__status {
-        color: var(--nexusai-success-fg);
-        background: var(--nexusai-success-bg);
-        border-color: var(--nexusai-success-border);
-    }
-
-    /* ---- Upload queue / preview ---- */
-    .nexusai-documents .nexusai-upload-queue__item--error {
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-documents .nexusai-upload-queue__item--error .nexusai-upload-queue__status,
-    .nexusai-documents .nexusai-upload-queue__dismiss,
-    .nexusai-documents .nexusai-preview__status--error,
-    .nexusai-documents .nexusai-alert--error,
-    .nexusai-documents .nexusai-modal__title--error { color: var(--nexusai-danger-fg); }
-
-    /* ---- Table rows with state ---- */
-    .nexusai-documents .nexusai-table__row--error td { background: rgba(239, 68, 68, 0.08); }
-    .nexusai-documents .nexusai-table__row--error:hover td { background: rgba(239, 68, 68, 0.14) !important; }
-    .nexusai-documents .nexusai-table__row--indexing td { background: rgba(129, 140, 248, 0.08); }
-    .nexusai-documents .nexusai-table__row--indexing:hover td { background: rgba(129, 140, 248, 0.14) !important; }
-
-    /* ---- State badges (includes the !important overrides at table level) ---- */
-    .nexusai-documents .nexusai-badge--indexing {
-        background: var(--nexusai-info-bg);
-        color: var(--nexusai-info-fg);
-        border-color: var(--nexusai-info-border);
-    }
-    .nexusai-documents .nexusai-badge--indexed {
-        background: var(--nexusai-success-bg);
-        color: var(--nexusai-success-fg);
-        border-color: var(--nexusai-success-border);
-    }
-    .nexusai-documents .nexusai-badge--error {
-        background: var(--nexusai-danger-bg);
-        color: var(--nexusai-danger-fg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-documents .nexusai-table .nexusai-badge--pending  { background: var(--nexusai-bg-subtle) !important; color: var(--nexusai-fg-muted) !important; }
-    .nexusai-documents .nexusai-table .nexusai-badge--indexing { background: var(--nexusai-info-bg) !important;    color: var(--nexusai-info-fg) !important; }
-    .nexusai-documents .nexusai-table .nexusai-badge--indexed  { background: var(--nexusai-success-bg) !important; color: var(--nexusai-success-fg) !important; }
-    .nexusai-documents .nexusai-table .nexusai-badge--error    { background: var(--nexusai-danger-bg) !important;  color: var(--nexusai-danger-fg) !important; }
-    .nexusai-documents .nexusai-table .nexusai-badge--unknown  { background: var(--nexusai-bg-muted) !important;   color: var(--nexusai-fg-muted) !important; }
-    .nexusai-documents .nexusai-badge--indexing::before { background: var(--nexusai-info-fg); }
-
-    /* ---- Error modal ---- */
-    .nexusai-documents .nexusai-modal__body--error {
-        color: var(--nexusai-danger-fg);
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-documents .nexusai-alert--error {
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-    }
-
-    /* ---- Botones link ---- */
-    .nexusai-documents .nexusai-link-btn--danger { color: var(--nexusai-danger-fg); }
-    .nexusai-documents .nexusai-link-btn--danger:hover { background: var(--nexusai-danger-bg); color: var(--nexusai-danger-fg); }
-
-    /* ---- Toast ---- */
-    .nexusai-documents .nexusai-toast--warning {
-        background: var(--nexusai-warning-bg);
-        color: var(--nexusai-warning-fg) !important;
-        border-color: var(--nexusai-warning-border);
-    }
-
-    /* ---- Gaps ---- */
-    .nexusai-documents .nexusai-gaps__empty-icon {
-        background: var(--nexusai-success-bg);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-documents .nexusai-gap-item__similarity--low  { color: #a3e635; }
-    .nexusai-documents .nexusai-gap-item__similarity--mid  { color: var(--nexusai-warning-fg); }
-    .nexusai-documents .nexusai-gap-item__similarity--high { color: var(--nexusai-danger-fg); }
-    .nexusai-documents .nexusai-gap-item__archived-badge {
-        color: var(--nexusai-fg-muted);
-        background: var(--nexusai-bg-subtle);
-        border-color: var(--nexusai-border);
-    }
-    .nexusai-documents .nexusai-gap-item__sep { color: var(--nexusai-border-strong); }
-
-    /* ---- Analytics: gaps ratio and content health ---- */
-    .nexusai-documents .nexusai-analytics__gaps-ratio--low  { background: var(--nexusai-success-bg); }
-    .nexusai-documents .nexusai-analytics__gaps-ratio--low .nexusai-analytics__gaps-ratio-pct  { color: var(--nexusai-success-fg); }
-    .nexusai-documents .nexusai-analytics__gaps-ratio--mid  { background: var(--nexusai-warning-bg); }
-    .nexusai-documents .nexusai-analytics__gaps-ratio--mid .nexusai-analytics__gaps-ratio-pct  { color: var(--nexusai-warning-fg); }
-    .nexusai-documents .nexusai-analytics__gaps-ratio--high { background: var(--nexusai-danger-bg); }
-    .nexusai-documents .nexusai-analytics__gaps-ratio--high .nexusai-analytics__gaps-ratio-pct { color: var(--nexusai-danger-fg); }
-    .nexusai-documents .nexusai-analytics__health--low .nexusai-analytics__health-pct  { color: var(--nexusai-success-fg); }
-    .nexusai-documents .nexusai-analytics__health--mid .nexusai-analytics__health-pct  { color: var(--nexusai-warning-fg); }
-    .nexusai-documents .nexusai-analytics__health--high .nexusai-analytics__health-pct { color: var(--nexusai-danger-fg); }
-    .nexusai-documents .nexusai-analytics__health-bar { background: var(--nexusai-bg-subtle); }
-
-    /* ---- Exam: focus badges (gap/faq) ---- */
-    .nexusai-documents .nexusai-exam__focus-badge--gap {
-        color: var(--nexusai-warning-fg);
-        background: var(--nexusai-warning-bg);
-    }
-    .nexusai-documents .nexusai-exam__focus-badge--faq {
-        color: var(--nexusai-info-fg);
-        background: var(--nexusai-info-bg);
-    }
-    .nexusai-documents .nexusai-exam__remove:hover { color: var(--nexusai-danger-fg); }
-
-    /* ---- Modal secondary button ---- */
-    .nexusai-documents .nexusai-btn--danger { background: var(--nexusai-danger-solid); }
-}
-
-/* ============================================================
    Accessibility — visible keyboard focus (UX-10, #368)
 
    Same focus state as the chat widget (styles.css), reusing
@@ -2144,4 +1976,102 @@
         transition: none !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* ============================================================
+   Phone layout (< 768px)
+   The sidebar turns into a compact header: course + status on one row
+   and the sections as a horizontally scrollable row of chips. Content
+   takes the full width, touch targets are at least 44px and inputs use
+   16px so iOS does not zoom in.
+============================================================ */
+@media (max-width: 767px) {
+    .nexusai-documents {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin: 8px 0 96px; /* room for the floating chat button */
+        max-width: 100%;
+        min-width: 0;
+    }
+    .nexusai-doc-sidebar {
+        width: auto;
+        position: static;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        min-width: 0;
+        align-items: center;
+        gap: 12px;
+    }
+    .nexusai-doc-sidebar__course {
+        padding: 0;
+        background: none;
+        border: none;
+        min-width: 0;
+    }
+    .nexusai-doc-sidebar__course-name {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .nexusai-doc-sidebar__status {
+        grid-row: 1;
+        grid-column: 2;
+        margin: 0;
+        padding: 6px 10px;
+        border-radius: var(--nexusai-radius-full, 9999px);
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    .nexusai-doc-nav {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        min-width: 0;
+        flex-direction: row;
+        gap: 8px;
+        margin: 0;
+        padding: 2px 0 6px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .nexusai-doc-nav::-webkit-scrollbar { display: none; }
+    .nexusai-doc-nav .nexusai-tooltip-wrap { flex: none; display: block; }
+    .nexusai-doc-nav .nexusai-tooltip-bubble { display: none; }
+    .nexusai-doc-nav__item {
+        width: auto;
+        min-height: 44px;
+        padding: 0 14px;
+        gap: 8px;
+        font-size: 14px;
+        white-space: nowrap;
+        scroll-snap-align: start;
+        background: var(--nexusai-bg, #fff);
+        border: 1px solid var(--nexusai-border, #e2e8f0);
+        border-radius: var(--nexusai-radius-full, 9999px);
+    }
+    .nexusai-doc-nav__item span:first-of-type { flex: none; }
+    .nexusai-doc-nav__item--active {
+        background: var(--nexusai-primary-solid, #4f46e5);
+        border-color: var(--nexusai-primary-solid, #4f46e5);
+        color: #fff;
+    }
+    .nexusai-doc-nav__item--active:hover {
+        background: var(--nexusai-primary-solid-hover, #4338ca);
+        color: #fff;
+    }
+    .nexusai-doc-nav__item--active .nexusai-doc-nav__badge {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+    }
+    .nexusai-doc-content { width: 100%; min-width: 0; }
+    .nexusai-documents input,
+    .nexusai-documents select,
+    .nexusai-documents textarea { font-size: 16px; max-width: 100%; }
+    .nexusai-documents .nexusai-btn { min-height: 44px; }
+    .nexusai-documents img,
+    .nexusai-documents table { max-width: 100%; }
+    .nexusai-dropzone { padding: 24px 16px; }
 }
