@@ -1370,6 +1370,27 @@
         font-size: 16px; /* avoids zoom on iOS */
     }
 
+    /* Header: up to five actions share the row with the title, so the
+       avatar goes away and the status line stays on one line. */
+    .nexusai-panel__header { padding: 8px 6px 8px 16px; gap: 8px; }
+    .nexusai-panel__title-wrap { flex: 1; }
+    .nexusai-panel__avatar { display: none; }
+    .nexusai-panel__title { font-size: 15px; }
+    .nexusai-panel__status {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.3;
+    }
+    .nexusai-panel__status-dot {
+        display: inline-block;
+        margin-right: 5px;
+        vertical-align: middle;
+    }
+    .nexusai-panel__actions { gap: 0; }
+    .nexusai-panel__actions .nexusai-icon-btn { min-width: 40px; }
+
     /* Collapsed rail -> floating action button in the bottom-right
        corner (above Safari's toolbar), instead of a full-height strip
        covering the right edge of the course. */
