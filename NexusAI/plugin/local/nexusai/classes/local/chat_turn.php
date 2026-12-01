@@ -21,7 +21,8 @@
  * streaming script (chat_stream.php):
  *
  * 1. The question is stored before calling the backend, so it is not lost if
- *    the backend fails.
+ *    the backend fails. If the moderation rejects it, it is deleted: it must
+ *    not come back to the model as history (DEF-11).
  * 2. The backend gets the last messages as history (it no longer stores the
  *    conversation, see DATA-04) and the token limits set by the admin.
  * 3. With the answer, the assistant message, the interaction metrics, the
@@ -63,6 +64,9 @@ class chat_turn {
     /** @var array Course names by id, for multi-course answers. */
     public array $coursenames;
 
+    /** @var bool Whether the question started the conversation. */
+    private bool $newsession;
+
     /**
      * Resolves the courses, stores the question and keeps what is needed for the request.
      *
@@ -81,6 +85,7 @@ class chat_turn {
         if ($multicourse) {
             $this->resolve_courses();
         }
+        $this->newsession = $sessionuuid === null || $sessionuuid === '';
         $this->session = chat_store::get_or_create_session($userid, $courseid, $sessionuuid, $this->courseids);
         $this->question = chat_store::add_message($this->session, 'user', $question);
     }
@@ -156,6 +161,43 @@ class chat_turn {
             $payload['course_names'] = $this->coursenames;
         }
         return $payload;
+    }
+
+    /**
+     * Asks the backend's non-streaming chat. A question the moderation rejects is deleted.
+     *
+     * @param \local_nexusai\external\backend_client $client Client.
+     * @return array The backend's response.
+     * @throws \moodle_exception If the backend does not answer the question.
+     */
+    public function ask(\local_nexusai\external\backend_client $client): array {
+        try {
+            return $client->chat($this->payload());
+        } catch (moderation_exception $e) {
+            $this->reject($e->rejection);
+            throw $e;
+        }
+    }
+
+    /**
+     * Deletes the question after the moderation rejected it, and the conversation
+     * if it was new (DEF-11). Earlier messages are kept.
+     *
+     * Only blocked content is counted: a moderation failure says nothing about the
+     * question. A database error is logged and not thrown, so the student still
+     * gets the reason of the rejection.
+     *
+     * @param string $rejection moderation::BLOCKED or moderation::UNAVAILABLE.
+     */
+    public function reject(string $rejection): void {
+        try {
+            chat_store::delete_question($this->session, $this->question, $this->newsession);
+            if ($rejection === moderation::BLOCKED) {
+                moderation::record_block($this->courseid);
+            }
+        } catch (\dml_exception $e) {
+            debugging('[NexusAI] Cleanup of a rejected question failed: ' . $e->getMessage(), DEBUG_NORMAL);
+        }
     }
 
     /**

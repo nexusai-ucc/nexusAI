@@ -61,7 +61,8 @@ class data_cleanup {
             $DB->delete_records_select('local_nexusai_fc_reviews', "flashcardid $insql", $params);
         }
         $coursetables = ['local_nexusai_qbank', 'local_nexusai_flashcards', 'local_nexusai_exams',
-            'local_nexusai_forum_webhooks', 'local_nexusai_course', 'local_nexusai_topics'];
+            'local_nexusai_forum_webhooks', 'local_nexusai_mod_blocks', 'local_nexusai_course',
+            'local_nexusai_topics'];
         foreach ($coursetables as $table) {
             $DB->delete_records($table, ['courseid' => $courseid]);
         }

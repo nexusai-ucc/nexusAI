@@ -94,6 +94,10 @@ class analytics_dashboard extends external_api {
                 'useful_pct'    => new external_value(PARAM_FLOAT, '% marked helpful'),
             ]),
             'topics_consulted' => new external_value(PARAM_INT, 'Distinct (grouped) questions consulted in the period'),
+            'blocked_messages' => new external_value(
+                PARAM_INT,
+                'Chat questions blocked by the moderation in the period (only how many)'
+            ),
         ]);
     }
 
@@ -164,6 +168,7 @@ class analytics_dashboard extends external_api {
                 'useful_pct'    => (float) ($fr['useful_pct'] ?? 0.0),
             ],
             'topics_consulted' => (int) ($response['topics_consulted'] ?? 0),
+            'blocked_messages' => (int) ($response['blocked_messages'] ?? 0),
         ];
     }
 }

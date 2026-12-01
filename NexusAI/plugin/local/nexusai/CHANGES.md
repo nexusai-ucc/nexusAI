@@ -5,6 +5,15 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Fixed: a chat question rejected by the backend's moderation stayed in the
+  conversation and was sent to the model as history with the next question.
+  It is now deleted, with and without streaming, and so is the conversation
+  if that question started it (DEF-11). Needs a backend that sends the
+  `X-NexusAI-Moderation` header; with an older one nothing changes.
+- Added: the course Analytics shows how many chat messages were blocked in the
+  period. The new table `local_nexusai_mod_blocks` keeps only the course and
+  the day of each one: no user, text or time. Moderation failures are not
+  counted.
 - Added: the chat understands messages that depend on the conversation, such as
   "explain it better". With the backend updated, it searches the course
   material with a version of the question that makes sense by itself. The

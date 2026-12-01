@@ -270,6 +270,7 @@ class course_analytics {
                 'useful_pct' => $rated ? round($helpful / $rated * 100, 1) : 0.0,
             ],
             'topics_consulted' => count($questions),
+            'blocked_messages' => moderation::count_blocks($courseid, $since),
         ];
     }
 }
