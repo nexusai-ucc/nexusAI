@@ -246,6 +246,22 @@ class chat_store {
     }
 
     /**
+     * Deletes a question that got no answer (DEF-11).
+     *
+     * @param \stdClass $session Conversation.
+     * @param \stdClass $question Question message.
+     * @param bool $newsession Whether the question started the conversation, to
+     *                         delete it too if it has nothing else.
+     */
+    public static function delete_question(\stdClass $session, \stdClass $question, bool $newsession): void {
+        global $DB;
+        $DB->delete_records('local_nexusai_messages', ['id' => $question->id, 'sessionid' => $session->id]);
+        if ($newsession && !$DB->record_exists('local_nexusai_messages', ['sessionid' => $session->id])) {
+            $DB->delete_records('local_nexusai_chat_sessions', ['id' => $session->id]);
+        }
+    }
+
+    /**
      * Deletes conversations by id, with their messages.
      *
      * @param int[] $sessionids Conversation ids.

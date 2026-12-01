@@ -576,6 +576,7 @@ const MOCK_ANALYTICS_DASHBOARD = {
         useful_pct: 82.9,
     },
     topics_consulted: 9,
+    blocked_messages: 2,
 };
 
 /**
@@ -586,7 +587,7 @@ const MOCK_ANALYTICS_DASHBOARD = {
  * @param {number} [days] Time window (default 30).
  * @returns {Promise<{course_id:number, period_days:number, top_queries:Array,
  *   daily_message_counts:Array, quiz_score_distribution:Object, gaps_ratio:Object,
- *   topics_consulted:number}>}
+ *   topics_consulted:number, blocked_messages:number}>}
  */
 export async function getAnalyticsDashboard(courseId, days = 30) {
     const fetchMany = await getMoodleAjax();

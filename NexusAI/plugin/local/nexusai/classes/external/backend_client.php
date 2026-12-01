@@ -1088,6 +1088,23 @@ class backend_client {
     }
 
     /**
+     * The exception for a non-2xx response.
+     *
+     * @param int $httpcode Status.
+     * @param string $detail Body, already shortened.
+     * @param array $headers Response headers.
+     * @return \moodle_exception A moderation_exception if the moderation rejected the question (DEF-11).
+     */
+    public static function response_error(int $httpcode, string $detail, array $headers): \moodle_exception {
+        $message = 'HTTP ' . $httpcode . ': ' . $detail;
+        $rejection = \local_nexusai\local\moderation::rejection($httpcode, $headers);
+        if ($rejection !== null) {
+            return new \local_nexusai\local\moderation_exception($rejection, $message);
+        }
+        return new \moodle_exception('errorbackend', 'local_nexusai', '', $message);
+    }
+
+    /**
      * Options every request to the backend sets on top of Moodle's \curl defaults.
      *
      * \curl verifies neither the TLS certificate (CURLOPT_SSL_VERIFYPEER = 0) nor
@@ -1195,12 +1212,7 @@ class backend_client {
             if (strlen($detail) > 500) {
                 $detail = substr($detail, 0, 500) . '...';
             }
-            throw new \moodle_exception(
-                'errorbackend',
-                'local_nexusai',
-                '',
-                'HTTP ' . $httpcode . ': ' . $detail
-            );
+            throw self::response_error($httpcode, $detail, (array) $curl->getResponse());
         }
 
         $this->store_usage($curl, $path, $body, $role);

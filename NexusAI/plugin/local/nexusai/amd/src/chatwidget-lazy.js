@@ -30011,6 +30011,8 @@ function ChatApp({
   // "My API key": the last error came from the user's own key, so the error
   // box offers to go and fix it.
   const [errorIsUserKey, setErrorIsUserKey] = (0,react.useState)(false);
+  // The moderation blocked the question: sending it again would be blocked too.
+  const [errorIsBlocked, setErrorIsBlocked] = (0,react.useState)(false);
   // State of the user's own key, for the menu item (null until loaded / outside a course).
   const [userLlm, setUserLlm] = (0,react.useState)(null);
   const [lastQuestion, setLastQuestion] = (0,react.useState)(null);
@@ -30150,8 +30152,10 @@ function ChatApp({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, hasCourse, isTeacher]);
   const send = async question => {
+    const previousQuestion = lastQuestion;
     setError(null);
     setErrorIsUserKey(false);
+    setErrorIsBlocked(false);
     setLastQuestion(question);
     const ts = Date.now();
     const optimisticUserMsg = {
@@ -30240,6 +30244,9 @@ function ChatApp({
           // The backend marks the errors of the user's own key: their
           // text names the provider and says what to fix.
           streamError.userKey = event?.code === "user_llm_failed";
+          // DEF-11: the moderation's text is written for the student.
+          streamError.blocked = event?.code === "content_blocked";
+          streamError.moderation = streamError.blocked || event?.code === "moderation_unavailable";
           throw streamError;
         }
       });
@@ -30265,6 +30272,11 @@ function ChatApp({
       if (keyFailure) {
         setError(keyFailure.message);
         setErrorIsUserKey(true);
+      } else if (err?.moderation) {
+        setError(err.message);
+        setErrorIsBlocked(err.blocked);
+        // "Regenerate" belongs to the previous answer: it must not send the blocked text.
+        if (err.blocked) setLastQuestion(previousQuestion);
       } else {
         setError(getFriendlyErrorMessage(err, t.errorGeneric, lang));
       }
@@ -30319,6 +30331,7 @@ function ChatApp({
       const lastUserMsg = [...loadedMessages].reverse().find(m => m.role === "user");
       setLastQuestion(lastUserMsg?.content || null);
     } catch (err) {
+      setErrorIsBlocked(false);
       setError(getFriendlyErrorMessage(err, lang === "es" ? "No se pudo cargar la conversación" : "Couldn't load the conversation", lang));
     } finally {
       setLoading(false);
@@ -30517,7 +30530,7 @@ function ChatApp({
                       setActiveTab("apikey");
                     },
                     children: t.goToApiKey
-                  }) : /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+                  }) : !errorIsBlocked && /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
                     type: "button",
                     className: "nexusai-btn nexusai-btn--primary",
                     onClick: retry,
