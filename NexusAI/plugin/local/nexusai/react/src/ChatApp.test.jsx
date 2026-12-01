@@ -196,6 +196,39 @@ describe("ChatApp — envío de pregunta y respuesta (flujo central)", () => {
         );
     });
 
+    it("un mensaje bloqueado muestra el motivo, sin «Reintentar», y «Regenerar» no lo vuelve a mandar", async () => {
+        sendMessageStream.mockImplementationOnce(async (_params, { onToken, onDone }) => {
+            onToken?.("Respuesta anterior.");
+            onDone?.({});
+        });
+        const user = openChat();
+        await askQuestion(user, "¿Qué es una integral?");
+        await screen.findByText(/Respuesta anterior\./, VISIBLE);
+        sendMessageStream.mockImplementationOnce(async (_params, { onError }) => {
+            onError("Tu mensaje no cumple con las normas.", { code: "content_blocked" });
+        });
+
+        await user.type(screen.getByRole("textbox"), "mensaje bloqueado{Enter}");
+
+        expect(await screen.findByRole("alert")).toHaveTextContent("Tu mensaje no cumple con las normas.");
+        expect(screen.queryByRole("button", { name: "Reintentar" })).not.toBeInTheDocument();
+        await user.click(screen.getByRole("button", { name: /Regenerar/ }));
+        await waitFor(() => expect(sendMessageStream).toHaveBeenCalledTimes(3));
+        expect(sendMessageStream.mock.calls[2][0].question).toBe("¿Qué es una integral?");
+    });
+
+    it("si la moderación no está disponible, muestra el motivo y deja reintentar", async () => {
+        sendMessageStream.mockImplementation(async (_params, { onError }) => {
+            onError("No pudimos revisar tu mensaje.", { code: "moderation_unavailable" });
+        });
+        const user = openChat();
+
+        await askQuestion(user, "¿Qué es una integral?");
+
+        expect(await screen.findByRole("alert")).toHaveTextContent("No pudimos revisar tu mensaje.");
+        expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+    });
+
     it("muestra el mensaje de rate limit (429) cuando el backend lo devuelve", async () => {
         sendMessageStream.mockRejectedValue(new Error('HTTP 429: {"detail":"quota exceeded"}'));
         const user = openChat();

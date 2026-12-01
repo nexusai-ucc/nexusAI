@@ -10,6 +10,11 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   It is now deleted, with and without streaming, and so is the conversation
   if that question started it (DEF-11). Needs a backend that sends the
   `X-NexusAI-Moderation` header; with an older one nothing changes.
+- Fixed: the student now reads why the moderation rejected the question,
+  instead of "Something went wrong". A blocked question can no longer be sent
+  again with "Retry" or "Regenerate".
+- Fixed: the label of the selected period could not be read with the mouse
+  over it, in the teacher's panels.
 - Added: the course Analytics shows how many chat messages were blocked in the
   period. The new table `local_nexusai_mod_blocks` keeps only the course and
   the day of each one: no user, text or time. Moderation failures are not
