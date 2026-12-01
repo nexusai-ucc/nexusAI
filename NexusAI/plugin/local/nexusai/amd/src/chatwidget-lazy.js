@@ -30152,6 +30152,7 @@ function ChatApp({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open, hasCourse, isTeacher]);
   const send = async question => {
+    const previousQuestion = lastQuestion;
     setError(null);
     setErrorIsUserKey(false);
     setErrorIsBlocked(false);
@@ -30275,7 +30276,7 @@ function ChatApp({
         setError(err.message);
         setErrorIsBlocked(err.blocked);
         // "Regenerate" belongs to the previous answer: it must not send the blocked text.
-        if (err.blocked) setLastQuestion(lastQuestion);
+        if (err.blocked) setLastQuestion(previousQuestion);
       } else {
         setError(getFriendlyErrorMessage(err, t.errorGeneric, lang));
       }
