@@ -419,5 +419,44 @@ function xmldb_local_nexusai_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112500, 'local', 'nexusai');
     }
 
+    if ($oldversion < 2026120100) {
+        // Chat questions classified by topic, once and with their context (ASIST-07).
+        $table = new xmldb_table('local_nexusai_topics');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE, null);
+        $table->add_field('uuid', XMLDB_TYPE_CHAR, '36', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('courseid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('name', XMLDB_TYPE_CHAR, '255', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('namehash', XMLDB_TYPE_CHAR, '40', null, XMLDB_NOTNULL, null, null);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('courseid', XMLDB_KEY_FOREIGN, ['courseid'], 'course', ['id']);
+        $table->add_index('uuid', XMLDB_INDEX_UNIQUE, ['uuid']);
+        $table->add_index('courseid-namehash', XMLDB_INDEX_UNIQUE, ['courseid', 'namehash']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+        }
+
+        $table = new xmldb_table('local_nexusai_messages');
+        $newfields = [
+            new xmldb_field('standalone', XMLDB_TYPE_TEXT, null, null, null, null, null, 'cachekey'),
+            new xmldb_field('category', XMLDB_TYPE_CHAR, '20', null, null, null, null, 'standalone'),
+            new xmldb_field('followup', XMLDB_TYPE_CHAR, '20', null, null, null, null, 'category'),
+            new xmldb_field('topicid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'followup'),
+            new xmldb_field('classifyattempts', XMLDB_TYPE_INTEGER, '2', null, XMLDB_NOTNULL, null, '0', 'topicid'),
+        ];
+        foreach ($newfields as $field) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+        // Moodle creates a foreign key only as an index: check that one.
+        $index = new xmldb_index('topicid', XMLDB_INDEX_NOTUNIQUE, ['topicid']);
+        if (!$dbman->index_exists($table, $index)) {
+            $dbman->add_key($table, new xmldb_key('topicid', XMLDB_KEY_FOREIGN, ['topicid'], 'local_nexusai_topics', ['id']));
+        }
+
+        upgrade_plugin_savepoint(true, 2026120100, 'local', 'nexusai');
+    }
+
     return true;
 }

@@ -17,8 +17,9 @@
 /**
  * External function `local_nexusai_analytics_faq_topics`.
  *
- * Returns the course students' most frequent questions, grouped by topic
- * using an LLM (DOC-D02). Only accessible to users with the
+ * Returns the course students' questions grouped by topic (DOC-D02). The topics come
+ * from the classification stored by the classify_messages task (ASIST-07), so this
+ * never calls the backend. Only accessible to users with the
  * `local/nexusai:manage` capability (teachers and admins).
  *
  * @package    local_nexusai
@@ -35,8 +36,7 @@ use core_external\external_single_structure;
 use core_external\external_value;
 
 /**
- * Returns the course students' most frequent questions, grouped by topic using an LLM
- * (DOC-D02).
+ * Returns the course students' questions grouped by topic (DOC-D02).
  */
 class analytics_faq_topics extends external_api {
     /**
@@ -60,22 +60,28 @@ class analytics_faq_topics extends external_api {
         return new external_single_structure([
             'course_id'       => new external_value(PARAM_INT, 'Course ID'),
             'days'            => new external_value(PARAM_INT, 'Time window'),
-            'total_questions' => new external_value(PARAM_INT, 'Number of questions considered'),
+            'total_questions' => new external_value(PARAM_INT, 'Questions with a topic'),
             'topics'          => new external_multiple_structure(
                 new external_single_structure([
                     'topic'             => new external_value(PARAM_RAW, 'Topic name'),
-                    'count'             => new external_value(PARAM_INT, 'Times asked (summed within the topic)'),
+                    'count'             => new external_value(PARAM_INT, 'Questions of the topic'),
+                    'clarifications'    => new external_value(PARAM_INT, 'Of those, how many ask for a new explanation'),
                     'example_questions' => new external_multiple_structure(
                         new external_value(PARAM_RAW, 'Example question')
                     ),
                 ])
             ),
+            'pending'         => new external_value(PARAM_INT, 'Questions not classified yet'),
+            'offtopic'        => new external_value(PARAM_INT, 'Questions that have nothing to do with studying'),
+            'conversation'    => new external_value(PARAM_INT, 'Greetings, thanks and other comments'),
+            'inappropriate'   => new external_value(PARAM_INT, 'Inappropriate messages; their text is never returned'),
+            'unclear'         => new external_value(PARAM_INT, 'Questions whose topic could not be worked out'),
+            'nocontext'       => new external_value(PARAM_INT, 'The same, as the first message of a conversation'),
         ]);
     }
 
     /**
-     * Returns the course students' most frequent questions, grouped by topic using an LLM
-     * (DOC-D02).
+     * Returns the course students' questions grouped by topic (DOC-D02).
      *
      * @param int $courseid Course ID
      * @param int $days Days back (1..365)
@@ -95,24 +101,6 @@ class analytics_faq_topics extends external_api {
 
         $days = max(1, min(365, (int) $params['days']));
 
-        $client   = new backend_client();
-        $response = $client->faq_topics((int) $params['courseid'], $days);
-
-        return [
-            'course_id'       => (int) ($response['course_id'] ?? $params['courseid']),
-            'days'            => (int) ($response['days'] ?? $days),
-            'total_questions' => (int) ($response['total_questions'] ?? 0),
-            'topics'          => array_map(
-                static fn(array $t) => [
-                    'topic'             => (string) ($t['topic'] ?? ''),
-                    'count'             => (int) ($t['count'] ?? 0),
-                    'example_questions' => array_map(
-                        static fn($q) => (string) $q,
-                        is_array($t['example_questions'] ?? null) ? $t['example_questions'] : []
-                    ),
-                ],
-                $response['topics'] ?? []
-            ),
-        ];
+        return \local_nexusai\local\course_analytics::faq_topics((int) $params['courseid'], $days);
     }
 }

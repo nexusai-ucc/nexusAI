@@ -30,7 +30,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_nexusai';
-$plugin->version   = 2026112500;
+$plugin->version   = 2026120100;
 // Release 0.21.0. Token limits raised to 20000/80000 (student) and 40000/200000
 // (teacher): the chat now sends whole excerpts and a question costs ~4,400 tokens.
 // The upgrade raises the settings that still hold the old defaults.

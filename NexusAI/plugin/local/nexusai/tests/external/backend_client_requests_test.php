@@ -51,7 +51,7 @@ final class backend_client_requests_test extends external_testcase {
             ['documents' => 3],
             ['rows' => [], 'next' => null],
             ['tables' => ['messages' => 10]],
-            ['topics' => []],
+            ['results' => []],
             ['course_id' => $courseid, 'questions' => []]
         );
 
@@ -62,7 +62,7 @@ final class backend_client_requests_test extends external_testcase {
         $stats = $client->get_course_stats($courseid);
         $export = $client->migration_export('messages', 'abc', 100);
         $summary = $client->migration_summary();
-        $faq = $client->faq_topics($courseid, 30);
+        $classes = $client->classify_messages($courseid, 'Curso', [], [['id' => 1, 'question' => 'Hola']]);
         $quiz = $client->generate_quiz($courseid, $userid, 'Pilas', 3, 'mix', 'easy');
 
         // Assert.
@@ -72,7 +72,7 @@ final class backend_client_requests_test extends external_testcase {
         $this->assertSame(3, $stats['documents']);
         $this->assertNull($export['next']);
         $this->assertSame(10, $summary['tables']['messages']);
-        $this->assertSame([], $faq['topics']);
+        $this->assertSame([], $classes['results']);
         $this->assertSame($courseid, $quiz['course_id']);
     }
 

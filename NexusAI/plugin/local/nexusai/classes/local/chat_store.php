@@ -127,6 +127,18 @@ class chat_store {
     }
 
     /**
+     * Stores a question rewritten to be understood without its conversation (ASIST-07).
+     *
+     * @param \stdClass $question Question message; gets the text too.
+     * @param string $standalone Rewritten question.
+     */
+    public static function set_standalone(\stdClass $question, string $standalone): void {
+        global $DB;
+        $question->standalone = \core_text::substr($standalone, 0, 2000);
+        $DB->set_field('local_nexusai_messages', 'standalone', $question->standalone, ['id' => $question->id]);
+    }
+
+    /**
      * The last messages of a conversation, oldest first, in the backend's history format.
      *
      * @param int $sessionid Conversation id.

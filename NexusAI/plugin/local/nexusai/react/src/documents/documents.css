@@ -1097,6 +1097,26 @@
     border-radius: var(--nexusai-radius-full, 9999px);
     flex-shrink: 0;
 }
+/* ASIST-07: requests to explain again, pending messages and messages without a topic. */
+.nexusai-faq__note {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--nexusai-fg-muted, #64748b);
+    line-height: 1.5;
+}
+.nexusai-faq__others {
+    margin-top: 20px;
+}
+.nexusai-faq__others-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--nexusai-fg-muted, #64748b);
+}
 .nexusai-faq-card__examples {
     margin: 8px 0 0;
     padding-left: 18px;

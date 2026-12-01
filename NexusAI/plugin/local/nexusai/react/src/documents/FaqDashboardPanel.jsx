@@ -24,9 +24,10 @@
  * FaqDashboardPanel — teacher view with the questions their students repeat
  * the most, grouped by topic (DOC-D02).
  *
- * There is no semantic clustering in the schema: the questions are first
- * grouped by normalized text and an LLM synthesizes those groups into topics.
- * The data comes from the external function `local_nexusai_analytics_faq_topics`.
+ * A scheduled task classifies each question once, with its conversation, and
+ * Moodle stores the result (ASIST-07). Loading this panel or changing the
+ * period only reads it. The external function is
+ * `local_nexusai_analytics_faq_topics`.
  */
 
 import { useEffect, useState } from "react";
@@ -58,9 +59,20 @@ function FaqSkeleton({ lang = "es" }) {
     );
 }
 
+// Messages without a topic: field of the response and label in each language.
+const OTHER_KINDS = [
+    { key: "conversation",  es: "Saludos y comentarios", en: "Greetings and comments" },
+    { key: "offtopic",      es: "Fuera de tema",         en: "Off-topic" },
+    { key: "nocontext",     es: "Sin contexto",          en: "No context" },
+    { key: "unclear",       es: "Sin clasificar",        en: "Unclassified" },
+    { key: "inappropriate", es: "Inapropiados",          en: "Inappropriate" },
+];
+
 export default function FaqDashboardPanel({ courseId, lang = "es" }) {
     const [topics, setTopics] = useState([]);
     const [totalQuestions, setTotalQuestions] = useState(0);
+    const [others, setOthers] = useState([]);
+    const [pending, setPending] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [days, setDays] = useState(30);
@@ -80,6 +92,10 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
         exportCsv:    "Exportar CSV",
         csvTopic:     "Tema",
         csvCount:     "Cantidad de preguntas",
+        csvClarify:   "Pedidos de aclaración",
+        clarify:      (n) => n === 1 ? "1 pedido de aclaración" : `${n} pedidos de aclaración`,
+        othersHeading:"Mensajes sin tema",
+        pending:      (n) => n === 1 ? "Falta clasificar 1 mensaje. Va a aparecer en unos minutos." : `Falta clasificar ${n} mensajes. Van a aparecer en unos minutos.`,
     } : {
         intro:        "The most repeated questions from your students, grouped by topic. Useful to spot which concepts cause the most confusion and prioritize what to review in class.",
         filterAria:   "Filter frequently asked questions by period",
@@ -95,6 +111,10 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
         exportCsv:    "Export CSV",
         csvTopic:     "Topic",
         csvCount:     "Number of questions",
+        csvClarify:   "Requests to explain again",
+        clarify:      (n) => n === 1 ? "1 request to explain it again" : `${n} requests to explain it again`,
+        othersHeading:"Messages without a topic",
+        pending:      (n) => n === 1 ? "1 message still has to be classified. It will show up in a few minutes." : `${n} messages still have to be classified. They will show up in a few minutes.`,
     };
 
     useEffect(() => {
@@ -106,6 +126,9 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
                 if (!cancelled) {
                     setTopics(data?.topics || []);
                     setTotalQuestions(data?.total_questions || 0);
+                    setOthers(OTHER_KINDS.filter(({ key }) => data?.[key] > 0)
+                        .map((kind) => ({ ...kind, count: data[kind.key] })));
+                    setPending(data?.pending || 0);
                     setLoading(false);
                 }
             })
@@ -119,9 +142,9 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
     }, [courseId, days]);
 
     const handleExportCsv = () => {
-        const rows = topics.map((t) => [t.topic, t.count]);
+        const rows = topics.map((t) => [t.topic, t.count, t.clarifications || 0]);
         downloadCsvFile(
-            [L.csvTopic, L.csvCount],
+            [L.csvTopic, L.csvCount, L.csvClarify],
             rows,
             `faq-nexusai-curso-${courseId}.csv`
         );
@@ -159,7 +182,11 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
                 </div>
             )}
 
-            {!loading && !error && topics.length === 0 && (
+            {!loading && !error && pending > 0 && (
+                <p className="nexusai-faq__note" role="status">{L.pending(pending)}</p>
+            )}
+
+            {!loading && !error && topics.length === 0 && others.length === 0 && pending === 0 && (
                 <div className="nexusai-gaps__empty">
                     <div className="nexusai-gaps__empty-icon">
                         <IconHelpCircle size={20} />
@@ -190,6 +217,9 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
                                     <span className="nexusai-faq-card__label">{t.topic}</span>
                                     <span className="nexusai-faq-card__count">×{t.count}</span>
                                 </div>
+                                {t.clarifications > 0 && (
+                                    <p className="nexusai-faq__note">{L.clarify(t.clarifications)}</p>
+                                )}
                                 {t.example_questions?.length > 0 && (
                                     <ul className="nexusai-faq-card__examples">
                                         {t.example_questions.map((q, j) => (
@@ -200,6 +230,17 @@ export default function FaqDashboardPanel({ courseId, lang = "es" }) {
                             </div>
                         ))}
                     </div>
+                </div>
+            )}
+
+            {!loading && !error && others.length > 0 && (
+                <div className="nexusai-faq__others">
+                    <h3 className="nexusai-documents__heading">{L.othersHeading}</h3>
+                    <ul className="nexusai-faq__others-list">
+                        {others.map((kind) => (
+                            <li key={kind.key}>{lang === "es" ? kind.es : kind.en}: {kind.count}</li>
+                        ))}
+                    </ul>
                 </div>
             )}
         </div>
