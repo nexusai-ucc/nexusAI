@@ -48,7 +48,7 @@ Repository: <https://github.com/nexusai-ucc/nexusAI>
 
 **Across the board**
 
-- Dark mode and an accessibility panel (font size, high contrast, reduced
+- Light theme that matches Moodle, phone-friendly layout and an accessibility panel (font size, high contrast, reduced
   motion).
 - Personal data export/deletion (privacy, GDPR-friendly).
 

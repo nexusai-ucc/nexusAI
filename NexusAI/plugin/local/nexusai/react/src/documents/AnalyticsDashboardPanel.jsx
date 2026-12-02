@@ -45,7 +45,7 @@
 
 import { useEffect, useState } from "react";
 import { getAnalyticsDashboard } from "./api.js";
-import { IconBarChart, IconClipboardList, IconDownload, IconHelpCircle, IconTarget, IconThumbsUp } from "../components/icons.jsx";
+import { IconBarChart, IconClipboardList, IconDownload, IconHelpCircle, IconLock, IconTarget, IconThumbsUp } from "../components/icons.jsx";
 import { getFriendlyErrorMessage } from "../components/errors.js";
 import Skeleton, { SkeletonScreen } from "../components/Skeleton.jsx";
 import BarChart from "./BarChart.jsx";
@@ -239,6 +239,7 @@ export default function AnalyticsDashboardPanel({ courseId, courseName, lang = "
         contentGaps:    "Vacíos de contenido",
         questionsAsked: "Preguntas al asistente",
         topicsConsulted:"Temas consultados",
+        blockedMessages:"Mensajes bloqueados",
         usefulAnswers:  "Respuestas útiles",
         votes:          (n) => ` (${n} votos)`,
         contentHealth:  "Salud del contenido",
@@ -270,6 +271,7 @@ export default function AnalyticsDashboardPanel({ courseId, courseName, lang = "
         contentGaps:    "Content gaps",
         questionsAsked: "Questions to the assistant",
         topicsConsulted:"Topics consulted",
+        blockedMessages:"Blocked messages",
         usefulAnswers:  "Helpful answers",
         votes:          (n) => ` (${n} votes)`,
         contentHealth:  "Content health",
@@ -317,6 +319,8 @@ export default function AnalyticsDashboardPanel({ courseId, courseName, lang = "
     // find relevant material but were bad anyway).
     const feedbackRatio = data?.feedback_ratio || { helpful_count: 0, total_rated: 0, useful_pct: 0 };
     const topicsConsulted = data?.topics_consulted || 0;
+    // DEF-11 (#722): only how many, never the text or who wrote them.
+    const blockedMessages = data?.blocked_messages || 0;
 
     const maxDaily = Math.max(1, ...dailyCounts.map((d) => d.message_count));
     const maxBucket = Math.max(1, ...quizDist.buckets.map((b) => b.count));
@@ -330,7 +334,8 @@ export default function AnalyticsDashboardPanel({ courseId, courseName, lang = "
         dailyCounts.every((d) => d.message_count === 0) &&
         quizDist.total_attempts === 0 &&
         totalGapsBase === 0 &&
-        feedbackRatio.total_rated === 0;
+        feedbackRatio.total_rated === 0 &&
+        blockedMessages === 0;
 
     return (
         <div className="nexusai-analytics">
@@ -409,6 +414,11 @@ export default function AnalyticsDashboardPanel({ courseId, courseName, lang = "
                             <IconBarChart size={16} />
                             <span className="nexusai-analytics__stat-value">{topicsConsulted}</span>
                             <span className="nexusai-analytics__stat-label">{L.topicsConsulted}</span>
+                        </div>
+                        <div className="nexusai-analytics__stat-card">
+                            <IconLock size={16} />
+                            <span className="nexusai-analytics__stat-value">{blockedMessages}</span>
+                            <span className="nexusai-analytics__stat-label">{L.blockedMessages}</span>
                         </div>
                         <div className="nexusai-analytics__stat-card">
                             <IconThumbsUp size={16} />

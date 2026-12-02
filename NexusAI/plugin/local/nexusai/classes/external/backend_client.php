@@ -98,7 +98,6 @@ class backend_client {
         '/api/v1/forums/summarize-thread',
         '/api/v1/forums/weekly-digest',
         '/api/v1/forums/suggest-reply',
-        '/api/v1/analytics/faq-topics',
     ];
 
     /** @var string Backend error code when the user's own key failed (HTTP 424). */
@@ -252,29 +251,27 @@ class backend_client {
     }
 
     /**
-     * Students' most frequent questions, grouped by topic by an LLM (DOC-D02).
+     * Classifies a batch of chat questions with their context (ASIST-07).
+     *
+     * Only for the classify_messages task, with the system role: the user's own API key is never used.
      *
      * @param int $courseid Course ID.
-     * @param int $days     Time window (1..365).
-     * @return array{course_id:int, days:int, total_questions:int, topics:array}
+     * @param string $coursename Course name.
+     * @param array[] $topics Topics the course already has: [{id, name}].
+     * @param array[] $messages Questions (see local\message_classifier).
+     * @return array{course_id:int, results:array} Some questions may have no result.
      */
-    public function faq_topics(int $courseid, int $days = 30): array {
-        // The questions live in Moodle (DATA-05): send them grouped, the backend only groups them by topic.
-        $since = time() - $days * DAYSECS;
-        $questions = array_slice(\local_nexusai\local\course_analytics::question_counts($courseid, $since), 0, 500);
-        $payload = [
-            'course_id' => $courseid,
-            'days'      => $days,
-            'questions' => array_map(static fn($q) => [
-                'question' => \core_text::substr($q['question'], 0, 2000),
-                'count' => $q['count'],
-            ], $questions),
-        ];
-        $body = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    public function classify_messages(int $courseid, string $coursename, array $topics, array $messages): array {
+        $body = json_encode([
+            'course_id'   => $courseid,
+            'course_name' => \core_text::substr($coursename, 0, 255),
+            'topics'      => $topics,
+            'messages'    => $messages,
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         if ($body === false) {
             throw new \moodle_exception('errorbackend', 'local_nexusai', '', 'JSON encode failed');
         }
-        return $this->post('/api/v1/analytics/faq-topics', $body);
+        return $this->post('/api/v1/analytics/classify-messages', $body);
     }
 
     /**
@@ -1088,6 +1085,23 @@ class backend_client {
     }
 
     /**
+     * The exception for a non-2xx response.
+     *
+     * @param int $httpcode Status.
+     * @param string $detail Body, already shortened.
+     * @param array $headers Response headers.
+     * @return \moodle_exception A moderation_exception if the moderation rejected the question (DEF-11).
+     */
+    public static function response_error(int $httpcode, string $detail, array $headers): \moodle_exception {
+        $message = 'HTTP ' . $httpcode . ': ' . $detail;
+        $rejection = \local_nexusai\local\moderation::rejection($httpcode, $headers);
+        if ($rejection !== null) {
+            return new \local_nexusai\local\moderation_exception($rejection, $message);
+        }
+        return new \moodle_exception('errorbackend', 'local_nexusai', '', $message);
+    }
+
+    /**
      * Options every request to the backend sets on top of Moodle's \curl defaults.
      *
      * \curl verifies neither the TLS certificate (CURLOPT_SSL_VERIFYPEER = 0) nor
@@ -1195,12 +1209,7 @@ class backend_client {
             if (strlen($detail) > 500) {
                 $detail = substr($detail, 0, 500) . '...';
             }
-            throw new \moodle_exception(
-                'errorbackend',
-                'local_nexusai',
-                '',
-                'HTTP ' . $httpcode . ': ' . $detail
-            );
+            throw self::response_error($httpcode, $detail, (array) $curl->getResponse());
         }
 
         $this->store_usage($curl, $path, $body, $role);
