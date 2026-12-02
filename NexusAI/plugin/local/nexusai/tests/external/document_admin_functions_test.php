@@ -160,23 +160,20 @@ final class document_admin_functions_test extends external_testcase {
     }
 
     /**
-     * Criterion: the FAQ topics keep their example questions as strings.
+     * Criterion: with no questions the FAQ is empty, and the period is at least one day.
      */
-    public function test_faq_topics_are_mapped(): void {
+    public function test_faq_topics_without_questions(): void {
         // Arrange.
         $data = $this->setup_course('editingteacher');
-        $this->mock_backend([
-            'total_questions' => 5,
-            'topics' => [['topic' => 'Parcial', 'count' => 5, 'example_questions' => ['¿Cuándo es?', 7]]],
-        ]);
 
         // Act.
         $result = $this->call(analytics_faq_topics::class, [(int) $data->course->id, 0]);
 
         // Assert.
-        $this->assertSame(5, $result['total_questions']);
+        $this->assertSame(0, $result['total_questions']);
         $this->assertSame(1, $result['days']);
-        $this->assertSame(['¿Cuándo es?', '7'], $result['topics'][0]['example_questions']);
+        $this->assertSame([], $result['topics']);
+        $this->assertSame(0, $result['pending']);
     }
 
     /**

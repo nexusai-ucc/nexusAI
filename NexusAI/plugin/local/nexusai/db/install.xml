@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/nexusai/db" VERSION="20261118" COMMENT="NexusAI local plugin schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd">
+<XMLDB PATH="local/nexusai/db" VERSION="20261130" COMMENT="NexusAI local plugin schema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd">
   <TABLES>
     <TABLE NAME="local_nexusai_course" COMMENT="Per-course NexusAI settings: whether the course uses NexusAI">
       <FIELDS>
@@ -47,15 +47,40 @@
         <FIELD NAME="tokensprompt" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Prompt tokens, assistant messages only"/>
         <FIELD NAME="tokenscompletion" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Completion tokens, assistant messages only"/>
         <FIELD NAME="cachekey" TYPE="char" LENGTH="64" NOTNULL="false" SEQUENCE="false" COMMENT="Answer cache entry the reply came from, to invalidate it on a negative vote"/>
+        <FIELD NAME="standalone" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Question rewritten to be understood without the conversation, when it depends on it"/>
+        <FIELD NAME="category" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="academic, offtopic, conversation, inappropriate, unclear or nocontext; null until classified"/>
+        <FIELD NAME="followup" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" COMMENT="none, followup or clarification; null until classified"/>
+        <FIELD NAME="topicid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Topic, academic questions only"/>
+        <FIELD NAME="classifyattempts" TYPE="int" LENGTH="2" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Times the backend returned no valid classification"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
         <KEY NAME="sessionid" TYPE="foreign" FIELDS="sessionid" REFTABLE="local_nexusai_chat_sessions" REFFIELDS="id"/>
+        <KEY NAME="topicid" TYPE="foreign" FIELDS="topicid" REFTABLE="local_nexusai_topics" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="uuid" UNIQUE="true" FIELDS="uuid"/>
         <INDEX NAME="sessionid-timecreated" UNIQUE="false" FIELDS="sessionid, timecreated"/>
+        <INDEX NAME="role-category" UNIQUE="false" FIELDS="role, category"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_nexusai_topics" COMMENT="Topics of the chat questions of each course">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="uuid" TYPE="char" LENGTH="36" NOTNULL="true" SEQUENCE="false" COMMENT="Public id"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="namehash" TYPE="char" LENGTH="40" NOTNULL="true" SEQUENCE="false" COMMENT="Hash of the normalised name, so a course has each topic once"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="uuid" UNIQUE="true" FIELDS="uuid"/>
+        <INDEX NAME="courseid-namehash" UNIQUE="true" FIELDS="courseid, namehash"/>
       </INDEXES>
     </TABLE>
     <TABLE NAME="local_nexusai_interactions" COMMENT="Metrics of each chat question, without its text">
@@ -123,11 +148,13 @@
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timearchived" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When the teacher archived it"/>
         <FIELD NAME="timestudentdismissed" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When the student dismissed it from the study plan"/>
+        <FIELD NAME="messageid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Question message, when the text here is its standalone version"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
         <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
         <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="messageid" TYPE="foreign" FIELDS="messageid" REFTABLE="local_nexusai_messages" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="uuid" UNIQUE="true" FIELDS="uuid"/>
@@ -380,6 +407,20 @@
       <INDEXES>
         <INDEX NAME="uuid" UNIQUE="true" FIELDS="uuid"/>
         <INDEX NAME="courseid-userid" UNIQUE="false" FIELDS="courseid, userid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_nexusai_mod_blocks" COMMENT="One row per chat question blocked by the moderation, without its text or user">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timeday" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Start of the day (UTC). The time is not kept, so it cannot be matched with the site logs"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="courseid" TYPE="foreign" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="courseid-timeday" UNIQUE="false" FIELDS="courseid, timeday"/>
       </INDEXES>
     </TABLE>
   </TABLES>

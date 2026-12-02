@@ -101,6 +101,33 @@ async def record_llm_failure_and_maybe_alert(
     )
 
 
+async def record_context_failure_and_maybe_alert(
+    redis: redis_async.Redis,
+    *,
+    endpoint: str,
+) -> bool:
+    """Cuenta una falla al armar la pregunta con contexto y alerta si se superó
+    el umbral (el mismo de las fallas del LLM) — ASIST-07.
+
+    Hace falta una alerta propia porque el chat responde igual: sin esto, los
+    seguimientos se buscan sin contexto y nadie se entera.
+    """
+    settings = get_settings()
+    return await record_event_and_maybe_alert(
+        redis,
+        key_prefix=f"nexusai:alerts:context_failure:{settings.llm_failure_window_sec}",
+        window_sec=settings.llm_failure_window_sec,
+        threshold=settings.llm_failure_threshold,
+        title="🟡 NexusAI: el chat está buscando sin contexto",
+        message=(
+            f"{settings.llm_failure_threshold}+ fallas al armar la pregunta con "
+            f"contexto en los últimos {settings.llm_failure_window_sec}s. El chat "
+            "responde, pero busca el material solo con el último mensaje. Último "
+            f"endpoint: {endpoint}. El tipo de error está en el log nexusai.chat."
+        ),
+    )
+
+
 async def record_llm_slow_and_maybe_alert(
     redis: redis_async.Redis,
     *,
@@ -126,5 +153,37 @@ async def record_llm_slow_and_maybe_alert(
             f"{settings.llm_slow_threshold_count}+ respuestas del LLM por encima de "
             f"{settings.llm_slow_threshold_ms}ms en los últimos {settings.llm_slow_window_sec}s. "
             f"Último endpoint: {endpoint} ({latency_ms:.0f}ms)."
+        ),
+    )
+
+
+async def record_moderation_failure_and_maybe_alert(
+    redis: redis_async.Redis,
+    *,
+    endpoint: str,
+    source: str,
+) -> bool:
+    """Cuenta una falla de la moderación del chat y alerta si se superó el
+    umbral (el mismo de las fallas del LLM) — DEF-11.
+
+    Hace falta una alerta propia porque con MODERATION_FAIL_OPEN=true el chat
+    responde igual: sin esto, los mensajes pasan sin moderar y nadie se entera.
+    """
+    settings = get_settings()
+    effect = (
+        "Los mensajes pasan SIN moderar"
+        if source == "fail_open"
+        else "Los mensajes se rechazan"
+    )
+    return await record_event_and_maybe_alert(
+        redis,
+        key_prefix=f"nexusai:alerts:moderation_failure:{settings.llm_failure_window_sec}",
+        window_sec=settings.llm_failure_window_sec,
+        threshold=settings.llm_failure_threshold,
+        title="🔴 NexusAI: la moderación del chat está fallando",
+        message=(
+            f"{settings.llm_failure_threshold}+ fallas de la moderación en los últimos "
+            f"{settings.llm_failure_window_sec}s. {effect}. Último endpoint: {endpoint}. "
+            "El error está en el log nexusai.moderation."
         ),
     )

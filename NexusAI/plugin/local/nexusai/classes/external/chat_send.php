@@ -179,7 +179,7 @@ class chat_send extends external_api {
             $cleansessionid,
             !empty($params['multicourse'])
         );
-        $response = (new backend_client())->chat($turn->payload());
+        $response = $turn->ask(new backend_client());
 
         if (!isset($response['answer'])) {
             throw new \moodle_exception(

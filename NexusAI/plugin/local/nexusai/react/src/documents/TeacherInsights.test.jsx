@@ -227,6 +227,38 @@ describe("FaqDashboardPanel", () => {
         await waitFor(() => expect(getFaqTopics).toHaveBeenLastCalledWith(4, 365));
     });
 
+    it("muestra los pedidos de aclaración, los mensajes sin tema y los pendientes", async () => {
+        // Arrange.
+        getFaqTopics.mockResolvedValue({
+            total_questions: 8,
+            topics: [{ topic: "Derivadas", count: 8, clarifications: 5, example_questions: [] }],
+            pending: 3, offtopic: 2, conversation: 0, inappropriate: 1, unclear: 0, nocontext: 4,
+        });
+
+        // Act.
+        render(<FaqDashboardPanel courseId={4} />);
+
+        // Assert.
+        expect(await screen.findByText("5 pedidos de aclaración")).toBeInTheDocument();
+        expect(screen.getByRole("status")).toHaveTextContent("Falta clasificar 3 mensajes");
+        expect(screen.getByText("Fuera de tema: 2")).toBeInTheDocument();
+        expect(screen.getByText("Inapropiados: 1")).toBeInTheDocument();
+        expect(screen.getByText("Sin contexto: 4")).toBeInTheDocument();
+        expect(screen.queryByText(/Saludos y comentarios/)).not.toBeInTheDocument();
+    });
+
+    it("con mensajes pendientes y ningún tema no dice que no hay preguntas", async () => {
+        // Arrange.
+        getFaqTopics.mockResolvedValue({ total_questions: 0, topics: [], pending: 1 });
+
+        // Act.
+        render(<FaqDashboardPanel courseId={4} lang="en" />);
+
+        // Assert.
+        expect(await screen.findByText(/1 message still has to be classified/)).toBeInTheDocument();
+        expect(screen.queryByText(/Not enough questions/)).not.toBeInTheDocument();
+    });
+
     it("exporta los temas y avisa si falla la carga", async () => {
         // Arrange.
         const user = userEvent.setup();

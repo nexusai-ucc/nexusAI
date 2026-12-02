@@ -103,195 +103,10 @@
 }
 
 /* ============================================================
-   Dark mode (UX-11, #369)
-   Redefines the --nexusai-* tokens when the OS/browser is in dark
-   mode. It is not a mechanical inversion: the semantic colors (success,
-   error, warning) are recomputed to keep text readable on a colored
-   background.
-   Covers the whole widget: chat, search, study mode, calendar and
-   quiz. The teacher panel lives in .nexusai-documents (documents.css) and
-   has its own equivalent block.
-============================================================ */
-@media (prefers-color-scheme: dark) {
-    /* #818cf8 on its own translucent tint is 4.22:1 */
-    .nexusai-widget .nexusai-calendar-item__badge { color: var(--nexusai-primary-hover); }
-
-    .nexusai-widget {
-        --nexusai-primary:        #818cf8;
-        --nexusai-primary-hover:  #a5b4fc;
-        --nexusai-primary-solid:       #4f46e5;   /* #818cf8 is too light behind white text (2.98:1) */
-        --nexusai-primary-solid-hover: #4338ca;
-        --nexusai-primary-light:  rgba(129, 140, 248, 0.16);
-        --nexusai-primary-ring:   rgba(129, 140, 248, 0.36);
-        --nexusai-primary-subtle: #1f2942;
-
-        --nexusai-bg:             #0f172a;
-        --nexusai-bg-muted:       #1e293b;
-        --nexusai-bg-subtle:      #283548;
-        --nexusai-surface:        #172131;
-
-        --nexusai-border:         #334155;
-        --nexusai-border-strong:  #475569;
-        --nexusai-border-hover:   #4c5a80;
-
-        --nexusai-fg:             #e2e8f0;
-        --nexusai-fg-muted:       #94a3b8;
-        --nexusai-fg-subtle:      #94a3b8;
-
-        --nexusai-code-bg:        #020617;
-        --nexusai-code-fg:        #e2e8f0;
-
-        --nexusai-success-bg:     #0f2a1c;
-        --nexusai-success-fg:     #4ade80;
-        --nexusai-success-border: #1f5e3f;
-        --nexusai-danger-bg:      #2c1517;
-        --nexusai-danger-fg:      #f87171;
-        --nexusai-danger-border:  #7f2a2a;
-        --nexusai-danger-solid:   #ef4444;
-        --nexusai-warning-bg:     #2e2410;
-        --nexusai-warning-fg:     #fbbf24;
-        --nexusai-warning-border: #6b5417;
-        --nexusai-info-bg:        #16233d;
-        --nexusai-info-fg:        #93c5fd;
-        --nexusai-info-border:    #2f4a7a;
-
-        --nexusai-shadow-sm:      0 1px 2px 0 rgba(0,0,0,0.4);
-        --nexusai-shadow:         0 4px 6px -1px rgba(0,0,0,0.5), 0 2px 4px -1px rgba(0,0,0,0.4);
-        --nexusai-shadow-md:      0 10px 15px -3px rgba(0,0,0,0.55), 0 4px 6px -2px rgba(0,0,0,0.4);
-    }
-
-    /* ---- Specific tweaks of surfaces/colors not tokenized yet ---- */
-
-    /* Inline code in the assistant bubble: the dark violet has no contrast */
-    .nexusai-widget .nexusai-msg__markdown code { color: #c4b5fd; }
-
-    /* Chat error banner */
-    .nexusai-widget .nexusai-error {
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-widget .nexusai-error__text { color: var(--nexusai-danger-fg); }
-    .nexusai-widget .nexusai-btn--ghost {
-        color: var(--nexusai-danger-fg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-widget .nexusai-btn--ghost:hover { background: var(--nexusai-danger-bg); }
-
-    /* Feedback 👍/👎 */
-    .nexusai-widget .nexusai-msg__feedback-btn--active-up   { color: #4ade80; }
-    .nexusai-widget .nexusai-msg__feedback-btn--active-down { color: #f87171; }
-
-    /* Warning toast (success/error ones are already solid and readable) */
-    .nexusai-widget .nexusai-toast--warning {
-        background: var(--nexusai-warning-bg);
-        color: var(--nexusai-warning-fg) !important;
-        border-color: var(--nexusai-warning-border);
-    }
-
-    /* Quiz — options and feedback */
-    .nexusai-widget .nexusai-quiz__option--correct {
-        border-color: var(--nexusai-success-border);
-        background: var(--nexusai-success-bg);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-widget .nexusai-quiz__option--wrong {
-        border-color: var(--nexusai-danger-border);
-        background: var(--nexusai-danger-bg);
-        color: var(--nexusai-danger-fg);
-    }
-    .nexusai-widget .nexusai-quiz__option--selected .nexusai-quiz__option-letter,
-    .nexusai-widget .nexusai-quiz__option--correct .nexusai-quiz__option-letter,
-    .nexusai-widget .nexusai-quiz__option--wrong .nexusai-quiz__option-letter {
-        background: rgba(255, 255, 255, 0.14);
-    }
-    .nexusai-widget .nexusai-quiz__feedback--correct {
-        background: var(--nexusai-success-bg);
-        border-color: var(--nexusai-success-border);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-widget .nexusai-quiz__feedback--wrong {
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-        color: var(--nexusai-danger-fg);
-    }
-    .nexusai-widget .nexusai-quiz__input--error,
-    .nexusai-widget .nexusai-quiz__topic-error { border-color: #f87171; color: #f87171; }
-    .nexusai-widget .nexusai-quiz__final-icon--high {
-        background: var(--nexusai-success-bg);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-widget .nexusai-quiz__history-diff--easy   { background: var(--nexusai-success-bg); color: var(--nexusai-success-fg); }
-    .nexusai-widget .nexusai-quiz__history-diff--medium { background: var(--nexusai-warning-bg); color: var(--nexusai-warning-fg); }
-    .nexusai-widget .nexusai-quiz__history-diff--hard   { background: var(--nexusai-danger-bg);  color: var(--nexusai-danger-fg); }
-    .nexusai-widget .nexusai-quiz__history-pct--good { background: var(--nexusai-success-bg); color: var(--nexusai-success-fg); }
-    .nexusai-widget .nexusai-quiz__history-pct--mid  { background: var(--nexusai-warning-bg); color: var(--nexusai-warning-fg); }
-    .nexusai-widget .nexusai-quiz__history-pct--low  { background: var(--nexusai-danger-bg);  color: var(--nexusai-danger-fg); }
-
-    /* Review / repaso */
-    .nexusai-widget .nexusai-review__clear-btn {
-        color: var(--nexusai-danger-fg);
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-    }
-    .nexusai-widget .nexusai-review__clear-btn:hover { background: var(--nexusai-danger-border); }
-    .nexusai-widget .nexusai-review__opt--correct {
-        background: var(--nexusai-success-bg);
-        border-color: var(--nexusai-success-border);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-widget .nexusai-review__opt--wrong {
-        background: var(--nexusai-danger-bg);
-        border-color: var(--nexusai-danger-border);
-        color: var(--nexusai-danger-fg);
-    }
-    .nexusai-widget .nexusai-review__opt-letter { background: rgba(255, 255, 255, 0.1); }
-    .nexusai-widget .nexusai-review__badge--true_false { background: var(--nexusai-info-bg); color: var(--nexusai-info-fg); }
-    .nexusai-widget .nexusai-review__badge--open { background: var(--nexusai-success-bg); color: var(--nexusai-success-fg); }
-    .nexusai-widget .nexusai-review__explanation-label,
-    .nexusai-widget .nexusai-review__suggestions-header { color: var(--nexusai-primary-hover); }
-    .nexusai-widget .nexusai-review__suggestion-count {
-        background: var(--nexusai-danger-bg);
-        color: var(--nexusai-danger-fg);
-    }
-
-    /* Calendar — alert banner and badge */
-    .nexusai-widget .nexusai-calendar__alert-banner {
-        background: var(--nexusai-warning-bg);
-        border-color: var(--nexusai-warning-border);
-        color: var(--nexusai-warning-fg);
-    }
-    .nexusai-widget .nexusai-calendar__alert-badge {
-        background: var(--nexusai-warning-bg);
-        border-color: var(--nexusai-warning-border);
-        color: var(--nexusai-warning-fg);
-    }
-    .nexusai-widget .nexusai-calendar__feed-status--error,
-    .nexusai-widget .nexusai-search__summary-text--error { color: var(--nexusai-danger-fg); }
-
-    /* Study streak */
-    .nexusai-widget .nexusai-study__streak { color: #fb923c; }
-
-    /* Teacher onboarding (checklist) */
-    .nexusai-widget .nexusai-onb__alldone,
-    .nexusai-widget .nexusai-onb__status--done,
-    .nexusai-widget .nexusai-onb__step--done .nexusai-onb__step-marker {
-        background: var(--nexusai-success-bg);
-        color: var(--nexusai-success-fg);
-    }
-    .nexusai-widget .nexusai-onb__status--pending {
-        background: var(--nexusai-warning-bg);
-        color: var(--nexusai-warning-fg);
-    }
-
-    /* "Online" state of the header — the green stays the same, only the dot */
-    .nexusai-widget .nexusai-panel__status-dot { background: #4ade80; }
-}
-
-/* ============================================================
    Docked panel (RDS-01) — sidebar docked to the right edge, full height
    under Moodle's navbar, instead of the floating dropdown anchored under
-   the icon UX-02 used. ChatApp.jsx narrows #page-content via JS when the
-   panel is open (a real push of the course content, not an overlay).
+   the icon UX-02 used. It overlays the course content (nothing is pushed).
+   Always light, like Moodle's Boost theme: there is no automatic dark mode.
 ============================================================ */
 .nexusai-panel {
     position: fixed;
@@ -1544,9 +1359,79 @@
         border-radius: var(--nexusai-radius-xl) var(--nexusai-radius-xl) 0 0;
         border-bottom: none;
     }
+    .nexusai-panel {
+        max-height: calc(100dvh - 56px);
+        height: calc(100dvh - 56px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.18);
+        animation: nexusai-sheet-up 0.22s ease-out;
+    }
     .nexusai-input__textarea {
         font-size: 16px; /* avoids zoom on iOS */
     }
+
+    /* Header: up to five actions share the row with the title, so the
+       avatar goes away and the status line stays on one line. */
+    .nexusai-panel__header { padding: 8px 6px 8px 16px; gap: 8px; }
+    .nexusai-panel__title-wrap { flex: 1; }
+    .nexusai-panel__avatar { display: none; }
+    .nexusai-panel__title { font-size: 15px; }
+    .nexusai-panel__status {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.3;
+    }
+    .nexusai-panel__status-dot {
+        display: inline-block;
+        margin-right: 5px;
+        vertical-align: middle;
+    }
+    .nexusai-panel__actions { gap: 0; }
+    .nexusai-panel__actions .nexusai-icon-btn { min-width: 40px; }
+
+    /* Collapsed rail -> floating action button in the bottom-right
+       corner (above Safari's toolbar), instead of a full-height strip
+       covering the right edge of the course. */
+    .nexusai-rail {
+        top: auto;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        right: 16px;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        gap: 0;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4f46e5 0%, #2563eb 55%, #0ea5e9 100%);
+        color: #fff;
+        box-shadow: 0 8px 24px rgba(79, 70, 229, 0.38), 0 2px 6px rgba(15, 23, 42, 0.18);
+    }
+    .nexusai-rail:hover,
+    .nexusai-rail:active {
+        background: linear-gradient(135deg, #4338ca 0%, #1d4ed8 55%, #0284c7 100%);
+    }
+    .nexusai-rail:focus-visible {
+        outline: 3px solid #a5b4fc;
+        outline-offset: 3px;
+    }
+    .nexusai-rail__icon svg { width: 26px; height: 26px; }
+    .nexusai-rail__label {
+        /* visually hidden; the button keeps its aria-label */
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+}
+
+@keyframes nexusai-sheet-up {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
 /* ── Multi-course toggle (Feature B) ── */
