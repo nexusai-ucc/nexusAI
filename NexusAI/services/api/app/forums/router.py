@@ -484,7 +484,8 @@ Sos un asistente académico que ayuda a responder preguntas en foros universitar
 Generá una respuesta clara y útil basándote en el contexto del hilo y, si se provee,
 en el material del curso. Respondé en el mismo idioma que la pregunta (español o inglés).
 No inventes información que no esté en el hilo o en el material del curso.
-Si usás información del material, citá el nombre del archivo entre paréntesis.
+No menciones nombres de archivos, documentos ni fuentes: la respuesta la publica el docente
+y puede apoyarse en material que los alumnos todavía no ven.
 """
 
 _SUGGEST_USER_TMPL = """\
@@ -504,6 +505,22 @@ _MATERIAL_SECTION_TMPL = """\
 MATERIAL DEL CURSO (fragmentos relevantes recuperados por búsqueda semántica):
 {context}
 """
+
+
+# Red de seguridad por si el modelo cita igual una fuente: «(fuente: "x.pdf")»,
+# «[Fuente: x.pdf]» o un paréntesis que nombra un archivo. La sugerencia la
+# publica el docente y puede venir de material oculto para los alumnos.
+_SOURCE_MENTION_RE = _re.compile(
+    r"\s*[\(\[][^()\[\]]*?(?:\bfuentes?\b|\bsources?\b|\.(?:pdf|docx?|pptx?|txt|md)\b)[^()\[\]]*[\)\]]",
+    _re.IGNORECASE,
+)
+
+
+def _strip_source_mentions(text: str) -> str:
+    """Quita de la sugerencia las citas de archivos o fuentes entre paréntesis o corchetes."""
+    cleaned = _SOURCE_MENTION_RE.sub("", text)
+    cleaned = _re.sub(r"[ \t]+([.,;:!?])", r"\1", cleaned)
+    return cleaned.strip()
 
 
 # ─────────────────────────────────────────────────────────────
@@ -609,7 +626,7 @@ async def suggest_reply(
         ) from exc
 
     return SuggestReplyResponse(
-        suggested_reply=result.text.strip(),
+        suggested_reply=_strip_source_mentions(result.text),
         has_course_material=has_material,
         sources_used=sources_used,
     )

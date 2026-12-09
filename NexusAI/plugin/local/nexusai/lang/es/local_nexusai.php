@@ -117,6 +117,7 @@ $string['forum_suggest_close'] = 'Cerrar sugerencia';
 $string['forum_suggest_empty'] = 'NexusAI: no se pudo generar una sugerencia.';
 $string['forum_suggest_error'] = 'NexusAI: error al generar la sugerencia. Intentá de nuevo.';
 $string['forum_suggest_material'] = 'Con material del curso';
+$string['forum_suggest_signature'] = '— Respuesta sugerida por NexusAI y revisada por el docente.';
 $string['forum_suggest_title'] = 'NexusAI sugiere:';
 $string['forum_suggest_use'] = 'Usar esta respuesta';
 $string['forum_suggest_working'] = 'Generando…';

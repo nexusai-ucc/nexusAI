@@ -12,6 +12,9 @@ Versionado siguiendo [Semantic Versioning](https://semver.org/lang/es/).
 - docs(site): guía de instalación completa (servidor paso a paso, plugin, conexión, activar cursos, problemas comunes) y tutorial para docentes y alumnos, en español e inglés, con comentarios por giscus: `/instalacion/`, `/en/install/`, `/tutorial/`, `/en/tutorial/`
 
 ### Corregido
+- fix(plugin): «Usar esta respuesta» de la sugerencia de NexusAI en el foro no pegaba el texto: buscaba el campo `message` y la respuesta rápida de Moodle 4.x/5.x usa `post` (y el editor completo `message[text]` con TinyMCE). Si no encuentra dónde pegar, el panel queda abierto
+- fix(plugin): al pegar la sugerencia del foro se agrega la firma «— Respuesta sugerida por NexusAI y revisada por el docente.» (el docente la puede borrar antes de enviar)
+- fix(api): `POST /forums/suggest-reply` ya no nombra archivos ni fuentes en la sugerencia (puede usar material oculto para los alumnos, porque busca con lo que ve el docente); el prompt lo pide y un filtro quita las citas que se cuelen
 - fix(selfhost): `docker-compose.selfhost.yml` de `nexusai-backend` guarda los archivos subidos en un volumen (sin él no se guardaba el original y «Reindexar» fallaba), suma HTTPS opcional con Caddy (perfil `https`) y `API_BIND` para no publicar el puerto hacia afuera; `.env.example` trae `COMPOSE_FILE` y `ENV=production`
 - fix(api): `ALERT_EMAIL_TO` (y `NEXUSAI_ALERT_EMAIL_TO` del watchdog) ya no tiene como default el correo del responsable del piloto: sin destinatario no se manda nada. **Antes de desplegar**, staging y producción tienen que tener `ALERT_EMAIL_TO` en su `.env`
 - docs(site): la portada decía que con purgar cachés el asistente aparecía en todos los cursos (viene apagado por curso desde la 0.19.0) y listaba solo PDF, DOCX y TXT

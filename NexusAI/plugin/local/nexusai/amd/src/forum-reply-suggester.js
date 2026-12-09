@@ -37,6 +37,9 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
     var COMPONENT = 'local_nexusai';
     var BTN_ID = 'nexusai-suggest-reply-btn';
     var PANEL_ID = 'nexusai-reply-suggestion-panel';
+    // Reply text fields: "post" in the in-page reply form (Moodle 4.x/5.x),
+    // "message[text]" in the full editor form, "message" in older layouts.
+    var TEXTAREA_SELECTOR = 'textarea[name="post"], textarea[name="message[text]"], textarea[name="message"]';
 
     var discussionid, courseid;
     var strings = null;
@@ -56,6 +59,7 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
             'forum_suggest_empty',
             'forum_suggest_error',
             'forum_suggest_material',
+            'forum_suggest_signature',
             'forum_suggest_title',
             'forum_suggest_use',
             'forum_suggest_working',
@@ -126,14 +130,23 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
      *
      * @param {string}  text   Suggested reply.
      * @param {Element} formEl The reply form.
+     * @returns {boolean} Whether a field was found and filled.
      */
     function fillReplyForm(text, formEl) {
-        // Plain textarea.
-        var textarea = formEl.querySelector('textarea[name="message"]');
+        var textarea = formEl.querySelector(TEXTAREA_SELECTOR);
         if (textarea) {
-            textarea.value = text;
-            textarea.dispatchEvent(new Event('input', {bubbles: true}));
-            return;
+            // When TinyMCE manages the textarea, the content lives in the editor:
+            // writing only the hidden textarea would be overwritten on submit.
+            var tiny = window.tinymce && textarea.id ? window.tinymce.get(textarea.id) : null;
+            if (tiny) {
+                tiny.setContent(escapeHtml(text).replace(/\n/g, '<br>'));
+                tiny.fire('change');
+            } else {
+                textarea.value = text;
+                textarea.dispatchEvent(new Event('input', {bubbles: true}));
+            }
+            textarea.focus();
+            return true;
         }
 
         // Rich text editor (contenteditable).
@@ -141,7 +154,10 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
         if (editor) {
             editor.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
             editor.dispatchEvent(new Event('input', {bubbles: true}));
+            return true;
         }
+
+        return false;
     }
 
     /**
@@ -202,8 +218,12 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
         });
 
         document.getElementById('nexusai-rsp-use').addEventListener('click', function() {
-            fillReplyForm(suggestedReply, formEl);
-            panel.parentNode.removeChild(panel);
+            // Keep the panel if there is nowhere to paste, so the text is not lost.
+            // Sign the reply so students know it was drafted with NexusAI;
+            // the teacher can still edit or remove the line before posting.
+            if (fillReplyForm(suggestedReply + '\n\n' + strings.forum_suggest_signature, formEl)) {
+                panel.parentNode.removeChild(panel);
+            }
         });
     }
 
@@ -290,7 +310,7 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
         });
 
         // Insert before the textarea / editor.
-        var textarea = formEl.querySelector('textarea[name="message"], [contenteditable="true"]');
+        var textarea = formEl.querySelector(TEXTAREA_SELECTOR + ', [contenteditable="true"]');
         if (textarea) {
             textarea.parentNode.insertBefore(btn, textarea);
         } else {

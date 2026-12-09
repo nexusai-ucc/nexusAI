@@ -117,6 +117,7 @@ $string['forum_suggest_close'] = 'Close suggestion';
 $string['forum_suggest_empty'] = 'NexusAI: could not generate a suggestion.';
 $string['forum_suggest_error'] = 'NexusAI: error generating the suggestion. Try again.';
 $string['forum_suggest_material'] = 'With course material';
+$string['forum_suggest_signature'] = '— Reply suggested by NexusAI and reviewed by the teacher.';
 $string['forum_suggest_title'] = 'NexusAI suggests:';
 $string['forum_suggest_use'] = 'Use this reply';
 $string['forum_suggest_working'] = 'Generating…';
