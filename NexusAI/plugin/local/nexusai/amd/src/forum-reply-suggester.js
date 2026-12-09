@@ -59,6 +59,7 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
             'forum_suggest_empty',
             'forum_suggest_error',
             'forum_suggest_material',
+            'forum_suggest_signature',
             'forum_suggest_title',
             'forum_suggest_use',
             'forum_suggest_working',
@@ -218,7 +219,9 @@ define(['core/ajax', 'core/notification', 'core/str'], function(Ajax, Notificati
 
         document.getElementById('nexusai-rsp-use').addEventListener('click', function() {
             // Keep the panel if there is nowhere to paste, so the text is not lost.
-            if (fillReplyForm(suggestedReply, formEl)) {
+            // Sign the reply so students know it was drafted with NexusAI;
+            // the teacher can still edit or remove the line before posting.
+            if (fillReplyForm(suggestedReply + '\n\n' + strings.forum_suggest_signature, formEl)) {
                 panel.parentNode.removeChild(panel);
             }
         });
