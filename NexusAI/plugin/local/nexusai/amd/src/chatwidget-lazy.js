@@ -29419,10 +29419,15 @@ function BudgetBar({
   if (!status?.daily) return null;
   const daily = status.daily;
   const hourly = status.hourly;
-  const percent = Math.max(0, Math.min(100, daily.percentused ?? 0));
-  const exhausted = daily.remaining <= 0 || hourly && hourly.remaining <= 0;
+  // DEF-12: the day also has a limit of questions, which counts even with tokens
+  // left or with the user's own key. The bar follows the closest limit.
+  const requests = status.requests;
+  const noQuestions = Boolean(requests) && requests.remaining <= 0;
+  const percent = Math.max(0, Math.min(100, Math.max(daily.percentused ?? 0, requests?.percentused ?? 0)));
+  const exhausted = noQuestions || daily.remaining <= 0 || hourly && hourly.remaining <= 0;
   const warning = !exhausted && percent >= WARN_AT;
-  const window = daily.remaining <= 0 ? daily : hourly;
+  const tokenWindow = daily.remaining <= 0 ? daily : hourly;
+  const window = noQuestions ? requests : tokenWindow;
   const L = lang === "es" ? {
     title: "Tu límite del asistente",
     left: n => `Te quedan unas ${n} preguntas hoy`,
@@ -29437,8 +29442,8 @@ function BudgetBar({
     outByok: (p, w) => `You reached ${w === "daily" ? "today's" : "this hour's"} limit. You keep going with your ${p} API key.`
   };
 
-  // "My API key": past the limit, the chat keeps answering with the user's key.
-  const byok = exhausted && status.userllm?.active;
+  // "My API key": past the token limit, the chat keeps answering with the user's key.
+  const byok = exhausted && !noQuestions && status.userllm?.active;
   const text = byok ? L.outByok(status.userllm.providerlabel, daily.remaining <= 0 ? "daily" : "hourly") : exhausted ? L.out(renewTime(window?.resetsinsec ?? 0, lang)) : warning ? `${L.warn(percent)} ${L.left(daily.questionsleft)}` : L.left(daily.questionsleft);
   const state = exhausted ? "out" : warning ? "warn" : "ok";
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
