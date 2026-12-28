@@ -148,6 +148,8 @@ final class local_data_test extends \advanced_testcase {
         $usage = $DB->get_record('local_nexusai_usage', ['userid' => $this->student->id], '*', MUST_EXIST);
         $this->assertSame('student', $usage->role);
         $this->assertSame('google', $usage->provider);
+        $this->assertSame($turn->question->uuid, $usage->requestid);
+        $this->assertSame(55, usage_store::average_question_tokens((int) $this->student->id));
         $budget = usage_store::budget((int) $this->student->id, 'student');
         $this->assertSame('backend', $budget['source']);
         $this->assertSame(55, $budget['daily']['used']);
@@ -337,6 +339,52 @@ final class local_data_test extends \advanced_testcase {
         $this->assertSame('student', $status['role']);
         $this->assertSame(8000, $status['daily']['limit']);
         $this->assertSame(1, $status['daily']['questionsleft']);
+    }
+
+    /**
+     * DEF-12: the questions left also follow the limit of questions per day.
+     */
+    public function test_def12_questions_left_follow_the_daily_question_limit(): void {
+        $this->setUser($this->student);
+        $userid = (int) $this->student->id;
+        $window = ['limit' => 80000, 'used' => 0, 'remaining' => 80000, 'resets_in_sec' => 100];
+        $requests = ['limit' => 50, 'used' => 47, 'remaining' => 3, 'resets_in_sec' => 100];
+        usage_store::remember_budget($userid, 'student', ['hourly' => $window, 'daily' => $window, 'requests' => $requests]);
+
+        // The tokens would allow 18 questions, but only 3 of the day are left.
+        $status = external\budget_status::execute((int) $this->course->id);
+        $this->assertSame(3, $status['daily']['questionsleft']);
+        $this->assertSame(47, $status['requests']['used']);
+        $this->assertSame(94, $status['requests']['percentused']);
+
+        // The tokens run out first: they decide.
+        $daily = ['limit' => 80000, 'used' => 75000] + $window;
+        usage_store::remember_budget($userid, 'student', ['hourly' => $window, 'daily' => $daily, 'requests' => $requests]);
+        $status = external\budget_status::execute((int) $this->course->id);
+        $this->assertSame(1, $status['daily']['questionsleft']);
+    }
+
+    /**
+     * DEF-12: a backend that does not report the questions of the day: they are counted here.
+     */
+    public function test_def12_questions_of_the_day_are_estimated(): void {
+        $this->setUser($this->student);
+        $userid = (int) $this->student->id;
+        $cid = (int) $this->course->id;
+        $call = ['feature' => 'chat.stream', 'prompt_tokens' => 90, 'completion_tokens' => 10];
+        // Two calls of the same question count once; the user's own key counts too; a quiz does not.
+        usage_store::record_calls($userid, $cid, 'student', [$call, $call], 'req-1');
+        usage_store::record_calls($userid, $cid, 'student', [$call + ['byok' => true]], 'req-2');
+        usage_store::record_calls($userid, $cid, 'student', [['feature' => 'quiz.generate', 'prompt_tokens' => 9]], 'req-3');
+
+        $budget = usage_store::budget($userid, 'student');
+        $this->assertSame(usage_store::DEFAULT_DAILY_QUESTIONS, $budget['requests']['limit']);
+        $this->assertSame(2, $budget['requests']['used']);
+        $this->assertSame(48, $budget['requests']['remaining']);
+
+        // Cheap questions: the tokens would allow hundreds, the day only 48.
+        $status = external\budget_status::execute($cid);
+        $this->assertSame(48, $status['daily']['questionsleft']);
     }
 
     /**
