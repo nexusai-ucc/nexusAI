@@ -235,7 +235,14 @@ class chat_turn {
             );
         }
         if ($withusage && is_array($done['usage'] ?? null)) {
-            usage_store::record_calls($this->userid, $this->courseid, $this->role(), $done['usage']);
+            // The question's uuid groups the calls of one question (DEF-12).
+            usage_store::record_calls(
+                $this->userid,
+                $this->courseid,
+                $this->role(),
+                $done['usage'],
+                $this->question->uuid
+            );
         }
         if (is_array($done['budget'] ?? null)) {
             usage_store::remember_budget($this->userid, $this->role(), $done['budget']);

@@ -5,6 +5,12 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Fixed: the "questions left today" counter only looked at the token limit. It
+  now shows the lowest of the tokens left and the chat questions left in the
+  day, and says so when the questions run out, also with "My API key"
+  (DEF-12). With an older backend, Moodle counts the questions itself.
+- Fixed: the streamed chat stored its usage without a request id, so the
+  counter hardly ever used the student's own average of tokens per question.
 - Fixed: a chat question rejected by the backend's moderation stayed in the
   conversation and was sent to the model as history with the next question.
   It is now deleted, with and without streaming, and so is the conversation

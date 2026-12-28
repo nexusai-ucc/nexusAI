@@ -56,6 +56,9 @@ class usage_store {
     /** @var int Tokens of one chat question when the user has no history yet. */
     const DEFAULT_QUESTION_TOKENS = 4400;
 
+    /** @var int Chat questions per day, the backend's default, until it reports its own. */
+    const DEFAULT_DAILY_QUESTIONS = 50;
+
     /** @var array Window length of each budget, in seconds. */
     const WINDOWS = ['hourly' => HOURSECS, 'daily' => DAYSECS];
 
@@ -146,7 +149,7 @@ class usage_store {
      *
      * @param int $userid User.
      * @param string $role student or teacher.
-     * @param array $budget {hourly:{limit,used,remaining,resets_in_sec}, daily:{...}}.
+     * @param array $budget {hourly:{limit,used,remaining,resets_in_sec}, daily:{...}, requests:{...}}.
      */
     public static function remember_budget(int $userid, string $role, array $budget): void {
         $cache = \cache::make('local_nexusai', 'budget');
@@ -160,9 +163,12 @@ class usage_store {
      * otherwise estimates it from the chat usage stored here in the current
      * window (the backend counts only the chat against the budget).
      *
+     * The requests entry is the limit of chat questions per day, which applies even
+     * with tokens left or with the user's own API key.
+     *
      * @param int $userid User.
      * @param string $role student or teacher.
-     * @return array{source:string, hourly:array, daily:array}
+     * @return array{source:string, hourly:array, daily:array, requests:array}
      */
     public static function budget(int $userid, string $role): array {
         $role = $role === 'teacher' ? 'teacher' : 'student';
@@ -189,7 +195,53 @@ class usage_store {
                 'resets_in_sec' => $length - ($now % $length),
             ];
         }
+        $out['requests'] = self::daily_questions($userid, is_array($cached) ? $cached : [], $now);
         return $out;
+    }
+
+    /**
+     * Chat questions used and left today.
+     *
+     * Older backends do not report them: they are counted from the usage stored here.
+     *
+     * @param int $userid User.
+     * @param array $cached Latest value kept by remember_budget(), or an empty array.
+     * @param int $now Unix time.
+     * @return array{limit:int, used:int, remaining:int, percent_used:int, resets_in_sec:int}
+     */
+    private static function daily_questions(int $userid, array $cached, int $now): array {
+        $start = $now - ($now % DAYSECS);
+        $reported = $cached['budget']['requests'] ?? null;
+        $limit = max(0, (int) ($reported['limit'] ?? self::DEFAULT_DAILY_QUESTIONS));
+        $fresh = $reported !== null && (int) $cached['time'] >= $start;
+        $used = $fresh ? (int) ($reported['used'] ?? 0) : self::chat_questions_since($userid, $start);
+        $used = min($used, $limit);
+        return [
+            'limit' => $limit,
+            'used' => $used,
+            'remaining' => $limit - $used,
+            'percent_used' => $limit > 0 ? intdiv($used * 100, $limit) : 100,
+            'resets_in_sec' => DAYSECS - ($now % DAYSECS),
+        ];
+    }
+
+    /**
+     * Chat questions of a user since a time, in any role and with any API key,
+     * as the backend counts them.
+     *
+     * @param int $userid User.
+     * @param int $since Unix time.
+     * @return int
+     */
+    private static function chat_questions_since(int $userid, int $since): int {
+        global $DB;
+        $like = $DB->sql_like('feature', ':feature');
+        return (int) $DB->get_field_sql(
+            "SELECT COUNT(DISTINCT requestid)
+               FROM {local_nexusai_usage}
+              WHERE userid = :userid AND timecreated >= :since AND $like",
+            ['userid' => $userid, 'since' => $since, 'feature' => 'chat.%']
+        );
     }
 
     /**
@@ -217,6 +269,8 @@ class usage_store {
     /**
      * Average tokens of one chat question for a user, to turn tokens into questions.
      *
+     * Rows without a request id cannot be grouped into questions and are left out.
+     *
      * @param int $userid User.
      * @return int Tokens; a default when there is no history.
      */
@@ -225,7 +279,8 @@ class usage_store {
         $row = $DB->get_record_sql(
             "SELECT COUNT(DISTINCT requestid) AS questions, COALESCE(SUM(prompttokens + completiontokens), 0) AS tokens
                FROM {local_nexusai_usage}
-              WHERE userid = :userid AND timecreated >= :since AND byok = 0 AND " . $DB->sql_like('feature', ':feature'),
+              WHERE userid = :userid AND timecreated >= :since AND byok = 0
+                AND requestid IS NOT NULL AND " . $DB->sql_like('feature', ':feature'),
             ['userid' => $userid, 'since' => time() - 30 * DAYSECS, 'feature' => 'chat.%']
         );
         if (!$row || (int) $row->questions === 0 || (int) $row->tokens === 0) {
