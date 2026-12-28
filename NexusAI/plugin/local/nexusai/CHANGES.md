@@ -5,6 +5,8 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Updated: DOMPurify 3.5.1, which cleans the HTML of the chat answers
+  (GHSA-hrxw-jjj6-2g2j). The plugin does not use the affected option.
 - Fixed: a chat question rejected by the backend's moderation stayed in the
   conversation and was sent to the model as history with the next question.
   It is now deleted, with and without streaming, and so is the conversation

@@ -33,6 +33,10 @@ jobs:
   # documentada en docs/security/owasp-audit-2026-08.md — no silenciar
   # todo, solo estos IDs puntuales, así cualquier vulnerabilidad NUEVA
   # sigue rompiendo el build.
+  #
+  # CVE-2026-137940 (Pillow 13.0.0, 22/12/2026): no hay versión corregida. La
+  # falla está en ImageMath, que no usamos: el OCR solo abre imágenes con
+  # Image.open. SACAR este ID apenas salga un Pillow corregido.
   # ----------------------------------------------------------------
   dependency-scan:
     name: pip-audit
@@ -69,7 +73,8 @@ jobs:
             --ignore-vuln PYSEC-2026-1943 \
             --ignore-vuln PYSEC-2026-1941 \
             --ignore-vuln PYSEC-2026-2281 \
-            --ignore-vuln PYSEC-2026-2280
+            --ignore-vuln PYSEC-2026-2280 \
+            --ignore-vuln CVE-2026-137940
 
   # ----------------------------------------------------------------
   # Lint + type check (rápido, no necesita servicios)
