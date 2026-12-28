@@ -65,6 +65,38 @@ describe("BudgetBar (DATA-05)", () => {
         expect(await screen.findByText(/Llegaste al límite. Se renueva a las/)).toBeInTheDocument();
     });
 
+    // DEF-12: the chat also has a limit of questions per day.
+    const requests = (used, limit = 50) => ({
+        limit, used, remaining: limit - used, percentused: Math.floor((used * 100) / limit), resetsinsec: 3600,
+    });
+
+    it("says the limit was reached when the day's questions run out, even with tokens left", async () => {
+        const s = { ...status(20, 32000, 0), requests: requests(50) };
+        render(<BudgetBar courseId={3} fetchStatus={vi.fn().mockResolvedValue(s)} />);
+        expect(await screen.findByText(/Llegaste al límite. Se renueva a las/)).toBeInTheDocument();
+        expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "100");
+    });
+
+    it("does not promise the user's own key when the day's questions run out", async () => {
+        const s = {
+            ...status(100, 0, 0),
+            requests: requests(50),
+            userllm: { active: true, providerlabel: "Anthropic" },
+        };
+        render(<BudgetBar courseId={3} fetchStatus={vi.fn().mockResolvedValue(s)} />);
+        expect(await screen.findByText(/Llegaste al límite. Se renueva a las/)).toBeInTheDocument();
+        expect(screen.queryByText(/Seguís con tu API key/)).not.toBeInTheDocument();
+    });
+
+    it("uses the limit that is closest to running out", async () => {
+        const s = { ...status(20, 32000, 5), requests: requests(45) };
+        render(<BudgetBar courseId={3} fetchStatus={vi.fn().mockResolvedValue(s)} />);
+        expect(
+            await screen.findByText("Usaste el 90% del límite de hoy. Te quedan unas 5 preguntas hoy")
+        ).toBeInTheDocument();
+        expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "90");
+    });
+
     it("shows nothing when there is no status (outside Moodle or error)", async () => {
         const fetch = vi.fn().mockResolvedValue(null);
         const { container } = render(<BudgetBar courseId={3} fetchStatus={fetch} />);

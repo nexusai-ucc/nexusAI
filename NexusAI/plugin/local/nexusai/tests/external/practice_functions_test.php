@@ -175,5 +175,7 @@ final class practice_functions_test extends external_testcase {
         $this->assertArrayHasKey('hourly', $result);
         $this->assertSame(0, $result['daily']['used']);
         $this->assertGreaterThanOrEqual(0, $result['daily']['questionsleft']);
+        $this->assertSame(0, $result['requests']['used']);
+        $this->assertLessThanOrEqual($result['requests']['limit'], $result['daily']['questionsleft']);
     }
 }
