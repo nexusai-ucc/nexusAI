@@ -5,6 +5,11 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Added: the web service `local_nexusai_exam_create` creates a Moodle quiz from
+  the reviewed exam questions, in the chosen unit, with its questions in the
+  quiz's own bank. It is created hidden, with one attempt and the answers shown
+  after it closes, unless the teacher chooses otherwise. `local_nexusai_exams`
+  has the new fields `cmid`, `notifystudents` and `timenotified` (#737).
 - Fixed: the "questions left today" counter only looked at the token limit. It
   now shows the lowest of the tokens left and the chat questions left in the
   day, and says so when the questions run out, also with "My API key"

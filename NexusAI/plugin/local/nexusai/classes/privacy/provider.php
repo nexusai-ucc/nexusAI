@@ -71,7 +71,8 @@ class provider implements
         'local_nexusai_usage' => ['role', 'feature', 'provider', 'model', 'fallback', 'byok', 'prompttokens', 'completiontokens',
             'cachedprompttokens', 'embeddingtokens', 'audioseconds', 'costusd', 'cachehit', 'savedtokens', 'latencyms',
             'status', 'timecreated'],
-        'local_nexusai_exams' => ['uuid', 'params', 'includepracticed', 'allnew', 'examdate', 'timereleased', 'timecreated'],
+        'local_nexusai_exams' => ['uuid', 'params', 'includepracticed', 'allnew', 'examdate', 'timereleased', 'timecreated',
+            'cmid', 'notifystudents', 'timenotified'],
     ];
 
     /** Tables whose rows are kept without the user on a deletion request: they hold metrics, not content. */
@@ -148,7 +149,8 @@ class provider implements
             'local_nexusai_usage' => ['userid', 'courseid', 'role', 'feature', 'prompttokens', 'completiontokens', 'costusd',
                 'timecreated'],
             'local_nexusai_qbank_use' => ['userid', 'purpose', 'timecreated'],
-            'local_nexusai_exams' => ['userid', 'courseid', 'params', 'examdate', 'timecreated'],
+            'local_nexusai_exams' => ['userid', 'courseid', 'params', 'examdate', 'timecreated', 'cmid', 'notifystudents',
+                'timenotified'],
         ];
         foreach ($tables as $table => $fields) {
             $described = [];
