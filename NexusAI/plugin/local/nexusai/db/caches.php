@@ -32,4 +32,11 @@ $definitions = [
         'simpledata' => false,
         'ttl' => DAYSECS,
     ],
+    // Exams that had nobody to notify, so they are not evaluated again on every run (CAL-08).
+    'examnorecipients' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 15 * MINSECS,
+    ],
 ];

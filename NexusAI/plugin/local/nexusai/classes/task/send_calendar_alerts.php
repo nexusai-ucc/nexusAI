@@ -18,9 +18,9 @@
  * Scheduled task — sends NexusAI calendar notifications (CAL-02).
  *
  * Runs every hour. Reads local_nexusai_cal_alerts for alerts whose notification
- * time has already arrived (now >= event_timestamp - days_before * 1 day), sends
- * Moodle's native notification to each student, and then marks the alert as
- * notified to avoid duplicates.
+ * time has already arrived (now >= event start - days_before * 1 day, with the
+ * event's current date), sends Moodle's native notification to each student, and
+ * then marks the alert as notified to avoid duplicates.
  *
  * @package    local_nexusai
  * @copyright  2026 NexusAI Team — UCC
@@ -51,27 +51,27 @@ class send_calendar_alerts extends \core\task\scheduled_task {
             return;
         }
 
-        $alerts = array_map(static fn($a) => [
-            'id' => (int) $a->id,
-            'user_id' => (int) $a->userid,
-            'course_id' => (int) $a->courseid,
-            'event_name' => (string) $a->eventname,
-        ], \local_nexusai\local\calendar_store::due(time()));
+        \local_nexusai\local\calendar_store::delete_orphans();
 
-        if (empty($alerts)) {
-            return;
-        }
-
-        foreach ($alerts as $alert) {
-            $userid = (int) ($alert['user_id'] ?? 0);
+        foreach (\local_nexusai\local\calendar_store::due(time()) as $alert) {
+            $userid = (int) $alert->userid;
             if ($userid <= 0) {
                 continue;
             }
 
             // The course turned NexusAI off: the alert stays pending and goes
             // out if it is turned on again.
-            $alertcourseid = (int) ($alert['course_id'] ?? 0);
-            if ($alertcourseid > 0 && !\local_nexusai\local\course_guard::is_enabled($alertcourseid)) {
+            $courseid = (int) $alert->courseid;
+            if (!\local_nexusai\local\course_guard::is_enabled($courseid)) {
+                continue;
+            }
+
+            // A group event is only for its group and for who can see every group.
+            $context = \context_course::instance($courseid);
+            if (
+                $alert->groupid && !groups_is_member($alert->groupid, $userid)
+                    && !has_capability('moodle/site:accessallgroups', $context, $userid)
+            ) {
                 continue;
             }
 
@@ -80,7 +80,7 @@ class send_calendar_alerts extends \core\task\scheduled_task {
                 continue;
             }
 
-            $eventname = (string) ($alert['event_name'] ?? '');
+            $eventname = format_string($alert->eventname, true, ['context' => $context, 'escape' => false]);
 
             $noreply    = \core_user::get_noreply_user();
             $fromemail  = trim(get_config('local_nexusai', 'alert_from_email'));
@@ -98,14 +98,14 @@ class send_calendar_alerts extends \core\task\scheduled_task {
             $message->fullmessage        = get_string('cal_alert_body', 'local_nexusai', $eventname);
             $message->fullmessageformat  = FORMAT_PLAIN;
             $message->fullmessagehtml    = '<p>'
-                . get_string('cal_alert_body', 'local_nexusai', format_string($eventname))
+                . get_string('cal_alert_body', 'local_nexusai', s($eventname))
                 . '</p>';
             $message->smallmessage       = $eventname;
             $message->notification       = 1;
 
             message_send($message);
 
-            \local_nexusai\local\calendar_store::mark_notified($alert['id']);
+            \local_nexusai\local\calendar_store::mark_notified((int) $alert->id);
         }
     }
 }

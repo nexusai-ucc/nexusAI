@@ -18,8 +18,8 @@
  * Message providers (notification types) for local_nexusai.
  *
  * Registers Moodle's native notification types: CAL-02 (calendar alerts
- * configured by the student) and CAL-03 (new material uploaded to the
- * course). Appear under User preferences → Notifications.
+ * configured by the student), CAL-03 (new material uploaded to the course)
+ * and CAL-08 (new exam published). Appear under User preferences → Notifications.
  *
  * @package    local_nexusai
  * @copyright  2026 NexusAI Team — UCC
@@ -36,4 +36,14 @@ $messageproviders = [
 
     // CAL-03 — fires when a teacher uploads new material to the course.
     'newmaterial' => [],
+
+    // CAL-08 — an exam created from NexusAI became visible to students.
+    // No capability: Moodle checks it in the system context, where students have none,
+    // and the preference would disappear for them.
+    'newexam' => [
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+        ],
+    ],
 ];

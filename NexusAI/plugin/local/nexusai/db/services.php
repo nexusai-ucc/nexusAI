@@ -492,6 +492,17 @@ $functions = [
         'loginrequired' => true,
     ],
 
+    // Course notices and quiz openings for the NexusAI calendar (CAL-04, CAL-08).
+    'local_nexusai_calendar_course_events' => [
+        'classname'     => '\local_nexusai\external\calendar_course_events',
+        'methodname'    => 'execute',
+        'description'   => 'List the course notices and quiz openings the current user can see.',
+        'type'          => 'read',
+        'ajax'          => true,
+        'capabilities'  => 'local/nexusai:use',
+        'loginrequired' => true,
+    ],
+
     // URL of the student's subscribable .ics feed for a course (CAL-07).
     'local_nexusai_calendar_feed_url' => [
         'classname'     => '\local_nexusai\external\calendar_feed_url',

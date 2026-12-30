@@ -20,7 +20,8 @@
  * Moodle's cron runs these tasks automatically according to the defined
  * frequency. `send_calendar_alerts` runs every hour to send students
  * upcoming due-date notifications. `classify_messages` runs every 15 minutes
- * to classify the new chat questions by topic.
+ * to classify the new chat questions by topic. `notify_new_exams` runs every
+ * 5 minutes to announce the exams that became visible.
  *
  * @package    local_nexusai
  * @copyright  2026 NexusAI Team — UCC
@@ -43,6 +44,15 @@ $tasks = [
         'classname'  => '\local_nexusai\task\classify_messages',
         'blocking'   => 0,
         'minute'     => '*/15',
+        'hour'       => '*',
+        'day'        => '*',
+        'month'      => '*',
+        'dayofweek'  => '*',
+    ],
+    [
+        'classname'  => '\local_nexusai\task\notify_new_exams',
+        'blocking'   => 0,
+        'minute'     => '*/5',
         'hour'       => '*',
         'day'        => '*',
         'month'      => '*',

@@ -20,7 +20,7 @@
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import * as history from "./history.js";
 import { searchMaterial } from "./search.js";
 import * as alerts from "./calendarAlerts.js";
@@ -95,14 +95,17 @@ describe("dentro de Moodle", () => {
         expect(revoked).toBe("");
     });
 
-    it("el calendario junta eventos de actividades y avisos generales, ordenados por fecha", async () => {
+    it("el calendario junta eventos de actividades y del curso, ordenados por fecha", async () => {
         // Arrange.
+        const quiz = { component: "mod_quiz", url: "http://moodle.test/mod/quiz/view.php?id=9" };
         installMoodleAjax({
-            core_calendar_get_action_events_by_course: { events: [{ id: 1, name: "Entrega", timesort: 300 }] },
-            core_calendar_get_calendar_events: {
+            core_calendar_get_action_events_by_course: {
+                events: [{ id: 1, name: "Parcial se cierra", timesort: 300 }, { id: 3, name: "TP se abre", timesort: 400 }],
+            },
+            local_nexusai_calendar_course_events: {
                 events: [
-                    { id: 2, name: "Feriado", timestart: 200 },
-                    { id: 3, name: "Quiz", timestart: 250, modulename: "quiz" },
+                    { id: 2, name: "Parcial se abre", timestart: 200, ...quiz },
+                    { id: 3, name: "TP se abre", timestart: 400, ...quiz },
                 ],
             },
         });
@@ -111,19 +114,54 @@ describe("dentro de Moodle", () => {
         const events = await getUpcomingEvents(5, 10);
 
         // Assert.
-        expect(events.map((e) => e.id)).toEqual([2, 1]);
-        expect(events[0].url).toContain("course=5");
+        expect(events.map((e) => e.id)).toEqual([2, 1, 3]);
+        expect(events[0]).toEqual({ id: 2, name: "Parcial se abre", timestart: 200, timesort: 200, overdue: false, ...quiz });
+        const [action, course] = ajaxCalls;
+        const { timesortfrom, timesortto } = action.args;
+        expect(timesortto - timesortfrom).toBe(10 * 86400);
+        expect(course).toEqual({
+            methodname: "local_nexusai_calendar_course_events",
+            args: { courseid: 5, timestart: timesortfrom, timeend: timesortto },
+        });
     });
 
-    it("si fallan los avisos generales, igual devuelve los eventos de actividades", async () => {
+    it.each([
+        ["a &lt; b", "a < b"],
+        ["a &#60; b", "a < b"],
+        ["Límites &amp; derivadas", "Límites & derivadas"],
+        ["Escapado dos veces: &amp;lt;", "Escapado dos veces: &lt;"],
+        ["&lt;img src=x onerror=alert(1)&gt;", "<img src=x onerror=alert(1)>"],
+        ["Parcial 1 se cierra", "Parcial 1 se cierra"],
+    ])("decodifica una sola vez el nombre de un action event: %s", async (name, expected) => {
+        // Arrange. The plugin's own events are already plain text: left as they are.
+        installMoodleAjax({
+            core_calendar_get_action_events_by_course: { events: [{ id: 1, name, timesort: 1 }] },
+            local_nexusai_calendar_course_events: { events: [{ id: 2, name: "Aviso &lt;3", timestart: 2 }] },
+        });
+
+        // Act.
+        const events = await getUpcomingEvents(5);
+
+        // Assert.
+        expect(events.map((e) => e.name)).toEqual([expected, "Aviso &lt;3"]);
+        expect(document.querySelector("img")).toBeNull();
+    });
+
+    it("si fallan los eventos del curso, avisa en consola y devuelve los de actividades", async () => {
         // Arrange.
-        installMoodleAjax({ core_calendar_get_action_events_by_course: { events: [{ id: 1, timesort: 1 }] } });
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        installMoodleAjax({
+            core_calendar_get_action_events_by_course: { events: [{ id: 1, timesort: 1 }] },
+            local_nexusai_calendar_course_events: () => { throw new Error("Web service is not available"); },
+        });
 
         // Act.
         const events = await getUpcomingEvents(5);
 
         // Assert.
         expect(events).toEqual([{ id: 1, timesort: 1 }]);
+        expect(warn).toHaveBeenCalledWith("[NexusAI/calendar] course events failed:", expect.any(Error));
+        warn.mockRestore();
     });
 
     it("#738: crear el examen llama a la función de Moodle con los nombres del contrato", async () => {
