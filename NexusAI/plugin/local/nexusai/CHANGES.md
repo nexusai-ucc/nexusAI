@@ -5,6 +5,10 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Added: "Create exam in Moodle" in Materials > Generate exam creates the quiz from the
+  same screen; the GIFT export stays as a secondary button (#738).
+- Fixed: a generated true/false question whose options came in another order could mark
+  the wrong answer as correct in the GIFT export (#738).
 - Added: the web service `local_nexusai_exam_create` creates a Moodle quiz from
   the reviewed exam questions, in the chosen unit, with its questions in the
   quiz's own bank. It is created hidden, with one attempt and the answers shown
