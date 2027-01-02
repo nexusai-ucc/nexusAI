@@ -16,8 +16,10 @@ Esta épica agrega ayuda en tres momentos:
 3. **Dentro del panel docente** — una pestaña "Ayuda" que explica las
    herramientas propias de NexusAI.
 
-**Regla de oro:** NexusAI **nunca escribe en Moodle**. Cada paso es un link a la
-pantalla nativa donde el docente hace la acción él mismo.
+**Regla de oro:** el onboarding **nunca escribe en el curso**. Cada paso es un
+link a la pantalla donde el docente hace la acción. Fuera del onboarding, NexusAI
+solo escribe en el curso con acciones que el docente confirma, como subir
+material o crear un examen.
 
 ---
 
@@ -100,7 +102,9 @@ qué sirve y cómo leerla. Contenido en la sección 5.
 | `local_nexusai_onboarding_state_get/set` (external fn PHP) | Lee/escribe `user_preferences` (`local_nexusai_onb_*`). Único write de la épica, y es en tabla de core. |
 | `HelpPanel.jsx` | Pestaña "Ayuda" del panel docente. Contenido estático (sección 5). |
 
-Ningún webservice de escritura de Moodle. Sin tablas nuevas. Sin migración
+El onboarding no usa ningún webservice que escriba en el curso (la excepción en
+NexusAI son las acciones que el docente confirma, como subir material o crear un
+examen). Sin tablas nuevas. Sin migración
 Alembic. La declaración de Privacy sigue en `null_provider` (ver ADR-006).
 
 ---
@@ -178,8 +182,21 @@ evolución en el tiempo. Sirve para ver qué temas generan más dudas.
 
 ### Generar examen
 Crea un borrador de examen (múltiple choice, V/F, desarrollo) a partir del
-material indexado. Exportable en formato GIFT para importar a Moodle. **Siempre
-revisá y editá las preguntas antes de usarlas.**
+material indexado. **Siempre revisá y editá las preguntas antes de usarlas.**
+
+1. Elegí los archivos, configurá y generá las preguntas.
+2. Editalas en la vista previa y tocá **Crear examen en Moodle**.
+3. Completá en la misma pantalla: nombre, descripción, unidad, visible u oculto
+   (viene oculto), apertura, cierre y duración, nota máxima, nota para aprobar,
+   intentos y puntaje por pregunta, mezclar respuestas y contraseña, cuándo ve el
+   alumno los resultados (por defecto después del cierre, así que necesita fecha
+   de cierre) y si se avisa a los alumnos.
+4. Al terminar tenés **Ver examen** y **Más opciones en Moodle** (la
+   configuración nativa del cuestionario).
+
+A tener en cuenta: sin fechas no hay evento en el calendario; si queda oculto, el
+aviso sale cuando lo hagas visible; las preguntas abiertas se corrigen a mano.
+**Exportar como GIFT (Moodle)** sigue disponible para llevar las preguntas a otro curso.
 
 ### Buscar
 Búsqueda semántica sobre todo el material del curso: encontrás dónde se explica

@@ -25,6 +25,7 @@ import * as history from "./history.js";
 import { searchMaterial } from "./search.js";
 import * as alerts from "./calendarAlerts.js";
 import { getUpcomingEvents } from "./calendar.js";
+import { createExam } from "./quiz.js";
 import * as onboarding from "./onboarding.js";
 import * as forum from "./forumDigest.js";
 import { listCourseSections } from "./courseSections.js";
@@ -123,6 +124,25 @@ describe("dentro de Moodle", () => {
 
         // Assert.
         expect(events).toEqual([{ id: 1, timesort: 1 }]);
+    });
+
+    it("#738: crear el examen llama a la función de Moodle con los nombres del contrato", async () => {
+        // Arrange.
+        installMoodleAjax({ local_nexusai_exam_create: { cmid: 3, created: true } });
+
+        // Act.
+        const result = await createExam({ courseId: 5, requestId: "r1", section: 2, name: "P1", questions: [] });
+
+        // Assert.
+        expect(result).toEqual({ cmid: 3, created: true });
+        expect(ajaxCalls).toEqual([{
+            methodname: "local_nexusai_exam_create",
+            args: {
+                courseid: 5, requestid: "r1", section: 2, name: "P1", intro: "", visible: false, timeopen: 0,
+                timeclose: 0, timelimit: 0, grade: 10, gradepass: 0, attempts: 1, shuffleanswers: true,
+                password: "", reviewmode: "afterclose", notifystudents: true, questions: [],
+            },
+        }]);
     });
 
     it("DEF-01 (#623): el webhook del foro devuelve la URL que guardó Moodle", async () => {

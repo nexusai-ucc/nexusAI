@@ -14,7 +14,7 @@ define(function() { return /******/ (function() { // webpackBootstrap
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default()((_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default()));
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "/*\n * This file is part of Moodle - https://moodle.org/\n *\n * Moodle is free software: you can redistribute it and/or modify\n * it under the terms of the GNU General Public License as published by\n * the Free Software Foundation, either version 3 of the License, or\n * (at your option) any later version.\n *\n * Moodle is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n * GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License\n * along with Moodle.  If not, see <https://www.gnu.org/licenses/>.\n */\n\n/*\n * Styles of the teacher document management view — shadcn/ui redesign.\n *\n * Uses the same design tokens defined in styles.css (--nexusai-*).\n * If this CSS is loaded without styles.css as the parent scope, the tokens fall\n * back to the hardcoded values in the comments.\n */\n\n.nexusai-documents {\n    display: flex;\n    align-items: flex-start;\n    gap: 24px;\n    max-width: 1200px;\n    margin: 16px 0;\n\n    /* Design tokens — mirrors .nexusai-widget in styles.css.\n       Required because CSS variables are scoped to the element they're defined on,\n       and the documents page root is .nexusai-documents, not .nexusai-widget. */\n    --nexusai-primary:        #4f46e5;\n    --nexusai-primary-hover:  #4338ca;\n    --nexusai-primary-solid:       #4f46e5;   /* fill behind white text */\n    --nexusai-primary-solid-hover: #4338ca;\n    --nexusai-primary-dark:   #3b5bdb;\n    --nexusai-primary-light:  rgba(99, 102, 241, 0.1);\n    --nexusai-primary-ring:   rgba(99, 102, 241, 0.2);\n    --nexusai-primary-subtle:  #e6edfb;\n    --nexusai-bg:             #ffffff;\n    --nexusai-bg-muted:       #f8fafc;\n    --nexusai-bg-subtle:      #f1f5f9;\n    --nexusai-surface:        #f7f8fc;\n    --nexusai-border:         #e2e8f0;\n    --nexusai-border-strong:  #cbd5e1;\n    --nexusai-border-hover:   #c6d4f0;\n    --nexusai-fg:             #0f172a;\n    --nexusai-fg-muted:       #5b687c;\n    --nexusai-fg-subtle:      #5f6b7e;\n    --nexusai-success-bg:     #f0fdf4;\n    --nexusai-success-fg:     #166534;\n    --nexusai-success-border: #bbf7d0;\n    --nexusai-danger-bg:      #fef2f2;\n    --nexusai-danger-fg:      #991b1b;\n    --nexusai-danger-border:  #fecaca;\n    --nexusai-danger-solid:   #dc2626;\n    --nexusai-warning-bg:     #fef3c7;\n    --nexusai-warning-fg:     #92400e;\n    --nexusai-warning-border: #fde68a;\n    --nexusai-info-bg:        #eff6ff;\n    --nexusai-info-fg:        #1e40af;\n    --nexusai-info-border:    #bfdbfe;\n    --nexusai-radius-sm:      4px;\n    --nexusai-radius:         8px;\n    --nexusai-radius-md:      10px;\n    --nexusai-radius-lg:      12px;\n    --nexusai-radius-xl:      16px;\n    --nexusai-radius-full:    9999px;\n    --nexusai-shadow-sm:      0 1px 2px 0 rgba(0,0,0,0.05);\n    --nexusai-shadow:         0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);\n    --nexusai-shadow-md:      0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);\n}\n\n/* ── Nav lateral (RDS-05) — reemplaza .nexusai-doc-tabs ── */\n.nexusai-doc-sidebar {\n    flex-shrink: 0;\n    width: 232px;\n    position: sticky;\n    top: 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.nexusai-doc-sidebar__course {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n    padding: 12px 14px;\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-doc-sidebar__course-label {\n    font-size: 11px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    text-transform: uppercase;\n    letter-spacing: 0.4px;\n}\n.nexusai-doc-sidebar__course-name {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.3;\n}\n.nexusai-doc-nav {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n}\n.nexusai-doc-nav__item {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n    padding: 9px 12px;\n    font-size: 13.5px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: none;\n    border: none;\n    border-radius: var(--nexusai-radius, 8px);\n    cursor: pointer;\n    text-align: left;\n    transition: background .12s, color .12s;\n}\n.nexusai-doc-nav__item:hover {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-doc-nav__item--active {\n    background: var(--nexusai-primary-subtle);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-doc-nav__item span:first-of-type {\n    flex: 1;\n}\n.nexusai-doc-nav__badge {\n    font-size: 11px;\n    font-weight: 600;\n    padding: 1px 7px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-doc-nav__item--active .nexusai-doc-nav__badge {\n    background: rgba(99, 102, 241, 0.15);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-doc-sidebar__status {\n    display: flex;\n    align-items: center;\n    gap: 7px;\n    padding: 9px 12px;\n    font-size: 12.5px;\n    font-weight: 500;\n    color: #166534;\n    background: #f0fdf4;\n    border: 1px solid #bbf7d0;\n    border-radius: var(--nexusai-radius, 8px);\n}\n\n.nexusai-doc-content {\n    flex: 1;\n    min-width: 0;\n}\n\n/* SaaS-style card container (RDS-07) — wraps functional sections\n   (e.g. dropzone + Material table) so they read as a block of their own,\n   consistent with .nexusai-gap-item/.nexusai-analytics__section. */\n.nexusai-doc-card {\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 20px;\n    min-width: 0;\n}\n.nexusai-doc-card .nexusai-documents__heading:first-child { margin-top: 0; }\n\n.nexusai-documents__intro {\n    font-size: 13.5px;\n    line-height: 1.6;\n    margin-bottom: 20px;\n    padding: 12px 16px;\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    border: 1px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-radius: var(--nexusai-radius, 8px);\n    /* fg, not fg-muted: the old muted gray on this tinted background was 4.2:1 */\n    color: var(--nexusai-fg, #1e293b);\n}\n\n.nexusai-documents__heading {\n    font-size: 15px;\n    font-weight: 600;\n    margin: 28px 0 12px;\n    color: var(--nexusai-fg, #1e293b);\n    letter-spacing: -0.01em;\n}\n\n/* ONB-07 (#430): Help tab — one card per tool. */\n.nexusai-help__card {\n    padding-bottom: 20px;\n    margin-bottom: 20px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n}\n.nexusai-help__card:last-child {\n    padding-bottom: 0;\n    margin-bottom: 0;\n    border-bottom: none;\n}\n.nexusai-help__card-title {\n    margin-top: 0;\n}\n.nexusai-help__card-body {\n    margin: 0;\n    font-size: 13.5px;\n    line-height: 1.6;\n    color: var(--nexusai-fg-muted, #475569);\n}\n\n/* UX-17 (#387): same style as .nexusai-gaps__load-more further below. */\n.nexusai-documents__load-more {\n    display: block;\n    width: 100%;\n    margin-top: 8px;\n    padding: 8px 10px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-documents__load-more:hover {\n    border-color: var(--nexusai-border-hover);\n}\n.nexusai-documents__load-more:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n}\n\n/* ============================================================\n   Upload queue (CONT-06, #320) — individual progress per file\n   when several are dropped/chosen at once.\n============================================================ */\n.nexusai-upload-queue {\n    list-style: none;\n    margin: 10px 0 0;\n    padding: 0;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.nexusai-upload-queue__item {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 6px 10px;\n    font-size: 12.5px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 6px;\n}\n.nexusai-upload-queue__item--error {\n    background: rgba(220, 38, 38, 0.06);\n    border-color: rgba(220, 38, 38, 0.25);\n}\n.nexusai-upload-queue__name {\n    flex: 1 1 auto;\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-upload-queue__status {\n    flex: 0 0 auto;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-upload-queue__item--error .nexusai-upload-queue__status {\n    color: #b91c1c;\n}\n.nexusai-upload-queue__dismiss {\n    flex: 0 0 auto;\n    border: none;\n    background: transparent;\n    color: #b91c1c;\n    font-size: 16px;\n    line-height: 1;\n    cursor: pointer;\n    padding: 0 2px;\n}\n\n/* ============================================================\n   Drop zone\n============================================================ */\n.nexusai-dropzone {\n    border: 2px dashed var(--nexusai-border-strong, #cbd5e1);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    padding: 40px 28px;\n    text-align: center;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    color: var(--nexusai-fg-muted, #475569);\n    cursor: pointer;\n    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;\n    user-select: none;\n}\n.nexusai-dropzone:hover:not(.nexusai-dropzone--disabled) {\n    border-color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.15));\n}\n.nexusai-dropzone--dragover {\n    border-color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.15));\n    transform: scale(1.005);\n}\n.nexusai-dropzone--disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n.nexusai-dropzone__icon {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 56px;\n    height: 56px;\n    margin: 0 auto 12px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.1));\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-dropzone__spinner {\n    width: 26px;\n    height: 26px;\n    border: 3px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-top-color: var(--nexusai-primary, #4f46e5);\n    border-radius: 50%;\n    animation: nexusai-dropzone-spin .8s linear infinite;\n}\n@keyframes nexusai-dropzone-spin {\n    to { transform: rotate(360deg); }\n}\n.nexusai-dropzone__title {\n    font-size: 15px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    margin-bottom: 4px;\n}\n.nexusai-dropzone__hint {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted, #64748b);\n    margin-bottom: 8px;\n}\n.nexusai-dropzone__formats {\n    font-size: 11px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 8px;\n    font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n}\n\n/* ============================================================\n   Bulk actions on documents (CONT-09, #358)\n============================================================ */\n.nexusai-bulkbar {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    padding: 8px 12px;\n    margin-bottom: 8px;\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    border: 1px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-radius: var(--nexusai-radius, 8px);\n    font-size: 13px;\n}\n.nexusai-bulkbar__count {\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-bulkbar__cancel {\n    margin-left: auto;\n    border: none;\n    background: transparent;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13px;\n    cursor: pointer;\n    text-decoration: underline;\n}\n.nexusai-bulkbar__cancel:disabled,\n.nexusai-bulkbar .nexusai-link-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n.nexusai-table__checkbox-col {\n    width: 36px;\n    padding-right: 0 !important;\n}\n\n/* ============================================================\n   Tabla\n============================================================ */\n.nexusai-table-wrap {\n    position: relative; /* keeps the absolute .nexusai-sr-only header inside the scroll box */\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    overflow-x: auto;\n    background: var(--nexusai-bg, white);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n}\n.nexusai-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 13.5px;\n}\n.nexusai-table th {\n    text-align: left;\n    padding: 10px 16px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n    font-size: 11px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted, #64748b);\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n}\n.nexusai-table td {\n    padding: 13px 16px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n    vertical-align: middle;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-table tr:last-child td { border-bottom: none; }\n\n/* Row hover */\n.nexusai-table tbody tr {\n    transition: background 0.1s;\n}\n.nexusai-table tbody tr:hover td {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n}\n\n/* Per-row state indicator — replaces border-left with a subtle background */\n.nexusai-table__row--error td { background: rgba(239, 68, 68, 0.03); }\n.nexusai-table__row--error:hover td { background: rgba(239, 68, 68, 0.06) !important; }\n.nexusai-table__row--indexing td { background: rgba(99, 102, 241, 0.03); }\n.nexusai-table__row--indexing:hover td { background: rgba(99, 102, 241, 0.06) !important; }\n\n.nexusai-table__filename {\n    font-weight: 500;\n    color: var(--nexusai-fg, #1e293b);\n    display: flex;\n    align-items: center;\n    gap: 7px;\n}\n.nexusai-table__filename-icon {\n    flex-shrink: 0;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-table__progress {\n    height: 3px;\n    background: var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-full, 9999px);\n    margin-top: 6px;\n    overflow: hidden;\n}\n.nexusai-table__progress-fill {\n    height: 100%;\n    background: linear-gradient(90deg, var(--nexusai-primary, #4f46e5) 0%, #8b5cf6 100%);\n    width: 60%;\n    animation: nexusai-progress-pulse 2s ease-in-out infinite;\n}\n@keyframes nexusai-progress-pulse {\n    0%, 100% { width: 30%; }\n    50%       { width: 70%; }\n}\n.nexusai-table__actions {\n    text-align: right;\n    width: 130px;\n    white-space: nowrap;\n}\n.nexusai-table__actions .nexusai-link-btn {\n    display: block;\n    margin-left: auto;\n}\n\n/* ============================================================\n   Preview of the extracted text (CONT-08 / #357)\n============================================================ */\n.nexusai-table__preview-row td {\n    padding: 0 12px 12px !important;\n    background: var(--nexusai-bg-subtle, #f8fafc);\n}\n.nexusai-preview {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-preview__label {\n    margin: 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n.nexusai-preview__text {\n    margin: 0;\n    max-height: 180px;\n    overflow: auto;\n    padding: 10px 12px;\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 6px;\n    font-size: 12px;\n    line-height: 1.55;\n    color: var(--nexusai-fg-muted);\n    white-space: pre-wrap;\n    word-break: break-word;\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n.nexusai-preview__status {\n    margin: 0;\n    padding: 4px 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-preview__status--error {\n    color: #b91c1c;\n}\n\n/* ============================================================\n   Status badges — shadcn style (filled subtle)\n============================================================ */\n.nexusai-badge {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    padding: 3px 9px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    font-size: 11px;\n    font-weight: 500;\n    line-height: 1.4;\n    white-space: nowrap;\n    border: 1px solid transparent;\n}\n.nexusai-badge--pending {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg-muted, #64748b);\n    border-color: var(--nexusai-border, #e2e8f0);\n}\n.nexusai-badge--indexing {\n    background: #eff6ff;\n    color: #1e40af;\n    border-color: #bfdbfe;\n}\n.nexusai-badge--indexed {\n    background: #f0fdf4;\n    color: #166534;\n    border-color: #bbf7d0;\n}\n.nexusai-badge--error {\n    background: #fef2f2;\n    color: #991b1b;\n    border-color: #fecaca;\n    cursor: help;\n}\n\n/* Animated dot for the indexing state */\n.nexusai-badge--indexing::before {\n    content: \"\";\n    display: inline-block;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    background: #3b82f6;\n    animation: nexusai-badge-pulse 1.4s ease-in-out infinite;\n}\n@keyframes nexusai-badge-pulse {\n    0%, 100% { opacity: 0.4; transform: scale(0.85); }\n    50%       { opacity: 1;   transform: scale(1); }\n}\n/* Specificity bumped to table level to beat the Boost theme resets. */\n.nexusai-table .nexusai-badge--pending  { background: var(--nexusai-bg-subtle) !important; color: #64748b !important; }\n.nexusai-table .nexusai-badge--indexing { background: #dbeafe !important; color: #1e40af !important; }\n.nexusai-table .nexusai-badge--indexed  { background: #d1fae5 !important; color: #065f46 !important; }\n.nexusai-table .nexusai-badge--error    { background: #fee2e2 !important; color: #991b1b !important; cursor: help; }\n.nexusai-table .nexusai-badge--unknown  { background: var(--nexusai-bg-muted) !important; color: #475569 !important; }\n\n/* ============================================================\n   Buttons / links\n============================================================ */\n.nexusai-link-btn {\n    background: transparent;\n    border: none;\n    color: var(--nexusai-primary, #4f46e5);\n    cursor: pointer;\n    font-size: 13px;\n    padding: 4px 6px;\n    border-radius: var(--nexusai-radius-sm, 4px);\n    font-family: inherit;\n    transition: background 0.15s, color 0.15s;\n    text-decoration: none;\n}\n.nexusai-link-btn:hover {\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.08));\n    color: var(--nexusai-primary-hover, #4338ca);\n}\n.nexusai-link-btn:disabled {\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    cursor: not-allowed;\n    background: transparent;\n}\n.nexusai-link-btn--danger { color: #dc2626; }\n.nexusai-link-btn--danger:hover { background: #fef2f2; color: #991b1b; }\n\n/* ============================================================\n   Estados generales\n============================================================ */\n.nexusai-loading {\n    text-align: center;\n    padding: 48px 24px;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13.5px;\n}\n.nexusai-empty {\n    text-align: center;\n    padding: 40px 24px;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13.5px;\n}\n.nexusai-empty__hint {\n    font-size: 12px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 6px;\n}\n.nexusai-alert {\n    margin: 16px 0;\n    padding: 12px 16px;\n    border-radius: var(--nexusai-radius, 8px);\n    font-size: 13px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    border: 1px solid transparent;\n}\n.nexusai-alert--error {\n    background: #fef2f2;\n    border-color: #fecaca;\n    color: #991b1b;\n}\n\n/* ============================================================\n   Modals (confirmation and error)\n============================================================ */\n.nexusai-modal-overlay {\n    position: fixed;\n    inset: 0;\n    background: rgba(15, 23, 42, 0.45);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    z-index: 9999;\n    padding: 24px;\n}\n.nexusai-modal {\n    background: var(--nexusai-bg);\n    border-radius: var(--nexusai-radius-lg);\n    box-shadow: var(--nexusai-shadow-md);\n    padding: 28px 32px;\n    width: 100%;\n    max-width: 440px;\n}\n.nexusai-modal__title {\n    font-size: 17px;\n    font-weight: 700;\n    color: var(--nexusai-fg);\n    margin: 0 0 12px;\n}\n.nexusai-modal__title--error {\n    color: #991b1b;\n}\n.nexusai-modal__body {\n    font-size: 14px;\n    color: var(--nexusai-fg-muted);\n    line-height: 1.6;\n    margin: 0 0 24px;\n}\n.nexusai-modal__body--error {\n    color: #7f1d1d;\n    background: #fef2f2;\n    border: 1px solid #fecaca;\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-modal__actions {\n    display: flex;\n    gap: 10px;\n    justify-content: flex-end;\n}\n.nexusai-modal__actions--end {\n    justify-content: flex-end;\n}\n\n/* ============================================================\n   Toast\n============================================================ */\n.nexusai-toast {\n    position: fixed;\n    bottom: 24px;\n    right: 24px;\n    z-index: 10000;\n    padding: 12px 20px;\n    border-radius: 8px;\n    font-size: 14px;\n    font-weight: 500;\n    font-family: inherit;\n    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);\n    animation: nexusai-toast-in 0.22s ease;\n    pointer-events: none;\n}\n.nexusai-toast--success {\n    background: #059669;\n    color: #ffffff !important;\n}\n.nexusai-toast--warning {\n    background: #fef3c7;\n    color: #92400e !important;\n    border: 1px solid #fcd34d;\n}\n@keyframes nexusai-toast-in {\n    from { opacity: 0; transform: translateY(6px); }\n    to   { opacity: 1; transform: translateY(0); }\n}\n\n/* Modal buttons */\n.nexusai-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    border-radius: var(--nexusai-radius);\n    font-size: 14px;\n    font-weight: 500;\n    font-family: inherit;\n    padding: 9px 18px;\n    cursor: pointer;\n    transition: background 0.15s ease, box-shadow 0.15s ease;\n}\n.nexusai-btn--secondary {\n    background: var(--nexusai-bg-subtle);\n    color: var(--nexusai-fg-muted);\n    border: 1px solid var(--nexusai-border);\n}\n.nexusai-btn--secondary:hover {\n    background: var(--nexusai-border);\n}\n.nexusai-btn--danger {\n    background: #dc2626;\n    color: #ffffff;\n}\n.nexusai-btn--danger:hover {\n    background: #b91c1c;\n    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);\n}\n.nexusai-btn--confirm {\n    background: var(--nexusai-primary-solid);\n    color: #ffffff;\n}\n.nexusai-btn--confirm:hover {\n    background: var(--nexusai-primary-solid-hover);\n}\n.nexusai-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n\n/* ── Gaps panel ── */\n.nexusai-gaps__filter {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    align-items: center;\n    margin: 12px 0 16px;\n}\n.nexusai-gaps__filter-label {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n    margin-right: 4px;\n}\n\n/* ── Section selector when uploading material (BUS-05) ── */\n.nexusai-documents__section-picker {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    margin-bottom: 10px;\n    max-width: 280px;\n}\n.nexusai-documents__section-picker label {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-documents__section-select {\n    padding: 6px 10px;\n    font-size: 13px;\n    color: var(--nexusai-fg);\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n}\n.nexusai-documents__section-select:focus-visible {\n    outline: 2px solid var(--nexusai-primary, #4f46e5);\n    outline-offset: 1px;\n}\n.nexusai-gaps__filter-btn {\n    padding: 5px 10px;\n    font-size: 12.5px;\n    color: var(--nexusai-fg-muted);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-gaps__filter-btn:hover {\n    border-color: var(--nexusai-border-hover);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-gaps__filter-btn--active,\n.nexusai-gaps__filter-btn--active:hover {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    border-color: var(--nexusai-primary-solid, #4f46e5);\n    color: #fff;\n}\n\n.nexusai-gaps__empty {\n    text-align: center;\n    padding: 36px 16px;\n    color: var(--nexusai-fg-muted, #64748b);\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 4px;\n}\n.nexusai-gaps__empty-icon {\n    width: 44px;\n    height: 44px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 9999px;\n    background: #f0fdf4;\n    color: #166534;\n    margin-bottom: 8px;\n}\n.nexusai-gaps__empty-title {\n    font-size: 13px;\n    color: var(--nexusai-fg, #1e293b);\n    margin: 0;\n    font-weight: 500;\n}\n.nexusai-gaps__empty-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 2px;\n}\n\n.nexusai-gaps__list {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-gaps__list-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    flex-wrap: wrap;\n    margin: 16px 0 12px;\n}\n.nexusai-gaps__list-header .nexusai-documents__heading {\n    margin: 0;\n}\n.nexusai-gap-item {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-left: 3px solid var(--nexusai-primary, #4f46e5);\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-gap-item__row {\n    display: flex;\n    justify-content: space-between;\n    align-items: flex-start;\n    gap: 12px;\n    margin-bottom: 4px;\n}\n.nexusai-gap-item__question {\n    font-size: 14px;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-gap-item__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: 12px;\n    flex-shrink: 0;\n}\n.nexusai-gap-item__meta {\n    font-size: 11.5px;\n    color: var(--nexusai-fg-muted);\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    align-items: center;\n}\n.nexusai-gap-item__sep {\n    color: #cbd5e1;\n}\n.nexusai-gap-item__similarity {\n    font-weight: 600;\n}\n.nexusai-gap-item__similarity--low  { color: #65a30d; }\n.nexusai-gap-item__similarity--mid  { color: #d97706; }\n.nexusai-gap-item__similarity--high { color: #dc2626; }\n\n/* ── Archivar/desarchivar (DOC-D08, #383) ── */\n.nexusai-gaps__archived-toggle {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    font-size: 12.5px;\n    color: var(--nexusai-fg-muted);\n    cursor: pointer;\n    margin-left: auto;\n}\n.nexusai-gaps__archived-toggle input {\n    cursor: pointer;\n}\n.nexusai-gap-item--archived {\n    opacity: 0.6;\n}\n.nexusai-gap-item__archived-badge {\n    display: inline-block;\n    font-size: 10px;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 0.4px;\n    color: var(--nexusai-fg-muted);\n    background: var(--nexusai-bg-subtle);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 999px;\n    padding: 1px 7px;\n    margin-left: 8px;\n    vertical-align: middle;\n}\n.nexusai-gaps__load-more {\n    display: block;\n    width: 100%;\n    margin-top: 4px;\n    padding: 8px 10px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-gaps__load-more:hover {\n    border-color: var(--nexusai-border-hover);\n}\n.nexusai-gaps__load-more:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n}\n\n.nexusai-gap-item__archive-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    background: none;\n    border: none;\n    color: var(--nexusai-primary, #4f46e5);\n    font-size: 11.5px;\n    font-weight: 600;\n    cursor: pointer;\n    padding: 0;\n}\n.nexusai-gap-item__archive-btn:hover {\n    text-decoration: underline;\n}\n.nexusai-gap-item__archive-btn:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n    text-decoration: none;\n}\n\n/* ============================================================\n   FAQ dashboard tab (DOC-D02)\n============================================================ */\n.nexusai-faq__list {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-faq-topic {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-left: 3px solid var(--nexusai-primary, #4f46e5);\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-faq-topic__row {\n    display: flex;\n    justify-content: space-between;\n    align-items: flex-start;\n    gap: 12px;\n}\n.nexusai-faq-topic__label {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-faq-topic__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: 12px;\n    flex-shrink: 0;\n}\n.nexusai-faq-topic__examples {\n    margin: 6px 0 0;\n    padding-left: 18px;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n    line-height: 1.5;\n}\n\n/* RDS-07: topic cards of the teacher's FAQ tab — own class\n   (nexusai-faq-card, NOT nexusai-faq-topic) so it does not affect the\n   \"Most frequent questions\" list of Analytics (RDS-06), which keeps using\n   nexusai-faq-topic unchanged. */\n.nexusai-faq__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n    gap: 12px;\n}\n.nexusai-faq-card {\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 14px 16px;\n    min-width: 0;\n}\n.nexusai-faq-card__row {\n    display: flex;\n    align-items: flex-start;\n    gap: 8px;\n}\n.nexusai-faq-card__row svg {\n    flex-shrink: 0;\n    margin-top: 3px;\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-faq-card__label {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-faq-card__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    flex-shrink: 0;\n}\n/* ASIST-07: requests to explain again, pending messages and messages without a topic. */\n.nexusai-faq__note {\n    margin: 6px 0 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n.nexusai-faq__others {\n    margin-top: 20px;\n}\n.nexusai-faq__others-list {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px 18px;\n    margin: 6px 0 0;\n    padding: 0;\n    list-style: none;\n    font-size: 13px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-faq-card__examples {\n    margin: 8px 0 0;\n    padding-left: 18px;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n\n/* ============================================================\n   Search tab — scope toggle + new result elements\n============================================================ */\n\n/* \"This course / All my courses\" toggle */\n.nexusai-search__scope {\n    display: flex;\n    gap: 6px;\n    margin: 10px 0 6px;\n}\n\n.nexusai-search__scope-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    padding: 4px 12px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 20px;\n    background: transparent;\n    font-size: 12px;\n    font-family: inherit;\n    color: var(--nexusai-fg-muted, #64748b);\n    cursor: pointer;\n    transition: border-color 0.15s, color 0.15s, background 0.15s;\n}\n\n.nexusai-search__scope-btn:hover {\n    border-color: var(--nexusai-primary, #4f6ef7);\n    color: var(--nexusai-primary, #4f6ef7);\n}\n\n.nexusai-search__scope-btn--active {\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.08));\n    border-color: var(--nexusai-primary, #4f6ef7);\n    color: var(--nexusai-primary, #4f6ef7);\n    font-weight: 500;\n}\n\n/* Filename rendered as a clickable download button */\n.nexusai-search__filename--btn {\n    background: none;\n    border: none;\n    padding: 0;\n    font-family: inherit;\n    font-size: inherit;\n    font-weight: inherit;\n    color: inherit;\n    cursor: pointer;\n    text-align: left;\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n    text-decoration-color: transparent;\n    transition: color 0.15s, text-decoration-color 0.15s;\n}\n\n.nexusai-search__filename--btn:hover {\n    color: var(--nexusai-primary, #4f6ef7);\n    text-decoration-color: var(--nexusai-primary, #4f6ef7);\n}\n\n/* Course name badge shown in global search results */\n.nexusai-search__course {\n    font-size: 11px;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.06));\n    border-radius: 4px;\n    padding: 2px 6px;\n    display: inline-block;\n    margin: 3px 0 4px;\n}\n\n/* ============================================================\n   Search form — input + submit button inline\n============================================================ */\n\n.nexusai-search__form {\n    display: flex;\n    gap: 8px;\n    align-items: center;\n}\n\n.nexusai-search__input {\n    flex: 1;\n    min-width: 0;\n}\n\n.nexusai-search__btn {\n    padding: 8px 18px;\n    background: var(--nexusai-primary-solid, #4f6ef7);\n    color: #fff;\n    border: none;\n    border-radius: 6px;\n    font-size: 13px;\n    font-family: inherit;\n    font-weight: 500;\n    cursor: pointer;\n    white-space: nowrap;\n    transition: background 0.15s;\n}\n.nexusai-search__btn:disabled {\n    opacity: 0.5;\n    cursor: not-allowed;\n}\n.nexusai-search__btn:hover:not(:disabled) {\n    background: var(--nexusai-primary-dark, #3b5bdb);\n}\n\n/* ============================================================\n   Analytics dashboard tab (ANALYTICS-01/02)\n============================================================ */\n.nexusai-analytics__grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 20px;\n    margin-top: 12px;\n}\n@media (max-width: 900px) {\n    .nexusai-analytics__grid {\n        grid-template-columns: 1fr;\n    }\n}\n.nexusai-analytics__section {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 8px;\n    padding: 14px 16px;\n    /* UX-16: without this, the grid item's automatic minimum size is computed\n       from the content (the minimum width of the daily bars with many\n       days) and \"blows up\" the whole 1fr column instead of staying\n       inside with a scrollbar. */\n    min-width: 0;\n}\n.nexusai-analytics__section-empty {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n    margin: 4px 0 0;\n}\n.nexusai-analytics__query-list {\n    list-style: none;\n    margin: 8px 0 0;\n    padding: 0;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n    /* UX-16: defensive cap — it already comes limited to 10 from the backend,\n       but with long questions that wrap, 10 items can take a lot of height\n       on small screens. */\n    max-height: 280px;\n    overflow-y: auto;\n}\n\n/* Generic bars (daily usage / score distribution) */\n.nexusai-analytics__bars {\n    display: flex;\n    align-items: flex-end;\n    gap: 3px;\n    height: 100px;\n    margin-top: 10px;\n}\n.nexusai-analytics__bars--buckets {\n    gap: 10px;\n}\n/* UX-16: with days=365 the daily bars must not shrink to unreadable\n   lines — they scroll horizontally instead of getting squashed. */\n.nexusai-analytics__bars--daily {\n    overflow-x: auto;\n    overflow-y: hidden;\n}\n.nexusai-analytics__bar-col {\n    flex: 1 1 6px;\n    min-width: 6px;\n    display: flex;\n    align-items: flex-end;\n    height: 100%;\n}\n.nexusai-analytics__bucket-col {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: flex-end;\n    height: 100%;\n}\n.nexusai-analytics__bar {\n    position: relative;\n    width: 100%;\n    min-height: 3px;\n    background: var(--nexusai-primary, #4f46e5);\n    border-radius: 3px 3px 0 0;\n    opacity: 0.85;\n    cursor: default;\n}\n.nexusai-analytics__bar:hover,\n.nexusai-analytics__bar:focus-visible {\n    opacity: 1;\n    outline: none;\n}\n.nexusai-analytics__bar--bucket {\n    opacity: 1;\n}\n/* ANALYTICS-04 (#371): a real tooltip (keyboard accessible via focus),\n   instead of the browser's native `title` — it shows instantly and can be\n   styled consistently with the rest of the plugin. */\n.nexusai-analytics__bar-tooltip {\n    position: absolute;\n    bottom: 100%;\n    left: 50%;\n    transform: translateX(-50%);\n    margin-bottom: 6px;\n    padding: 3px 7px;\n    border-radius: 5px;\n    background: var(--nexusai-fg, #1e293b);\n    color: #fff;\n    font-size: 11px;\n    white-space: nowrap;\n    pointer-events: none;\n    z-index: 5;\n}\n.nexusai-analytics__bucket-label {\n    font-size: 10px;\n    color: var(--nexusai-fg-muted);\n    margin-top: 6px;\n    white-space: nowrap;\n}\n\n/* Average score summary */\n.nexusai-analytics__score-summary {\n    display: flex;\n    align-items: baseline;\n    gap: 8px;\n    margin-top: 6px;\n}\n.nexusai-analytics__score-avg {\n    font-size: 28px;\n    font-weight: 700;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-analytics__score-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n\n/* Gap ratio */\n.nexusai-analytics__gaps-ratio {\n    margin-top: 8px;\n    padding: 12px 14px;\n    border-radius: 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n.nexusai-analytics__gaps-ratio-pct {\n    font-size: 26px;\n    font-weight: 700;\n}\n.nexusai-analytics__gaps-ratio-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-analytics__gaps-ratio--low {\n    background: #f0fdf4;\n}\n.nexusai-analytics__gaps-ratio--low .nexusai-analytics__gaps-ratio-pct {\n    color: #166534;\n}\n.nexusai-analytics__gaps-ratio--mid {\n    background: #fef3c7;\n}\n.nexusai-analytics__gaps-ratio--mid .nexusai-analytics__gaps-ratio-pct {\n    color: #92400e;\n}\n.nexusai-analytics__gaps-ratio--high {\n    background: #fef2f2;\n}\n.nexusai-analytics__gaps-ratio--high .nexusai-analytics__gaps-ratio-pct {\n    color: #991b1b;\n}\n\n/* Stat-cards row (RDS-06) */\n.nexusai-analytics__stats {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 12px;\n    margin-top: 12px;\n}\n@media (max-width: 900px) {\n    .nexusai-analytics__stats {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n@media (max-width: 480px) {\n    .nexusai-analytics__stats {\n        grid-template-columns: 1fr;\n    }\n}\n.nexusai-analytics__stat-card {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    padding: 12px 14px;\n    color: var(--nexusai-primary, #4f46e5);\n    /* UX-16: keeps the value from forcing the minimum width of the grid column */\n    min-width: 0;\n}\n.nexusai-analytics__stat-value {\n    font-size: 22px;\n    font-weight: 700;\n    color: var(--nexusai-fg, #0f172a);\n}\n.nexusai-analytics__stat-label {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n\n/* Content health (RDS-06) */\n.nexusai-analytics__health {\n    margin-top: 12px;\n    padding: 14px 16px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: 8px;\n    background: var(--nexusai-bg);\n}\n.nexusai-analytics__health-head {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n}\n.nexusai-analytics__health-title {\n    font-size: 13px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #0f172a);\n}\n.nexusai-analytics__health-pct {\n    font-size: 20px;\n    font-weight: 700;\n}\n.nexusai-analytics__health-bar {\n    height: 8px;\n    background: var(--nexusai-bg-subtle);\n    border-radius: 4px;\n    overflow: hidden;\n    margin-top: 8px;\n}\n.nexusai-analytics__health-fill {\n    height: 100%;\n    border-radius: 4px;\n    transition: width .25s ease-out;\n}\n.nexusai-analytics__health-sub {\n    display: block;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n    margin-top: 6px;\n}\n.nexusai-analytics__health--low .nexusai-analytics__health-pct {\n    color: #166534;\n}\n.nexusai-analytics__health--low .nexusai-analytics__health-fill {\n    background: #22c55e;\n}\n.nexusai-analytics__health--mid .nexusai-analytics__health-pct {\n    color: #92400e;\n}\n.nexusai-analytics__health--mid .nexusai-analytics__health-fill {\n    background: #f59e0b;\n}\n.nexusai-analytics__health--high .nexusai-analytics__health-pct {\n    color: #991b1b;\n}\n.nexusai-analytics__health--high .nexusai-analytics__health-fill {\n    background: #ef4444;\n}\n\n/* ============================================================\n   Teacher exam generator (EVAL-02, issue #235)\n   Moved here from styles.css in RDS-07 (#406) — used only by the\n   teacher panel, never shared with the student chat.\n============================================================ */\n.nexusai-exam__doclist {\n    list-style: none;\n    margin: 0 0 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    max-height: 220px;\n    overflow-y: auto;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    padding: 8px;\n}\n.nexusai-exam__docitem label {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 4px 6px;\n    border-radius: var(--nexusai-radius-sm);\n    font-size: 12.5px;\n    color: var(--nexusai-fg);\n    cursor: pointer;\n}\n.nexusai-exam__docitem label:hover { background: var(--nexusai-bg-subtle); }\n\n/* Wizard step indicator (RDS-07) */\n.nexusai-exam__steps {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.nexusai-exam__step {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n}\n.nexusai-exam__step--active {\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-exam__step-num {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 18px;\n    height: 18px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: inherit;\n    font-size: 11px;\n}\n.nexusai-exam__step--active .nexusai-exam__step-num {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    color: #fff;\n}\n.nexusai-exam__step-arrow {\n    color: var(--nexusai-border-strong, #cbd5e1);\n    font-size: 12px;\n}\n.nexusai-exam__wizard-actions {\n    display: flex;\n    gap: 8px;\n}\n\n.nexusai-exam__form {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n    gap: 12px;\n    margin-bottom: 16px;\n}\n.nexusai-exam__field {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    font-size: 11.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-exam__field input,\n.nexusai-exam__field select {\n    font-family: inherit;\n    font-size: 12.5px;\n    font-weight: 400;\n    color: var(--nexusai-fg);\n    padding: 6px 8px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    background: var(--nexusai-bg);\n}\n\n/* \"Include topics with detected difficulty\" (Gaps/FAQ) — DOC-D09 (#390) */\n.nexusai-exam__focus {\n    margin-bottom: 16px;\n}\n.nexusai-exam__focus-toggle {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg);\n    cursor: pointer;\n}\n.nexusai-exam__focus-empty {\n    margin: 8px 0 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-exam__focus-list {\n    margin-top: 8px;\n}\n.nexusai-exam__focus-badge {\n    flex-shrink: 0;\n    padding: 1px 6px;\n    font-size: 10px;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 0.02em;\n    border-radius: var(--nexusai-radius-full, 9999px);\n}\n.nexusai-exam__focus-badge--gap {\n    color: #92400e;\n    background: #fef3c7;\n}\n.nexusai-exam__focus-badge--faq {\n    color: #1e40af;\n    background: #dbeafe;\n}\n.nexusai-exam__source--topic {\n    color: var(--nexusai-primary, #4f46e5);\n}\n\n.nexusai-exam__preview-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    flex-wrap: wrap;\n    margin-bottom: 12px;\n}\n.nexusai-exam__preview-actions {\n    display: flex;\n    gap: 8px;\n}\n\n.nexusai-exam__question {\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius, 8px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 12px;\n    margin-bottom: 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-exam__question-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n}\n.nexusai-exam__question-number {\n    font-size: 11px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted);\n    text-transform: uppercase;\n    letter-spacing: 0.02em;\n}\n.nexusai-exam__remove {\n    background: none;\n    border: none;\n    color: var(--nexusai-fg-muted);\n    font-size: 16px;\n    line-height: 1;\n    cursor: pointer;\n    padding: 2px 6px;\n}\n.nexusai-exam__remove:hover { color: #dc2626; }\n\n.nexusai-exam__question-text,\n.nexusai-exam__explanation {\n    width: 100%;\n    font-family: inherit;\n    font-size: 13px;\n    color: var(--nexusai-fg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    padding: 6px 8px;\n    resize: vertical;\n}\n.nexusai-exam__explanation { font-size: 12px; color: var(--nexusai-fg-muted); }\n\n.nexusai-exam__options {\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.nexusai-exam__option {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n}\n.nexusai-exam__option input[type=\"text\"] {\n    flex: 1;\n    font-family: inherit;\n    font-size: 12.5px;\n    padding: 5px 8px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    color: var(--nexusai-fg);\n}\n\n.nexusai-exam__source {\n    font-size: 11px;\n    color: var(--nexusai-fg-muted);\n    font-style: italic;\n}\n\n/* Fix: .nexusai-btn--primary in styles.css is meant for the chat\n   (red, error/retry) — here we repaint it to the teacher panel's indigo,\n   scoped to .nexusai-documents so the chat is not affected. */\n.nexusai-documents .nexusai-btn--primary {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    border-color: var(--nexusai-primary-solid, #4f46e5);\n}\n.nexusai-documents .nexusai-btn--primary:hover {\n    background: var(--nexusai-primary-solid-hover, #4338ca);\n    border-color: var(--nexusai-primary-solid-hover, #4338ca);\n}\n\n/* ============================================================\n   Student questions: Frequent/Unanswered selector (RDS-08)\n============================================================ */\n.nexusai-questions__modebtns {\n    display: flex;\n    gap: 6px;\n    margin-bottom: 16px;\n}\n.nexusai-questions__modebtn {\n    flex: 1;\n    padding: 8px 10px;\n    font-size: 13px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    cursor: pointer;\n    transition: background .12s, color .12s, border-color .12s;\n}\n.nexusai-questions__modebtn:hover { color: var(--nexusai-fg, #1e293b); }\n.nexusai-questions__modebtn--active {\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    border-color: var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n/* ============================================================\n   Accessibility — visible keyboard focus (UX-10, #368)\n\n   Same focus state as the chat widget (styles.css), reusing\n   the --nexusai-primary / -ring tokens of the\n   .nexusai-documents root. :focus-visible so clicks are not bothered.\n============================================================ */\n.nexusai-documents a:focus-visible,\n.nexusai-documents button:focus-visible,\n.nexusai-documents input:focus-visible,\n.nexusai-documents select:focus-visible,\n.nexusai-documents textarea:focus-visible,\n.nexusai-documents [tabindex]:focus-visible,\n.nexusai-documents summary:focus-visible {\n    outline: 2px solid var(--nexusai-primary, #4f46e5);\n    outline-offset: 2px;\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n/* Buttons on an indigo background: light inner halo + dark outline. */\n.nexusai-documents .nexusai-btn--primary:focus-visible {\n    outline: 2px solid var(--nexusai-primary-hover, #4338ca);\n    outline-offset: 2px;\n    box-shadow: inset 0 0 0 2px #fff, 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n@media (forced-colors: active) {\n    .nexusai-documents a:focus-visible,\n    .nexusai-documents button:focus-visible,\n    .nexusai-documents input:focus-visible,\n    .nexusai-documents select:focus-visible,\n    .nexusai-documents textarea:focus-visible,\n    .nexusai-documents [tabindex]:focus-visible {\n        outline: 2px solid CanvasText;\n        box-shadow: none;\n    }\n}\n\n/* ============================================================\n   Loading skeletons — UX-12 (#370)\n   Approximate outline of the content while it loads, instead of the\n   generic centered spinner (.nexusai-loading). Component in\n   components/Skeleton.jsx.\n============================================================ */\n@keyframes nexusai-skeleton-shimmer {\n    from { background-position: -320px 0; }\n    to   { background-position: 320px 0; }\n}\n.nexusai-skeleton {\n    display: block;\n    min-height: 8px;\n    border-radius: var(--nexusai-radius, 8px);\n    background-color: var(--nexusai-bg-subtle, #f1f5f9);\n    background-image: linear-gradient(\n        90deg,\n        var(--nexusai-bg-subtle, #f1f5f9) 0%,\n        var(--nexusai-bg-muted, #f8fafc) 40%,\n        var(--nexusai-border, #e2e8f0) 50%,\n        var(--nexusai-bg-muted, #f8fafc) 60%,\n        var(--nexusai-bg-subtle, #f1f5f9) 100%\n    );\n    background-size: 640px 100%;\n    background-repeat: no-repeat;\n    animation: nexusai-skeleton-shimmer 1.3s ease-in-out infinite;\n}\n.nexusai-skeleton-text {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-skeleton-screen {\n    padding: 4px 0 8px;\n}\n.nexusai-sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0 0 0 0);\n    white-space: nowrap;\n    border: 0;\n}\n\n/* Material — rows of the documents table */\n.nexusai-skeleton-doc__intro { margin-bottom: 20px; }\n.nexusai-skeleton-doc__zone {\n    height: 96px;\n    margin-bottom: 20px;\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-doc__rows {\n    display: flex;\n    flex-direction: column;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    overflow: hidden;\n}\n.nexusai-skeleton-doc__row {\n    display: grid;\n    grid-template-columns: 24px 1fr 90px 70px 60px;\n    gap: 14px;\n    align-items: center;\n    padding: 14px 16px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n}\n.nexusai-skeleton-doc__row:last-child { border-bottom: 0; }\n\n/* Analytics — metric cards + bar sections */\n.nexusai-skeleton-analytics__stats {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n    gap: 12px;\n    margin-bottom: 16px;\n}\n.nexusai-skeleton-analytics__stat {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-analytics__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n    gap: 16px;\n}\n.nexusai-skeleton-analytics__section {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-analytics__bars {\n    display: flex;\n    align-items: flex-end;\n    gap: 8px;\n    height: 90px;\n}\n.nexusai-skeleton-analytics__bars .nexusai-skeleton { flex: 1; }\n\n/* FAQ — topic cards */\n.nexusai-skeleton-faq__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n    gap: 12px;\n}\n.nexusai-skeleton-faq__card {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .nexusai-skeleton { animation-duration: 2.4s; }\n}\n\n/* VIS-03 (#538): where each document lives in the course */\n.nexusai-activity {\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 3px;\n    font-size: 0.85em;\n}\n.nexusai-activity__unit {\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-activity__state {\n    font-weight: 600;\n}\n.nexusai-activity__state--visible {\n    color: var(--nexusai-success-fg, #166534);\n}\n.nexusai-activity__state--hidden {\n    color: var(--nexusai-warning-fg, #92400e);\n}\n.nexusai-activity__state--missing,\n.nexusai-activity__state--none {\n    color: var(--nexusai-danger-fg, #991b1b);\n}\n.nexusai-visibility-toggle {\n    display: flex;\n    color: var(--nexusai-fg, #1e293b);\n    align-items: center;\n    gap: 8px;\n    margin: 10px 0;\n    cursor: pointer;\n}\n.nexusai-documents__hint {\n    margin: 0 0 12px;\n    font-size: 0.85em;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n\n/* WCAG 1.4.10 (reflow): below 720px — 1280px at 175% zoom or more — the\n   sidebar goes above the content instead of squeezing it into a page that\n   scrolls sideways. */\n@media (max-width: 720px) {\n    .nexusai-documents {\n        flex-direction: column;\n        align-items: stretch;\n    }\n    .nexusai-doc-sidebar {\n        width: auto;\n        position: static;\n    }\n    .nexusai-dropzone {\n        padding: 24px 16px;\n    }\n}\n\n/* WCAG 2.3.3: with \"reduce motion\" on, no animations or transitions —\n   neither the panel opening nor the messages or the typing dots. */\n@media (prefers-reduced-motion: reduce) {\n    .nexusai-documents *,\n    .nexusai-documents *::before,\n    .nexusai-documents *::after {\n        animation: none !important;\n        transition: none !important;\n        scroll-behavior: auto !important;\n    }\n}\n\n/* ============================================================\n   Phone layout (< 768px)\n   The sidebar turns into a compact header: course + status on one row\n   and the sections as a horizontally scrollable row of chips. Content\n   takes the full width, touch targets are at least 44px and inputs use\n   16px so iOS does not zoom in.\n============================================================ */\n@media (max-width: 767px) {\n    .nexusai-documents {\n        flex-direction: column;\n        align-items: stretch;\n        gap: 16px;\n        margin: 8px 0 96px; /* room for the floating chat button */\n        max-width: 100%;\n        min-width: 0;\n    }\n    .nexusai-doc-sidebar {\n        width: auto;\n        position: static;\n        display: grid;\n        grid-template-columns: minmax(0, 1fr) auto;\n        min-width: 0;\n        align-items: center;\n        gap: 12px;\n    }\n    .nexusai-doc-sidebar__course {\n        padding: 0;\n        background: none;\n        border: none;\n        min-width: 0;\n    }\n    .nexusai-doc-sidebar__course-name {\n        font-size: 16px;\n        white-space: nowrap;\n        overflow: hidden;\n        text-overflow: ellipsis;\n    }\n    .nexusai-doc-sidebar__status {\n        grid-row: 1;\n        grid-column: 2;\n        margin: 0;\n        padding: 6px 10px;\n        border-radius: var(--nexusai-radius-full, 9999px);\n        font-size: 12px;\n        white-space: nowrap;\n    }\n    .nexusai-doc-nav {\n        grid-row: 2;\n        grid-column: 1 / -1;\n        min-width: 0;\n        flex-direction: row;\n        gap: 8px;\n        margin: 0;\n        padding: 2px 0 6px;\n        overflow-x: auto;\n        scroll-snap-type: x proximity;\n        scrollbar-width: none;\n        -webkit-overflow-scrolling: touch;\n    }\n    .nexusai-doc-nav::-webkit-scrollbar { display: none; }\n    .nexusai-doc-nav .nexusai-tooltip-wrap { flex: none; display: block; }\n    .nexusai-doc-nav .nexusai-tooltip-bubble { display: none; }\n    .nexusai-doc-nav__item {\n        width: auto;\n        min-height: 44px;\n        padding: 0 14px;\n        gap: 8px;\n        font-size: 14px;\n        white-space: nowrap;\n        scroll-snap-align: start;\n        background: var(--nexusai-bg, #fff);\n        border: 1px solid var(--nexusai-border, #e2e8f0);\n        border-radius: var(--nexusai-radius-full, 9999px);\n    }\n    .nexusai-doc-nav__item span:first-of-type { flex: none; }\n    .nexusai-doc-nav__item--active {\n        background: var(--nexusai-primary-solid, #4f46e5);\n        border-color: var(--nexusai-primary-solid, #4f46e5);\n        color: #fff;\n    }\n    .nexusai-doc-nav__item--active:hover {\n        background: var(--nexusai-primary-solid-hover, #4338ca);\n        color: #fff;\n    }\n    .nexusai-doc-nav__item--active .nexusai-doc-nav__badge {\n        background: rgba(255, 255, 255, 0.22);\n        color: #fff;\n    }\n    .nexusai-doc-content { width: 100%; min-width: 0; }\n    .nexusai-documents input,\n    .nexusai-documents select,\n    .nexusai-documents textarea { font-size: 16px; max-width: 100%; }\n    .nexusai-documents .nexusai-btn { min-height: 44px; }\n    .nexusai-documents img,\n    .nexusai-documents table { max-width: 100%; }\n    .nexusai-dropzone { padding: 24px 16px; }\n}\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "/*\n * This file is part of Moodle - https://moodle.org/\n *\n * Moodle is free software: you can redistribute it and/or modify\n * it under the terms of the GNU General Public License as published by\n * the Free Software Foundation, either version 3 of the License, or\n * (at your option) any later version.\n *\n * Moodle is distributed in the hope that it will be useful,\n * but WITHOUT ANY WARRANTY; without even the implied warranty of\n * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the\n * GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License\n * along with Moodle.  If not, see <https://www.gnu.org/licenses/>.\n */\n\n/*\n * Styles of the teacher document management view — shadcn/ui redesign.\n *\n * Uses the same design tokens defined in styles.css (--nexusai-*).\n * If this CSS is loaded without styles.css as the parent scope, the tokens fall\n * back to the hardcoded values in the comments.\n */\n\n.nexusai-documents {\n    display: flex;\n    align-items: flex-start;\n    gap: 24px;\n    max-width: 1200px;\n    margin: 16px 0;\n\n    /* Design tokens — mirrors .nexusai-widget in styles.css.\n       Required because CSS variables are scoped to the element they're defined on,\n       and the documents page root is .nexusai-documents, not .nexusai-widget. */\n    --nexusai-primary:        #4f46e5;\n    --nexusai-primary-hover:  #4338ca;\n    --nexusai-primary-solid:       #4f46e5;   /* fill behind white text */\n    --nexusai-primary-solid-hover: #4338ca;\n    --nexusai-primary-dark:   #3b5bdb;\n    --nexusai-primary-light:  rgba(99, 102, 241, 0.1);\n    --nexusai-primary-ring:   rgba(99, 102, 241, 0.2);\n    --nexusai-primary-subtle:  #e6edfb;\n    --nexusai-bg:             #ffffff;\n    --nexusai-bg-muted:       #f8fafc;\n    --nexusai-bg-subtle:      #f1f5f9;\n    --nexusai-surface:        #f7f8fc;\n    --nexusai-border:         #e2e8f0;\n    --nexusai-border-strong:  #cbd5e1;\n    --nexusai-border-hover:   #c6d4f0;\n    --nexusai-fg:             #0f172a;\n    --nexusai-fg-muted:       #5b687c;\n    --nexusai-fg-subtle:      #5f6b7e;\n    --nexusai-success-bg:     #f0fdf4;\n    --nexusai-success-fg:     #166534;\n    --nexusai-success-border: #bbf7d0;\n    --nexusai-danger-bg:      #fef2f2;\n    --nexusai-danger-fg:      #991b1b;\n    --nexusai-danger-border:  #fecaca;\n    --nexusai-danger-solid:   #dc2626;\n    --nexusai-warning-bg:     #fef3c7;\n    --nexusai-warning-fg:     #92400e;\n    --nexusai-warning-border: #fde68a;\n    --nexusai-info-bg:        #eff6ff;\n    --nexusai-info-fg:        #1e40af;\n    --nexusai-info-border:    #bfdbfe;\n    --nexusai-radius-sm:      4px;\n    --nexusai-radius:         8px;\n    --nexusai-radius-md:      10px;\n    --nexusai-radius-lg:      12px;\n    --nexusai-radius-xl:      16px;\n    --nexusai-radius-full:    9999px;\n    --nexusai-shadow-sm:      0 1px 2px 0 rgba(0,0,0,0.05);\n    --nexusai-shadow:         0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);\n    --nexusai-shadow-md:      0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);\n}\n\n/* ── Nav lateral (RDS-05) — reemplaza .nexusai-doc-tabs ── */\n.nexusai-doc-sidebar {\n    flex-shrink: 0;\n    width: 232px;\n    position: sticky;\n    top: 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 16px;\n}\n.nexusai-doc-sidebar__course {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n    padding: 12px 14px;\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-doc-sidebar__course-label {\n    font-size: 11px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    text-transform: uppercase;\n    letter-spacing: 0.4px;\n}\n.nexusai-doc-sidebar__course-name {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.3;\n}\n.nexusai-doc-nav {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n}\n.nexusai-doc-nav__item {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    width: 100%;\n    padding: 9px 12px;\n    font-size: 13.5px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: none;\n    border: none;\n    border-radius: var(--nexusai-radius, 8px);\n    cursor: pointer;\n    text-align: left;\n    transition: background .12s, color .12s;\n}\n.nexusai-doc-nav__item:hover {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-doc-nav__item--active {\n    background: var(--nexusai-primary-subtle);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-doc-nav__item span:first-of-type {\n    flex: 1;\n}\n.nexusai-doc-nav__badge {\n    font-size: 11px;\n    font-weight: 600;\n    padding: 1px 7px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-doc-nav__item--active .nexusai-doc-nav__badge {\n    background: rgba(99, 102, 241, 0.15);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-doc-sidebar__status {\n    display: flex;\n    align-items: center;\n    gap: 7px;\n    padding: 9px 12px;\n    font-size: 12.5px;\n    font-weight: 500;\n    color: #166534;\n    background: #f0fdf4;\n    border: 1px solid #bbf7d0;\n    border-radius: var(--nexusai-radius, 8px);\n}\n\n.nexusai-doc-content {\n    flex: 1;\n    min-width: 0;\n}\n\n/* SaaS-style card container (RDS-07) — wraps functional sections\n   (e.g. dropzone + Material table) so they read as a block of their own,\n   consistent with .nexusai-gap-item/.nexusai-analytics__section. */\n.nexusai-doc-card {\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 20px;\n    min-width: 0;\n}\n.nexusai-doc-card .nexusai-documents__heading:first-child { margin-top: 0; }\n\n.nexusai-documents__intro {\n    font-size: 13.5px;\n    line-height: 1.6;\n    margin-bottom: 20px;\n    padding: 12px 16px;\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    border: 1px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-radius: var(--nexusai-radius, 8px);\n    /* fg, not fg-muted: the old muted gray on this tinted background was 4.2:1 */\n    color: var(--nexusai-fg, #1e293b);\n}\n\n.nexusai-documents__heading {\n    font-size: 15px;\n    font-weight: 600;\n    margin: 28px 0 12px;\n    color: var(--nexusai-fg, #1e293b);\n    letter-spacing: -0.01em;\n}\n\n/* ONB-07 (#430): Help tab — one card per tool. */\n.nexusai-help__card {\n    padding-bottom: 20px;\n    margin-bottom: 20px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n}\n.nexusai-help__card:last-child {\n    padding-bottom: 0;\n    margin-bottom: 0;\n    border-bottom: none;\n}\n.nexusai-help__card-title {\n    margin-top: 0;\n}\n.nexusai-help__card-body {\n    margin: 0;\n    font-size: 13.5px;\n    line-height: 1.6;\n    color: var(--nexusai-fg-muted, #475569);\n}\n\n/* UX-17 (#387): same style as .nexusai-gaps__load-more further below. */\n.nexusai-documents__load-more {\n    display: block;\n    width: 100%;\n    margin-top: 8px;\n    padding: 8px 10px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-documents__load-more:hover {\n    border-color: var(--nexusai-border-hover);\n}\n.nexusai-documents__load-more:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n}\n\n/* ============================================================\n   Upload queue (CONT-06, #320) — individual progress per file\n   when several are dropped/chosen at once.\n============================================================ */\n.nexusai-upload-queue {\n    list-style: none;\n    margin: 10px 0 0;\n    padding: 0;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.nexusai-upload-queue__item {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 6px 10px;\n    font-size: 12.5px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 6px;\n}\n.nexusai-upload-queue__item--error {\n    background: rgba(220, 38, 38, 0.06);\n    border-color: rgba(220, 38, 38, 0.25);\n}\n.nexusai-upload-queue__name {\n    flex: 1 1 auto;\n    min-width: 0;\n    overflow: hidden;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-upload-queue__status {\n    flex: 0 0 auto;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-upload-queue__item--error .nexusai-upload-queue__status {\n    color: #b91c1c;\n}\n.nexusai-upload-queue__dismiss {\n    flex: 0 0 auto;\n    border: none;\n    background: transparent;\n    color: #b91c1c;\n    font-size: 16px;\n    line-height: 1;\n    cursor: pointer;\n    padding: 0 2px;\n}\n\n/* ============================================================\n   Drop zone\n============================================================ */\n.nexusai-dropzone {\n    border: 2px dashed var(--nexusai-border-strong, #cbd5e1);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    padding: 40px 28px;\n    text-align: center;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    color: var(--nexusai-fg-muted, #475569);\n    cursor: pointer;\n    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;\n    user-select: none;\n}\n.nexusai-dropzone:hover:not(.nexusai-dropzone--disabled) {\n    border-color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.15));\n}\n.nexusai-dropzone--dragover {\n    border-color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.15));\n    transform: scale(1.005);\n}\n.nexusai-dropzone--disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n.nexusai-dropzone__icon {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 56px;\n    height: 56px;\n    margin: 0 auto 12px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.1));\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-dropzone__spinner {\n    width: 26px;\n    height: 26px;\n    border: 3px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-top-color: var(--nexusai-primary, #4f46e5);\n    border-radius: 50%;\n    animation: nexusai-dropzone-spin .8s linear infinite;\n}\n@keyframes nexusai-dropzone-spin {\n    to { transform: rotate(360deg); }\n}\n.nexusai-dropzone__title {\n    font-size: 15px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    margin-bottom: 4px;\n}\n.nexusai-dropzone__hint {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted, #64748b);\n    margin-bottom: 8px;\n}\n.nexusai-dropzone__formats {\n    font-size: 11px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 8px;\n    font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace;\n}\n\n/* ============================================================\n   Bulk actions on documents (CONT-09, #358)\n============================================================ */\n.nexusai-bulkbar {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    padding: 8px 12px;\n    margin-bottom: 8px;\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.07));\n    border: 1px solid var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n    border-radius: var(--nexusai-radius, 8px);\n    font-size: 13px;\n}\n.nexusai-bulkbar__count {\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-bulkbar__cancel {\n    margin-left: auto;\n    border: none;\n    background: transparent;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13px;\n    cursor: pointer;\n    text-decoration: underline;\n}\n.nexusai-bulkbar__cancel:disabled,\n.nexusai-bulkbar .nexusai-link-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n.nexusai-table__checkbox-col {\n    width: 36px;\n    padding-right: 0 !important;\n}\n\n/* ============================================================\n   Tabla\n============================================================ */\n.nexusai-table-wrap {\n    position: relative; /* keeps the absolute .nexusai-sr-only header inside the scroll box */\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    overflow-x: auto;\n    background: var(--nexusai-bg, white);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n}\n.nexusai-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 13.5px;\n}\n.nexusai-table th {\n    text-align: left;\n    padding: 10px 16px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n    font-size: 11px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted, #64748b);\n    text-transform: uppercase;\n    letter-spacing: 0.5px;\n}\n.nexusai-table td {\n    padding: 13px 16px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n    vertical-align: middle;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-table tr:last-child td { border-bottom: none; }\n\n/* Row hover */\n.nexusai-table tbody tr {\n    transition: background 0.1s;\n}\n.nexusai-table tbody tr:hover td {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n}\n\n/* Per-row state indicator — replaces border-left with a subtle background */\n.nexusai-table__row--error td { background: rgba(239, 68, 68, 0.03); }\n.nexusai-table__row--error:hover td { background: rgba(239, 68, 68, 0.06) !important; }\n.nexusai-table__row--indexing td { background: rgba(99, 102, 241, 0.03); }\n.nexusai-table__row--indexing:hover td { background: rgba(99, 102, 241, 0.06) !important; }\n\n.nexusai-table__filename {\n    font-weight: 500;\n    color: var(--nexusai-fg, #1e293b);\n    display: flex;\n    align-items: center;\n    gap: 7px;\n}\n.nexusai-table__filename-icon {\n    flex-shrink: 0;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-table__progress {\n    height: 3px;\n    background: var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-full, 9999px);\n    margin-top: 6px;\n    overflow: hidden;\n}\n.nexusai-table__progress-fill {\n    height: 100%;\n    background: linear-gradient(90deg, var(--nexusai-primary, #4f46e5) 0%, #8b5cf6 100%);\n    width: 60%;\n    animation: nexusai-progress-pulse 2s ease-in-out infinite;\n}\n@keyframes nexusai-progress-pulse {\n    0%, 100% { width: 30%; }\n    50%       { width: 70%; }\n}\n.nexusai-table__actions {\n    text-align: right;\n    width: 130px;\n    white-space: nowrap;\n}\n.nexusai-table__actions .nexusai-link-btn {\n    display: block;\n    margin-left: auto;\n}\n\n/* ============================================================\n   Preview of the extracted text (CONT-08 / #357)\n============================================================ */\n.nexusai-table__preview-row td {\n    padding: 0 12px 12px !important;\n    background: var(--nexusai-bg-subtle, #f8fafc);\n}\n.nexusai-preview {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-preview__label {\n    margin: 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n.nexusai-preview__text {\n    margin: 0;\n    max-height: 180px;\n    overflow: auto;\n    padding: 10px 12px;\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 6px;\n    font-size: 12px;\n    line-height: 1.55;\n    color: var(--nexusai-fg-muted);\n    white-space: pre-wrap;\n    word-break: break-word;\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n.nexusai-preview__status {\n    margin: 0;\n    padding: 4px 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-preview__status--error {\n    color: #b91c1c;\n}\n\n/* ============================================================\n   Status badges — shadcn style (filled subtle)\n============================================================ */\n.nexusai-badge {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    padding: 3px 9px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    font-size: 11px;\n    font-weight: 500;\n    line-height: 1.4;\n    white-space: nowrap;\n    border: 1px solid transparent;\n}\n.nexusai-badge--pending {\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: var(--nexusai-fg-muted, #64748b);\n    border-color: var(--nexusai-border, #e2e8f0);\n}\n.nexusai-badge--indexing {\n    background: #eff6ff;\n    color: #1e40af;\n    border-color: #bfdbfe;\n}\n.nexusai-badge--indexed {\n    background: #f0fdf4;\n    color: #166534;\n    border-color: #bbf7d0;\n}\n.nexusai-badge--error {\n    background: #fef2f2;\n    color: #991b1b;\n    border-color: #fecaca;\n    cursor: help;\n}\n\n/* Animated dot for the indexing state */\n.nexusai-badge--indexing::before {\n    content: \"\";\n    display: inline-block;\n    width: 6px;\n    height: 6px;\n    border-radius: 50%;\n    background: #3b82f6;\n    animation: nexusai-badge-pulse 1.4s ease-in-out infinite;\n}\n@keyframes nexusai-badge-pulse {\n    0%, 100% { opacity: 0.4; transform: scale(0.85); }\n    50%       { opacity: 1;   transform: scale(1); }\n}\n/* Specificity bumped to table level to beat the Boost theme resets. */\n.nexusai-table .nexusai-badge--pending  { background: var(--nexusai-bg-subtle) !important; color: #64748b !important; }\n.nexusai-table .nexusai-badge--indexing { background: #dbeafe !important; color: #1e40af !important; }\n.nexusai-table .nexusai-badge--indexed  { background: #d1fae5 !important; color: #065f46 !important; }\n.nexusai-table .nexusai-badge--error    { background: #fee2e2 !important; color: #991b1b !important; cursor: help; }\n.nexusai-table .nexusai-badge--unknown  { background: var(--nexusai-bg-muted) !important; color: #475569 !important; }\n\n/* ============================================================\n   Buttons / links\n============================================================ */\n.nexusai-link-btn {\n    background: transparent;\n    border: none;\n    color: var(--nexusai-primary, #4f46e5);\n    cursor: pointer;\n    font-size: 13px;\n    padding: 4px 6px;\n    border-radius: var(--nexusai-radius-sm, 4px);\n    font-family: inherit;\n    transition: background 0.15s, color 0.15s;\n    text-decoration: none;\n}\n.nexusai-link-btn:hover {\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.08));\n    color: var(--nexusai-primary-hover, #4338ca);\n}\n.nexusai-link-btn:disabled {\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    cursor: not-allowed;\n    background: transparent;\n}\n.nexusai-link-btn--danger { color: #dc2626; }\n.nexusai-link-btn--danger:hover { background: #fef2f2; color: #991b1b; }\n\n/* ============================================================\n   Estados generales\n============================================================ */\n.nexusai-loading {\n    text-align: center;\n    padding: 48px 24px;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13.5px;\n}\n.nexusai-empty {\n    text-align: center;\n    padding: 40px 24px;\n    color: var(--nexusai-fg-muted, #64748b);\n    font-size: 13.5px;\n}\n.nexusai-empty__hint {\n    font-size: 12px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 6px;\n}\n.nexusai-alert {\n    margin: 16px 0;\n    padding: 12px 16px;\n    border-radius: var(--nexusai-radius, 8px);\n    font-size: 13px;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 16px;\n    border: 1px solid transparent;\n}\n.nexusai-alert--error {\n    background: #fef2f2;\n    border-color: #fecaca;\n    color: #991b1b;\n}\n\n/* ============================================================\n   Modals (confirmation and error)\n============================================================ */\n.nexusai-modal-overlay {\n    position: fixed;\n    inset: 0;\n    background: rgba(15, 23, 42, 0.45);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    z-index: 9999;\n    padding: 24px;\n}\n.nexusai-modal {\n    background: var(--nexusai-bg);\n    border-radius: var(--nexusai-radius-lg);\n    box-shadow: var(--nexusai-shadow-md);\n    padding: 28px 32px;\n    width: 100%;\n    max-width: 440px;\n}\n.nexusai-modal__title {\n    font-size: 17px;\n    font-weight: 700;\n    color: var(--nexusai-fg);\n    margin: 0 0 12px;\n}\n.nexusai-modal__title--error {\n    color: #991b1b;\n}\n.nexusai-modal__body {\n    font-size: 14px;\n    color: var(--nexusai-fg-muted);\n    line-height: 1.6;\n    margin: 0 0 24px;\n}\n.nexusai-modal__body--error {\n    color: #7f1d1d;\n    background: #fef2f2;\n    border: 1px solid #fecaca;\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-modal__actions {\n    display: flex;\n    gap: 10px;\n    justify-content: flex-end;\n}\n.nexusai-modal__actions--end {\n    justify-content: flex-end;\n}\n\n/* ============================================================\n   Toast\n============================================================ */\n.nexusai-toast {\n    position: fixed;\n    bottom: 24px;\n    right: 24px;\n    z-index: 10000;\n    padding: 12px 20px;\n    border-radius: 8px;\n    font-size: 14px;\n    font-weight: 500;\n    font-family: inherit;\n    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);\n    animation: nexusai-toast-in 0.22s ease;\n    pointer-events: none;\n}\n.nexusai-toast--success {\n    background: #059669;\n    color: #ffffff !important;\n}\n.nexusai-toast--warning {\n    background: #fef3c7;\n    color: #92400e !important;\n    border: 1px solid #fcd34d;\n}\n@keyframes nexusai-toast-in {\n    from { opacity: 0; transform: translateY(6px); }\n    to   { opacity: 1; transform: translateY(0); }\n}\n\n/* Modal buttons */\n.nexusai-btn {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border: none;\n    border-radius: var(--nexusai-radius);\n    font-size: 14px;\n    font-weight: 500;\n    font-family: inherit;\n    padding: 9px 18px;\n    cursor: pointer;\n    transition: background 0.15s ease, box-shadow 0.15s ease;\n}\n.nexusai-btn--secondary {\n    background: var(--nexusai-bg-subtle);\n    color: var(--nexusai-fg-muted);\n    border: 1px solid var(--nexusai-border);\n}\n.nexusai-btn--secondary:hover {\n    background: var(--nexusai-border);\n}\n.nexusai-btn--danger {\n    background: #dc2626;\n    color: #ffffff;\n}\n.nexusai-btn--danger:hover {\n    background: #b91c1c;\n    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);\n}\n.nexusai-btn--confirm {\n    background: var(--nexusai-primary-solid);\n    color: #ffffff;\n}\n.nexusai-btn--confirm:hover {\n    background: var(--nexusai-primary-solid-hover);\n}\n.nexusai-btn:disabled {\n    opacity: 0.55;\n    cursor: not-allowed;\n}\n\n/* ── Gaps panel ── */\n.nexusai-gaps__filter {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    align-items: center;\n    margin: 12px 0 16px;\n}\n.nexusai-gaps__filter-label {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n    margin-right: 4px;\n}\n\n/* ── Section selector when uploading material (BUS-05) ── */\n.nexusai-documents__section-picker {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    margin-bottom: 10px;\n    max-width: 280px;\n}\n.nexusai-documents__section-picker label {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-documents__section-select {\n    padding: 6px 10px;\n    font-size: 13px;\n    color: var(--nexusai-fg);\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n}\n.nexusai-documents__section-select:focus-visible {\n    outline: 2px solid var(--nexusai-primary, #4f46e5);\n    outline-offset: 1px;\n}\n.nexusai-gaps__filter-btn {\n    padding: 5px 10px;\n    font-size: 12.5px;\n    color: var(--nexusai-fg-muted);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-gaps__filter-btn:hover {\n    border-color: var(--nexusai-border-hover);\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-gaps__filter-btn--active,\n.nexusai-gaps__filter-btn--active:hover {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    border-color: var(--nexusai-primary-solid, #4f46e5);\n    color: #fff;\n}\n\n.nexusai-gaps__empty {\n    text-align: center;\n    padding: 36px 16px;\n    color: var(--nexusai-fg-muted, #64748b);\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 4px;\n}\n.nexusai-gaps__empty-icon {\n    width: 44px;\n    height: 44px;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    border-radius: 9999px;\n    background: #f0fdf4;\n    color: #166534;\n    margin-bottom: 8px;\n}\n.nexusai-gaps__empty-title {\n    font-size: 13px;\n    color: var(--nexusai-fg, #1e293b);\n    margin: 0;\n    font-weight: 500;\n}\n.nexusai-gaps__empty-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n    margin-top: 2px;\n}\n\n.nexusai-gaps__list {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-gaps__list-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    flex-wrap: wrap;\n    margin: 16px 0 12px;\n}\n.nexusai-gaps__list-header .nexusai-documents__heading {\n    margin: 0;\n}\n.nexusai-gap-item {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-left: 3px solid var(--nexusai-primary, #4f46e5);\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-gap-item__row {\n    display: flex;\n    justify-content: space-between;\n    align-items: flex-start;\n    gap: 12px;\n    margin-bottom: 4px;\n}\n.nexusai-gap-item__question {\n    font-size: 14px;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-gap-item__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: 12px;\n    flex-shrink: 0;\n}\n.nexusai-gap-item__meta {\n    font-size: 11.5px;\n    color: var(--nexusai-fg-muted);\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    align-items: center;\n}\n.nexusai-gap-item__sep {\n    color: #cbd5e1;\n}\n.nexusai-gap-item__similarity {\n    font-weight: 600;\n}\n.nexusai-gap-item__similarity--low  { color: #65a30d; }\n.nexusai-gap-item__similarity--mid  { color: #d97706; }\n.nexusai-gap-item__similarity--high { color: #dc2626; }\n\n/* ── Archivar/desarchivar (DOC-D08, #383) ── */\n.nexusai-gaps__archived-toggle {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    font-size: 12.5px;\n    color: var(--nexusai-fg-muted);\n    cursor: pointer;\n    margin-left: auto;\n}\n.nexusai-gaps__archived-toggle input {\n    cursor: pointer;\n}\n.nexusai-gap-item--archived {\n    opacity: 0.6;\n}\n.nexusai-gap-item__archived-badge {\n    display: inline-block;\n    font-size: 10px;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 0.4px;\n    color: var(--nexusai-fg-muted);\n    background: var(--nexusai-bg-subtle);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 999px;\n    padding: 1px 7px;\n    margin-left: 8px;\n    vertical-align: middle;\n}\n.nexusai-gaps__load-more {\n    display: block;\n    width: 100%;\n    margin-top: 4px;\n    padding: 8px 10px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-surface);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 6px;\n    cursor: pointer;\n    transition: all .12s;\n}\n.nexusai-gaps__load-more:hover {\n    border-color: var(--nexusai-border-hover);\n}\n.nexusai-gaps__load-more:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n}\n\n.nexusai-gap-item__archive-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 4px;\n    background: none;\n    border: none;\n    color: var(--nexusai-primary, #4f46e5);\n    font-size: 11.5px;\n    font-weight: 600;\n    cursor: pointer;\n    padding: 0;\n}\n.nexusai-gap-item__archive-btn:hover {\n    text-decoration: underline;\n}\n.nexusai-gap-item__archive-btn:disabled {\n    color: var(--nexusai-fg-subtle);\n    cursor: default;\n    text-decoration: none;\n}\n\n/* ============================================================\n   FAQ dashboard tab (DOC-D02)\n============================================================ */\n.nexusai-faq__list {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-faq-topic {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-left: 3px solid var(--nexusai-primary, #4f46e5);\n    border-radius: 6px;\n    padding: 10px 14px;\n}\n.nexusai-faq-topic__row {\n    display: flex;\n    justify-content: space-between;\n    align-items: flex-start;\n    gap: 12px;\n}\n.nexusai-faq-topic__label {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-faq-topic__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: 12px;\n    flex-shrink: 0;\n}\n.nexusai-faq-topic__examples {\n    margin: 6px 0 0;\n    padding-left: 18px;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n    line-height: 1.5;\n}\n\n/* RDS-07: topic cards of the teacher's FAQ tab — own class\n   (nexusai-faq-card, NOT nexusai-faq-topic) so it does not affect the\n   \"Most frequent questions\" list of Analytics (RDS-06), which keeps using\n   nexusai-faq-topic unchanged. */\n.nexusai-faq__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n    gap: 12px;\n}\n.nexusai-faq-card {\n    background: var(--nexusai-bg, #fff);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius-lg, 12px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 14px 16px;\n    min-width: 0;\n}\n.nexusai-faq-card__row {\n    display: flex;\n    align-items: flex-start;\n    gap: 8px;\n}\n.nexusai-faq-card__row svg {\n    flex-shrink: 0;\n    margin-top: 3px;\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-faq-card__label {\n    font-size: 14px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #1e293b);\n    line-height: 1.45;\n    flex: 1;\n}\n.nexusai-faq-card__count {\n    font-size: 12px;\n    font-weight: 700;\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    padding: 2px 8px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    flex-shrink: 0;\n}\n/* ASIST-07: requests to explain again, pending messages and messages without a topic. */\n.nexusai-faq__note {\n    margin: 6px 0 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n.nexusai-faq__others {\n    margin-top: 20px;\n}\n.nexusai-faq__others-list {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px 18px;\n    margin: 6px 0 0;\n    padding: 0;\n    list-style: none;\n    font-size: 13px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n.nexusai-faq-card__examples {\n    margin: 8px 0 0;\n    padding-left: 18px;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n    line-height: 1.5;\n}\n\n/* ============================================================\n   Search tab — scope toggle + new result elements\n============================================================ */\n\n/* \"This course / All my courses\" toggle */\n.nexusai-search__scope {\n    display: flex;\n    gap: 6px;\n    margin: 10px 0 6px;\n}\n\n.nexusai-search__scope-btn {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    padding: 4px 12px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: 20px;\n    background: transparent;\n    font-size: 12px;\n    font-family: inherit;\n    color: var(--nexusai-fg-muted, #64748b);\n    cursor: pointer;\n    transition: border-color 0.15s, color 0.15s, background 0.15s;\n}\n\n.nexusai-search__scope-btn:hover {\n    border-color: var(--nexusai-primary, #4f6ef7);\n    color: var(--nexusai-primary, #4f6ef7);\n}\n\n.nexusai-search__scope-btn--active {\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.08));\n    border-color: var(--nexusai-primary, #4f6ef7);\n    color: var(--nexusai-primary, #4f6ef7);\n    font-weight: 500;\n}\n\n/* Filename rendered as a clickable download button */\n.nexusai-search__filename--btn {\n    background: none;\n    border: none;\n    padding: 0;\n    font-family: inherit;\n    font-size: inherit;\n    font-weight: inherit;\n    color: inherit;\n    cursor: pointer;\n    text-align: left;\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    text-decoration: underline;\n    text-underline-offset: 3px;\n    text-decoration-color: transparent;\n    transition: color 0.15s, text-decoration-color 0.15s;\n}\n\n.nexusai-search__filename--btn:hover {\n    color: var(--nexusai-primary, #4f6ef7);\n    text-decoration-color: var(--nexusai-primary, #4f6ef7);\n}\n\n/* Course name badge shown in global search results */\n.nexusai-search__course {\n    font-size: 11px;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: var(--nexusai-primary-light, rgba(99,102,241,0.06));\n    border-radius: 4px;\n    padding: 2px 6px;\n    display: inline-block;\n    margin: 3px 0 4px;\n}\n\n/* ============================================================\n   Search form — input + submit button inline\n============================================================ */\n\n.nexusai-search__form {\n    display: flex;\n    gap: 8px;\n    align-items: center;\n}\n\n.nexusai-search__input {\n    flex: 1;\n    min-width: 0;\n}\n\n.nexusai-search__btn {\n    padding: 8px 18px;\n    background: var(--nexusai-primary-solid, #4f6ef7);\n    color: #fff;\n    border: none;\n    border-radius: 6px;\n    font-size: 13px;\n    font-family: inherit;\n    font-weight: 500;\n    cursor: pointer;\n    white-space: nowrap;\n    transition: background 0.15s;\n}\n.nexusai-search__btn:disabled {\n    opacity: 0.5;\n    cursor: not-allowed;\n}\n.nexusai-search__btn:hover:not(:disabled) {\n    background: var(--nexusai-primary-dark, #3b5bdb);\n}\n\n/* ============================================================\n   Analytics dashboard tab (ANALYTICS-01/02)\n============================================================ */\n.nexusai-analytics__grid {\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 20px;\n    margin-top: 12px;\n}\n@media (max-width: 900px) {\n    .nexusai-analytics__grid {\n        grid-template-columns: 1fr;\n    }\n}\n.nexusai-analytics__section {\n    background: var(--nexusai-bg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: 8px;\n    padding: 14px 16px;\n    /* UX-16: without this, the grid item's automatic minimum size is computed\n       from the content (the minimum width of the daily bars with many\n       days) and \"blows up\" the whole 1fr column instead of staying\n       inside with a scrollbar. */\n    min-width: 0;\n}\n.nexusai-analytics__section-empty {\n    font-size: 13px;\n    color: var(--nexusai-fg-muted);\n    margin: 4px 0 0;\n}\n.nexusai-analytics__query-list {\n    list-style: none;\n    margin: 8px 0 0;\n    padding: 0;\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n    /* UX-16: defensive cap — it already comes limited to 10 from the backend,\n       but with long questions that wrap, 10 items can take a lot of height\n       on small screens. */\n    max-height: 280px;\n    overflow-y: auto;\n}\n\n/* Generic bars (daily usage / score distribution) */\n.nexusai-analytics__bars {\n    display: flex;\n    align-items: flex-end;\n    gap: 3px;\n    height: 100px;\n    margin-top: 10px;\n}\n.nexusai-analytics__bars--buckets {\n    gap: 10px;\n}\n/* UX-16: with days=365 the daily bars must not shrink to unreadable\n   lines — they scroll horizontally instead of getting squashed. */\n.nexusai-analytics__bars--daily {\n    overflow-x: auto;\n    overflow-y: hidden;\n}\n.nexusai-analytics__bar-col {\n    flex: 1 1 6px;\n    min-width: 6px;\n    display: flex;\n    align-items: flex-end;\n    height: 100%;\n}\n.nexusai-analytics__bucket-col {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    justify-content: flex-end;\n    height: 100%;\n}\n.nexusai-analytics__bar {\n    position: relative;\n    width: 100%;\n    min-height: 3px;\n    background: var(--nexusai-primary, #4f46e5);\n    border-radius: 3px 3px 0 0;\n    opacity: 0.85;\n    cursor: default;\n}\n.nexusai-analytics__bar:hover,\n.nexusai-analytics__bar:focus-visible {\n    opacity: 1;\n    outline: none;\n}\n.nexusai-analytics__bar--bucket {\n    opacity: 1;\n}\n/* ANALYTICS-04 (#371): a real tooltip (keyboard accessible via focus),\n   instead of the browser's native `title` — it shows instantly and can be\n   styled consistently with the rest of the plugin. */\n.nexusai-analytics__bar-tooltip {\n    position: absolute;\n    bottom: 100%;\n    left: 50%;\n    transform: translateX(-50%);\n    margin-bottom: 6px;\n    padding: 3px 7px;\n    border-radius: 5px;\n    background: var(--nexusai-fg, #1e293b);\n    color: #fff;\n    font-size: 11px;\n    white-space: nowrap;\n    pointer-events: none;\n    z-index: 5;\n}\n.nexusai-analytics__bucket-label {\n    font-size: 10px;\n    color: var(--nexusai-fg-muted);\n    margin-top: 6px;\n    white-space: nowrap;\n}\n\n/* Average score summary */\n.nexusai-analytics__score-summary {\n    display: flex;\n    align-items: baseline;\n    gap: 8px;\n    margin-top: 6px;\n}\n.nexusai-analytics__score-avg {\n    font-size: 28px;\n    font-weight: 700;\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-analytics__score-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n\n/* Gap ratio */\n.nexusai-analytics__gaps-ratio {\n    margin-top: 8px;\n    padding: 12px 14px;\n    border-radius: 8px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n.nexusai-analytics__gaps-ratio-pct {\n    font-size: 26px;\n    font-weight: 700;\n}\n.nexusai-analytics__gaps-ratio-sub {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-analytics__gaps-ratio--low {\n    background: #f0fdf4;\n}\n.nexusai-analytics__gaps-ratio--low .nexusai-analytics__gaps-ratio-pct {\n    color: #166534;\n}\n.nexusai-analytics__gaps-ratio--mid {\n    background: #fef3c7;\n}\n.nexusai-analytics__gaps-ratio--mid .nexusai-analytics__gaps-ratio-pct {\n    color: #92400e;\n}\n.nexusai-analytics__gaps-ratio--high {\n    background: #fef2f2;\n}\n.nexusai-analytics__gaps-ratio--high .nexusai-analytics__gaps-ratio-pct {\n    color: #991b1b;\n}\n\n/* Stat-cards row (RDS-06) */\n.nexusai-analytics__stats {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 12px;\n    margin-top: 12px;\n}\n@media (max-width: 900px) {\n    .nexusai-analytics__stats {\n        grid-template-columns: repeat(2, 1fr);\n    }\n}\n@media (max-width: 480px) {\n    .nexusai-analytics__stats {\n        grid-template-columns: 1fr;\n    }\n}\n.nexusai-analytics__stat-card {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    padding: 12px 14px;\n    color: var(--nexusai-primary, #4f46e5);\n    /* UX-16: keeps the value from forcing the minimum width of the grid column */\n    min-width: 0;\n}\n.nexusai-analytics__stat-value {\n    font-size: 22px;\n    font-weight: 700;\n    color: var(--nexusai-fg, #0f172a);\n}\n.nexusai-analytics__stat-label {\n    font-size: 12px;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n\n/* Content health (RDS-06) */\n.nexusai-analytics__health {\n    margin-top: 12px;\n    padding: 14px 16px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: 8px;\n    background: var(--nexusai-bg);\n}\n.nexusai-analytics__health-head {\n    display: flex;\n    align-items: baseline;\n    justify-content: space-between;\n}\n.nexusai-analytics__health-title {\n    font-size: 13px;\n    font-weight: 600;\n    color: var(--nexusai-fg, #0f172a);\n}\n.nexusai-analytics__health-pct {\n    font-size: 20px;\n    font-weight: 700;\n}\n.nexusai-analytics__health-bar {\n    height: 8px;\n    background: var(--nexusai-bg-subtle);\n    border-radius: 4px;\n    overflow: hidden;\n    margin-top: 8px;\n}\n.nexusai-analytics__health-fill {\n    height: 100%;\n    border-radius: 4px;\n    transition: width .25s ease-out;\n}\n.nexusai-analytics__health-sub {\n    display: block;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n    margin-top: 6px;\n}\n.nexusai-analytics__health--low .nexusai-analytics__health-pct {\n    color: #166534;\n}\n.nexusai-analytics__health--low .nexusai-analytics__health-fill {\n    background: #22c55e;\n}\n.nexusai-analytics__health--mid .nexusai-analytics__health-pct {\n    color: #92400e;\n}\n.nexusai-analytics__health--mid .nexusai-analytics__health-fill {\n    background: #f59e0b;\n}\n.nexusai-analytics__health--high .nexusai-analytics__health-pct {\n    color: #991b1b;\n}\n.nexusai-analytics__health--high .nexusai-analytics__health-fill {\n    background: #ef4444;\n}\n\n/* ============================================================\n   Teacher exam generator (EVAL-02, issue #235)\n   Moved here from styles.css in RDS-07 (#406) — used only by the\n   teacher panel, never shared with the student chat.\n============================================================ */\n.nexusai-exam__doclist {\n    list-style: none;\n    margin: 0 0 16px;\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    max-height: 220px;\n    overflow-y: auto;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    padding: 8px;\n}\n.nexusai-exam__docitem label {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 4px 6px;\n    border-radius: var(--nexusai-radius-sm);\n    font-size: 12.5px;\n    color: var(--nexusai-fg);\n    cursor: pointer;\n}\n.nexusai-exam__docitem label:hover { background: var(--nexusai-bg-subtle); }\n\n/* Wizard step indicator (RDS-07) */\n.nexusai-exam__steps {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 16px;\n}\n.nexusai-exam__step {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg-subtle, #94a3b8);\n}\n.nexusai-exam__step--active {\n    color: var(--nexusai-primary, #4f46e5);\n}\n.nexusai-exam__step-num {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 18px;\n    height: 18px;\n    border-radius: var(--nexusai-radius-full, 9999px);\n    background: var(--nexusai-bg-subtle, #f1f5f9);\n    color: inherit;\n    font-size: 11px;\n}\n.nexusai-exam__step--active .nexusai-exam__step-num {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    color: #fff;\n}\n.nexusai-exam__step-arrow {\n    color: var(--nexusai-border-strong, #cbd5e1);\n    font-size: 12px;\n}\n.nexusai-exam__wizard-actions {\n    display: flex;\n    gap: 8px;\n}\n\n.nexusai-exam__form {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n    gap: 12px;\n    margin-bottom: 16px;\n}\n.nexusai-exam__field {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n    font-size: 11.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-exam__field input,\n.nexusai-exam__field select {\n    font-family: inherit;\n    font-size: 12.5px;\n    font-weight: 400;\n    color: var(--nexusai-fg);\n    padding: 6px 8px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    background: var(--nexusai-bg);\n}\n\n/* \"Include topics with detected difficulty\" (Gaps/FAQ) — DOC-D09 (#390) */\n.nexusai-exam__focus {\n    margin-bottom: 16px;\n}\n.nexusai-exam__focus-toggle {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    font-size: 12.5px;\n    font-weight: 600;\n    color: var(--nexusai-fg);\n    cursor: pointer;\n}\n.nexusai-exam__focus-empty {\n    margin: 8px 0 0;\n    font-size: 12px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-exam__focus-list {\n    margin-top: 8px;\n}\n.nexusai-exam__focus-badge {\n    flex-shrink: 0;\n    padding: 1px 6px;\n    font-size: 10px;\n    font-weight: 700;\n    text-transform: uppercase;\n    letter-spacing: 0.02em;\n    border-radius: var(--nexusai-radius-full, 9999px);\n}\n.nexusai-exam__focus-badge--gap {\n    color: #92400e;\n    background: #fef3c7;\n}\n.nexusai-exam__focus-badge--faq {\n    color: #1e40af;\n    background: #dbeafe;\n}\n.nexusai-exam__source--topic {\n    color: var(--nexusai-primary, #4f46e5);\n}\n\n.nexusai-exam__preview-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 12px;\n    flex-wrap: wrap;\n    margin-bottom: 12px;\n}\n.nexusai-exam__preview-actions {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n}\n\n.nexusai-exam__question {\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius, 8px);\n    box-shadow: var(--nexusai-shadow-sm, 0 1px 2px rgba(0,0,0,0.05));\n    padding: 12px;\n    margin-bottom: 12px;\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-exam__question-head {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n}\n.nexusai-exam__question-number {\n    font-size: 11px;\n    font-weight: 600;\n    color: var(--nexusai-fg-muted);\n    text-transform: uppercase;\n    letter-spacing: 0.02em;\n}\n.nexusai-exam__remove {\n    background: none;\n    border: none;\n    color: var(--nexusai-fg-muted);\n    font-size: 16px;\n    line-height: 1;\n    cursor: pointer;\n    padding: 2px 6px;\n}\n.nexusai-exam__remove:hover { color: #dc2626; }\n\n.nexusai-exam__question-text,\n.nexusai-exam__explanation {\n    width: 100%;\n    font-family: inherit;\n    font-size: 13px;\n    color: var(--nexusai-fg);\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    padding: 6px 8px;\n    resize: vertical;\n}\n.nexusai-exam__explanation { font-size: 12px; color: var(--nexusai-fg-muted); }\n\n.nexusai-exam__options {\n    display: flex;\n    flex-direction: column;\n    gap: 6px;\n}\n.nexusai-exam__option {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n}\n.nexusai-exam__option input[type=\"text\"] {\n    flex: 1;\n    font-family: inherit;\n    font-size: 12.5px;\n    padding: 5px 8px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    color: var(--nexusai-fg);\n}\n\n.nexusai-exam__source {\n    font-size: 11px;\n    color: var(--nexusai-fg-muted);\n    font-style: italic;\n}\n\n/* Create the quiz in Moodle (#738) */\n.nexusai-exam__group {\n    min-width: 0;\n    margin: 0 0 14px;\n    padding: 10px 12px 0;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-exam__group legend,\n.nexusai-exam__group summary {\n    float: none;\n    width: auto;\n    margin: 0;\n    padding: 0 4px;\n    font-size: 12.5px;\n    font-weight: 700;\n    color: var(--nexusai-fg);\n}\n.nexusai-exam__group summary {\n    cursor: pointer;\n    padding-bottom: 10px;\n}\n.nexusai-exam__group .nexusai-exam__form {\n    margin-bottom: 10px;\n    align-items: start;\n}\n/* A date and time needs more room than the other fields: stack them on phones. */\n.nexusai-exam__group .nexusai-exam__form--dates {\n    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));\n}\n.nexusai-exam__form--dates input {\n    box-sizing: border-box;\n    width: 100%;\n    min-width: 0;\n}\n.nexusai-exam__field--wide {\n    grid-column: 1 / -1;\n}\n.nexusai-exam__field textarea {\n    font-family: inherit;\n    font-size: 12.5px;\n    font-weight: 400;\n    color: var(--nexusai-fg);\n    padding: 6px 8px;\n    border: 1px solid var(--nexusai-border);\n    border-radius: var(--nexusai-radius-sm);\n    background: var(--nexusai-bg);\n    resize: vertical;\n}\n.nexusai-exam__field [aria-invalid=\"true\"],\n.nexusai-exam__question-text[aria-invalid=\"true\"] {\n    border-color: var(--nexusai-danger-solid, #dc2626);\n}\n.nexusai-exam__check {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin: 0 0 10px;\n    font-size: 12.5px;\n    color: var(--nexusai-fg);\n}\n.nexusai-exam__hint {\n    margin: 0 0 10px;\n    font-size: 11.5px;\n    color: var(--nexusai-fg-muted);\n}\n.nexusai-exam__field-error {\n    margin: 0;\n    font-size: 11.5px;\n    font-weight: 500;\n    color: var(--nexusai-danger-fg, #991b1b);\n}\n.nexusai-exam__warnings {\n    margin: 0 0 12px;\n    padding: 8px 12px 8px 28px;\n    font-size: 12px;\n    color: var(--nexusai-warning-fg, #92400e);\n    background: var(--nexusai-warning-bg, #fef3c7);\n    border: 1px solid var(--nexusai-warning-border, #fde68a);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-exam__success {\n    padding: 12px;\n    font-size: 13px;\n    color: var(--nexusai-success-fg, #166534);\n    background: var(--nexusai-success-bg, #f0fdf4);\n    border: 1px solid var(--nexusai-success-border, #bbf7d0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n\n.nexusai-exam__result-actions {\n    margin-top: 12px;\n}\n.nexusai-exam__result-actions a {\n    text-decoration: none;\n}\n.nexusai-documents .nexusai-exam__result-actions a.nexusai-btn--primary {\n    color: #fff;\n}\n\n/* Fix: .nexusai-btn--primary in styles.css is meant for the chat\n   (red, error/retry) — here we repaint it to the teacher panel's indigo,\n   scoped to .nexusai-documents so the chat is not affected. */\n.nexusai-documents .nexusai-btn--primary {\n    background: var(--nexusai-primary-solid, #4f46e5);\n    border-color: var(--nexusai-primary-solid, #4f46e5);\n}\n.nexusai-documents .nexusai-btn--primary:hover {\n    background: var(--nexusai-primary-solid-hover, #4338ca);\n    border-color: var(--nexusai-primary-solid-hover, #4338ca);\n}\n\n/* ============================================================\n   Student questions: Frequent/Unanswered selector (RDS-08)\n============================================================ */\n.nexusai-questions__modebtns {\n    display: flex;\n    gap: 6px;\n    margin-bottom: 16px;\n}\n.nexusai-questions__modebtn {\n    flex: 1;\n    padding: 8px 10px;\n    font-size: 13px;\n    font-weight: 500;\n    color: var(--nexusai-fg-muted, #64748b);\n    background: var(--nexusai-bg-muted, #f8fafc);\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    cursor: pointer;\n    transition: background .12s, color .12s, border-color .12s;\n}\n.nexusai-questions__modebtn:hover { color: var(--nexusai-fg, #1e293b); }\n.nexusai-questions__modebtn--active {\n    color: var(--nexusai-primary, #4f46e5);\n    background: var(--nexusai-primary-subtle);\n    border-color: var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n/* ============================================================\n   Accessibility — visible keyboard focus (UX-10, #368)\n\n   Same focus state as the chat widget (styles.css), reusing\n   the --nexusai-primary / -ring tokens of the\n   .nexusai-documents root. :focus-visible so clicks are not bothered.\n============================================================ */\n.nexusai-documents a:focus-visible,\n.nexusai-documents button:focus-visible,\n.nexusai-documents input:focus-visible,\n.nexusai-documents select:focus-visible,\n.nexusai-documents textarea:focus-visible,\n.nexusai-documents [tabindex]:focus-visible,\n.nexusai-documents summary:focus-visible {\n    outline: 2px solid var(--nexusai-primary, #4f46e5);\n    outline-offset: 2px;\n    box-shadow: 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n/* Buttons on an indigo background: light inner halo + dark outline. */\n.nexusai-documents .nexusai-btn--primary:focus-visible {\n    outline: 2px solid var(--nexusai-primary-hover, #4338ca);\n    outline-offset: 2px;\n    box-shadow: inset 0 0 0 2px #fff, 0 0 0 4px var(--nexusai-primary-ring, rgba(99,102,241,0.2));\n}\n\n@media (forced-colors: active) {\n    .nexusai-documents a:focus-visible,\n    .nexusai-documents button:focus-visible,\n    .nexusai-documents input:focus-visible,\n    .nexusai-documents select:focus-visible,\n    .nexusai-documents textarea:focus-visible,\n    .nexusai-documents [tabindex]:focus-visible {\n        outline: 2px solid CanvasText;\n        box-shadow: none;\n    }\n}\n\n/* ============================================================\n   Loading skeletons — UX-12 (#370)\n   Approximate outline of the content while it loads, instead of the\n   generic centered spinner (.nexusai-loading). Component in\n   components/Skeleton.jsx.\n============================================================ */\n@keyframes nexusai-skeleton-shimmer {\n    from { background-position: -320px 0; }\n    to   { background-position: 320px 0; }\n}\n.nexusai-skeleton {\n    display: block;\n    min-height: 8px;\n    border-radius: var(--nexusai-radius, 8px);\n    background-color: var(--nexusai-bg-subtle, #f1f5f9);\n    background-image: linear-gradient(\n        90deg,\n        var(--nexusai-bg-subtle, #f1f5f9) 0%,\n        var(--nexusai-bg-muted, #f8fafc) 40%,\n        var(--nexusai-border, #e2e8f0) 50%,\n        var(--nexusai-bg-muted, #f8fafc) 60%,\n        var(--nexusai-bg-subtle, #f1f5f9) 100%\n    );\n    background-size: 640px 100%;\n    background-repeat: no-repeat;\n    animation: nexusai-skeleton-shimmer 1.3s ease-in-out infinite;\n}\n.nexusai-skeleton-text {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n}\n.nexusai-skeleton-screen {\n    padding: 4px 0 8px;\n}\n.nexusai-sr-only {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    padding: 0;\n    margin: -1px;\n    overflow: hidden;\n    clip: rect(0 0 0 0);\n    white-space: nowrap;\n    border: 0;\n}\n\n/* Material — rows of the documents table */\n.nexusai-skeleton-doc__intro { margin-bottom: 20px; }\n.nexusai-skeleton-doc__zone {\n    height: 96px;\n    margin-bottom: 20px;\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-doc__rows {\n    display: flex;\n    flex-direction: column;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n    overflow: hidden;\n}\n.nexusai-skeleton-doc__row {\n    display: grid;\n    grid-template-columns: 24px 1fr 90px 70px 60px;\n    gap: 14px;\n    align-items: center;\n    padding: 14px 16px;\n    border-bottom: 1px solid var(--nexusai-border, #e2e8f0);\n}\n.nexusai-skeleton-doc__row:last-child { border-bottom: 0; }\n\n/* Analytics — metric cards + bar sections */\n.nexusai-skeleton-analytics__stats {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));\n    gap: 12px;\n    margin-bottom: 16px;\n}\n.nexusai-skeleton-analytics__stat {\n    display: flex;\n    flex-direction: column;\n    gap: 10px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-analytics__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n    gap: 16px;\n}\n.nexusai-skeleton-analytics__section {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n.nexusai-skeleton-analytics__bars {\n    display: flex;\n    align-items: flex-end;\n    gap: 8px;\n    height: 90px;\n}\n.nexusai-skeleton-analytics__bars .nexusai-skeleton { flex: 1; }\n\n/* FAQ — topic cards */\n.nexusai-skeleton-faq__grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n    gap: 12px;\n}\n.nexusai-skeleton-faq__card {\n    display: flex;\n    flex-direction: column;\n    gap: 12px;\n    padding: 16px;\n    border: 1px solid var(--nexusai-border, #e2e8f0);\n    border-radius: var(--nexusai-radius, 8px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n    .nexusai-skeleton { animation-duration: 2.4s; }\n}\n\n/* VIS-03 (#538): where each document lives in the course */\n.nexusai-activity {\n    display: flex;\n    flex-direction: column;\n    align-items: flex-start;\n    gap: 3px;\n    font-size: 0.85em;\n}\n.nexusai-activity__unit {\n    color: var(--nexusai-fg, #1e293b);\n}\n.nexusai-activity__state {\n    font-weight: 600;\n}\n.nexusai-activity__state--visible {\n    color: var(--nexusai-success-fg, #166534);\n}\n.nexusai-activity__state--hidden {\n    color: var(--nexusai-warning-fg, #92400e);\n}\n.nexusai-activity__state--missing,\n.nexusai-activity__state--none {\n    color: var(--nexusai-danger-fg, #991b1b);\n}\n.nexusai-visibility-toggle {\n    display: flex;\n    color: var(--nexusai-fg, #1e293b);\n    align-items: center;\n    gap: 8px;\n    margin: 10px 0;\n    cursor: pointer;\n}\n.nexusai-documents__hint {\n    margin: 0 0 12px;\n    font-size: 0.85em;\n    color: var(--nexusai-fg-muted, #64748b);\n}\n\n/* WCAG 1.4.10 (reflow): below 720px — 1280px at 175% zoom or more — the\n   sidebar goes above the content instead of squeezing it into a page that\n   scrolls sideways. */\n@media (max-width: 720px) {\n    .nexusai-documents {\n        flex-direction: column;\n        align-items: stretch;\n    }\n    .nexusai-doc-sidebar {\n        width: auto;\n        position: static;\n    }\n    .nexusai-dropzone {\n        padding: 24px 16px;\n    }\n}\n\n/* WCAG 2.3.3: with \"reduce motion\" on, no animations or transitions —\n   neither the panel opening nor the messages or the typing dots. */\n@media (prefers-reduced-motion: reduce) {\n    .nexusai-documents *,\n    .nexusai-documents *::before,\n    .nexusai-documents *::after {\n        animation: none !important;\n        transition: none !important;\n        scroll-behavior: auto !important;\n    }\n}\n\n/* ============================================================\n   Phone layout (< 768px)\n   The sidebar turns into a compact header: course + status on one row\n   and the sections as a horizontally scrollable row of chips. Content\n   takes the full width, touch targets are at least 44px and inputs use\n   16px so iOS does not zoom in.\n============================================================ */\n@media (max-width: 767px) {\n    .nexusai-documents {\n        flex-direction: column;\n        align-items: stretch;\n        gap: 16px;\n        margin: 8px 0 96px; /* room for the floating chat button */\n        max-width: 100%;\n        min-width: 0;\n    }\n    .nexusai-doc-sidebar {\n        width: auto;\n        position: static;\n        display: grid;\n        grid-template-columns: minmax(0, 1fr) auto;\n        min-width: 0;\n        align-items: center;\n        gap: 12px;\n    }\n    .nexusai-doc-sidebar__course {\n        padding: 0;\n        background: none;\n        border: none;\n        min-width: 0;\n    }\n    .nexusai-doc-sidebar__course-name {\n        font-size: 16px;\n        white-space: nowrap;\n        overflow: hidden;\n        text-overflow: ellipsis;\n    }\n    .nexusai-doc-sidebar__status {\n        grid-row: 1;\n        grid-column: 2;\n        margin: 0;\n        padding: 6px 10px;\n        border-radius: var(--nexusai-radius-full, 9999px);\n        font-size: 12px;\n        white-space: nowrap;\n    }\n    .nexusai-doc-nav {\n        grid-row: 2;\n        grid-column: 1 / -1;\n        min-width: 0;\n        flex-direction: row;\n        gap: 8px;\n        margin: 0;\n        padding: 2px 0 6px;\n        overflow-x: auto;\n        scroll-snap-type: x proximity;\n        scrollbar-width: none;\n        -webkit-overflow-scrolling: touch;\n    }\n    .nexusai-doc-nav::-webkit-scrollbar { display: none; }\n    .nexusai-doc-nav .nexusai-tooltip-wrap { flex: none; display: block; }\n    .nexusai-doc-nav .nexusai-tooltip-bubble { display: none; }\n    .nexusai-doc-nav__item {\n        width: auto;\n        min-height: 44px;\n        padding: 0 14px;\n        gap: 8px;\n        font-size: 14px;\n        white-space: nowrap;\n        scroll-snap-align: start;\n        background: var(--nexusai-bg, #fff);\n        border: 1px solid var(--nexusai-border, #e2e8f0);\n        border-radius: var(--nexusai-radius-full, 9999px);\n    }\n    .nexusai-doc-nav__item span:first-of-type { flex: none; }\n    .nexusai-doc-nav__item--active {\n        background: var(--nexusai-primary-solid, #4f46e5);\n        border-color: var(--nexusai-primary-solid, #4f46e5);\n        color: #fff;\n    }\n    .nexusai-doc-nav__item--active:hover {\n        background: var(--nexusai-primary-solid-hover, #4338ca);\n        color: #fff;\n    }\n    .nexusai-doc-nav__item--active .nexusai-doc-nav__badge {\n        background: rgba(255, 255, 255, 0.22);\n        color: #fff;\n    }\n    .nexusai-doc-content { width: 100%; min-width: 0; }\n    .nexusai-documents input,\n    .nexusai-documents select,\n    .nexusai-documents textarea { font-size: 16px; max-width: 100%; }\n    .nexusai-documents .nexusai-btn { min-height: 44px; }\n    .nexusai-documents img,\n    .nexusai-documents table { max-width: 100%; }\n    .nexusai-dropzone { padding: 24px 16px; }\n}\n", ""]);
 // Exports
 /* harmony default export */ __webpack_exports__.A = (___CSS_LOADER_EXPORT___);
 
@@ -5446,6 +5446,86 @@ async function generateExam({
 }
 
 /**
+ * Creates a Moodle quiz in the course from the previewed questions (#738).
+ *
+ * @param {Object} params
+ * @param {number} params.courseId
+ * @param {string} params.requestId       UUID v4, one per exam: resending it returns the same quiz.
+ * @param {number} params.section         Course section number.
+ * @param {string} params.name
+ * @param {string} [params.intro]
+ * @param {boolean} [params.visible]
+ * @param {number} [params.timeOpen]      Unix seconds, 0 = no date.
+ * @param {number} [params.timeClose]     Unix seconds, 0 = no date.
+ * @param {number} [params.timeLimit]     Seconds, 0 = no limit.
+ * @param {number} [params.grade]
+ * @param {number} [params.gradePass]
+ * @param {number} [params.attempts]      0 = unlimited.
+ * @param {boolean} [params.shuffleAnswers]
+ * @param {string} [params.password]
+ * @param {string} [params.reviewMode]    afterclose | immediately | never
+ * @param {boolean} [params.notifyStudents]
+ * @param {Array<{question_type:string, question:string, options:string[], correct_index:number,
+ *   explanation:string, maxmark:number}>} params.questions
+ * @returns {Promise<{cmid:number, url:string, editurl:string, visible:boolean, created:boolean}>}
+ */
+async function createExam({
+  courseId,
+  requestId,
+  section,
+  name,
+  intro = "",
+  visible = false,
+  timeOpen = 0,
+  timeClose = 0,
+  timeLimit = 0,
+  grade = 10,
+  gradePass = 0,
+  attempts = 1,
+  shuffleAnswers = true,
+  password = "",
+  reviewMode = "afterclose",
+  notifyStudents = true,
+  questions
+}) {
+  const ajax = await quiz_getMoodleAjax();
+  if (!ajax) {
+    await new Promise(r => setTimeout(r, 400 + randomFloat() * 400));
+    return {
+      cmid: 1,
+      url: "#",
+      editurl: "#",
+      visible,
+      created: true
+    };
+  }
+  const [responsePromise] = ajax.call([{
+    methodname: "local_nexusai_exam_create",
+    args: {
+      courseid: courseId,
+      requestid: requestId,
+      section,
+      name,
+      intro,
+      visible,
+      timeopen: timeOpen,
+      timeclose: timeClose,
+      timelimit: timeLimit,
+      grade,
+      gradepass: gradePass,
+      attempts,
+      shuffleanswers: shuffleAnswers,
+      password,
+      reviewmode: reviewMode,
+      notifystudents: notifyStudents,
+      questions
+    }
+  }]);
+  const response = await responsePromise;
+  return response;
+}
+
+/**
  * Grades a student's free answer to an open question (SP-05).
  *
  * @param {Object} params
@@ -6018,6 +6098,674 @@ function downloadGiftFile(questions, filename, lang = "es") {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+;// ./src/documents/examQuestions.js
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Part of the NexusAI plugin (local_nexusai).
+ *
+ * @copyright  2026 NexusAI Team — UCC
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * Validation and payload shape of the previewed questions (#738).
+ */
+
+/**
+ * @param {Object} q Previewed question.
+ * @returns {Array<'statement'|'options'|'correct'>} Problems that block creating the quiz.
+ */
+function questionErrors(q) {
+  const errors = [];
+  const options = q.options || [];
+  const validIndex = count => Number.isInteger(q.correct_index) && q.correct_index >= 0 && q.correct_index < count;
+  if (!String(q.question || "").trim()) errors.push("statement");
+  if (q.question_type === "multiple_choice") {
+    if (options.length < 2 || options.some(o => !String(o).trim())) errors.push("options");
+    if (!validIndex(options.length)) errors.push("correct");
+  } else if (q.question_type === "true_false" && !validIndex(2)) {
+    errors.push("correct");
+  }
+  return errors;
+}
+
+// Moodle always shows its own two answers for true/false.
+function trueFalseLabels(lang) {
+  return lang === "es" ? ["Verdadero", "Falso"] : ["True", "False"];
+}
+
+/**
+ * Puts a generated true/false question in Moodle's order and wording, so the
+ * preview, the GIFT export and the created quiz agree. Other types pass through.
+ */
+function normalizeQuestion(q, lang) {
+  if (q.question_type !== "true_false") return q;
+  return {
+    ...q,
+    options: trueFalseLabels(lang),
+    correct_index: trueFalseIndex(q)
+  };
+}
+
+// 0 = True, 1 = False, null if the text is not a recognised true/false answer.
+function truthValue(text) {
+  const word = String(text ?? "").trim().replace(/\.+$/, "").trim().toLowerCase();
+  if (["verdadero", "verdadera", "true", "v", "t"].includes(word)) return 0;
+  if (["falso", "falsa", "false", "f"].includes(word)) return 1;
+  return null;
+}
+
+// The contract fixes 0 = True, 1 = False, and the options may come in another
+// order: the text of the marked one decides, or else the other one's. When
+// neither is recognised, -1 makes the teacher choose instead of guessing.
+function trueFalseIndex(q) {
+  const index = q.correct_index;
+  if (index !== 0 && index !== 1) return -1;
+  const marked = truthValue(q.options?.[index]);
+  if (marked !== null) return marked;
+  const other = truthValue(q.options?.[1 - index]);
+  return other === null ? -1 : 1 - other;
+}
+
+/**
+ * Maps the previewed questions to the arguments of local_nexusai_exam_create.
+ * Extra fields (source_filename, source_topic) are dropped: Moodle rejects them.
+ *
+ * @param {Array} questions
+ * @param {number} maxmark Points of each question.
+ * @param {string} lang 'es' | 'en'
+ * @returns {Array}
+ */
+function toExamQuestions(questions, maxmark, lang = "es") {
+  return questions.map(q => {
+    let options = [];
+    let correctIndex = 0;
+    if (q.question_type === "true_false") {
+      options = trueFalseLabels(lang);
+      correctIndex = trueFalseIndex(q);
+    } else if (q.question_type !== "open") {
+      options = q.options.map(o => String(o).trim());
+      correctIndex = q.correct_index;
+    }
+    return {
+      question_type: q.question_type,
+      question: q.question.trim(),
+      options,
+      correct_index: correctIndex,
+      explanation: q.explanation || "",
+      maxmark
+    };
+  });
+}
+;// ./src/documents/ExamCreateForm.jsx
+// This file is part of Moodle - https://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
+/**
+ * Part of the NexusAI plugin (local_nexusai).
+ *
+ * @copyright  2026 NexusAI Team — UCC
+ * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+/**
+ * ExamCreateForm — creates the Moodle quiz from the previewed bank (#738).
+ *
+ * The parent keeps it mounted (and `hidden`) while the teacher goes back to the
+ * questions, so the values and the request id survive. A new bank mounts a new
+ * form, and therefore a new request id.
+ */
+
+
+
+
+
+
+
+
+const INITIAL_VALUES = {
+  name: "",
+  intro: "",
+  section: "0",
+  visible: false,
+  timeOpen: "",
+  timeClose: "",
+  timeLimit: "",
+  grade: "10",
+  gradePass: "0",
+  attempts: "1",
+  maxmark: "1",
+  shuffleAnswers: true,
+  password: "",
+  reviewMode: "afterclose",
+  notifyStudents: true
+};
+
+// Order of the fields on screen: the first one with an error gets the focus.
+const VALIDATED_FIELDS = ["name", "timeOpen", "timeClose", "timeLimit", "grade", "gradePass", "maxmark"];
+
+// A half-typed date or a malformed number reads as "" (the same as an empty
+// field), so only the input's validity tells them apart.
+const BAD_INPUT_ERRORS = {
+  timeOpen: "dateIncomplete",
+  timeClose: "dateIncomplete",
+  timeLimit: "numberInvalid",
+  grade: "numberInvalid",
+  gradePass: "numberInvalid",
+  maxmark: "numberInvalid"
+};
+
+// crypto.randomUUID only exists in secure contexts (not on plain http sites).
+function uuidV4() {
+  if (globalThis.crypto.randomUUID) return globalThis.crypto.randomUUID();
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = bytes[6] & 0x0f | 0x40;
+  bytes[8] = bytes[8] & 0x3f | 0x80;
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+// datetime-local has no zone: Date reads it in the browser's one.
+function toUnix(value) {
+  return value ? Math.floor(new Date(value).getTime() / 1000) : 0;
+}
+function browserZone() {
+  const offset = -new Date().getTimezoneOffset();
+  const pad = n => String(Math.floor(n)).padStart(2, "0");
+  const utc = `UTC${offset < 0 ? "-" : "+"}${pad(Math.abs(offset) / 60)}:${pad(Math.abs(offset) % 60)}`;
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return zone ? `${zone}, ${utc}` : utc;
+}
+
+// Moodle's validation errors arrive as readable text with an errorcode; anything
+// else (network, backend HTTP errors) goes through the shared friendly messages.
+function createErrorMessage(err, fallback, lang) {
+  const message = err?.message || "";
+  if (err?.errorcode && message && !/HTTP\s+\d+/.test(message)) return message;
+  return getFriendlyErrorMessage(err, fallback, lang);
+}
+
+// Mirrors the server check (PARAM_TEXT must leave the name untouched): PHP's
+// strip_tags drops any "<" not followed by a space, except multilang tags.
+function looksLikeHtml(name) {
+  const rest = name.replace(/<span(?:\s+lang="[\w-]+"|\s+class="multilang"){2}\s*>([^<]*)<\/span>/g, "$1").replace(/<lang lang="[\w-]+"\s*>([^<]*)<\/lang>/g, "$1");
+  return /<(?![ \t\n\r\f\v])/.test(rest);
+}
+function validate(values) {
+  const errors = {};
+  const name = values.name.trim();
+  const open = toUnix(values.timeOpen);
+  const close = toUnix(values.timeClose);
+  const timeLimit = Number(values.timeLimit || 0);
+  const grade = Number(values.grade);
+  const gradePass = Number(values.gradePass || 0);
+  if (!name) errors.name = "nameRequired";else if (name.length > 255) errors.name = "nameTooLong";else if (looksLikeHtml(name)) errors.name = "nameHtml";
+  if (close) {
+    if (open && close <= open) errors.timeClose = "closeBeforeOpen";else if (close <= Date.now() / 1000) errors.timeClose = "closeInPast";
+  } else if (values.reviewMode === "afterclose") {
+    errors.timeClose = "closeRequired";
+  }
+  if (!Number.isInteger(timeLimit) || timeLimit < 0) errors.timeLimit = "timeLimitInvalid";
+  if (!(grade > 0)) errors.grade = "gradeInvalid";else if (!(gradePass >= 0 && gradePass <= grade)) errors.gradePass = "gradePassInvalid";
+  if (!(Number(values.maxmark) > 0)) errors.maxmark = "maxmarkInvalid";
+  return errors;
+}
+
+// Each text as [Spanish, English].
+const TEXT = {
+  title: ["Crear examen en Moodle", "Create exam in Moodle"],
+  summary: [n => `Se van a usar las ${n} preguntas de la vista previa.`, n => `The ${n} questions of the preview will be used.`],
+  back: ["Volver a las preguntas", "Back to the questions"],
+  general: ["General", "General"],
+  name: ["Nombre del examen", "Exam name"],
+  intro: ["Descripción (opcional)", "Description (optional)"],
+  section: ["Unidad", "Unit"],
+  generalSection: ["General", "General"],
+  visible: ["Visible para los alumnos", "Visible to students"],
+  visibleHint: ["Si queda sin marcar, el examen se crea oculto.", "If left unchecked, the exam is created hidden."],
+  time: ["Tiempo", "Timing"],
+  timeOpen: ["Apertura", "Opens"],
+  timeClose: ["Cierre", "Closes"],
+  timeLimit: ["Duración en minutos (vacío = sin límite)", "Duration in minutes (empty = no limit)"],
+  zone: [z => `Las fechas se interpretan en la zona horaria de este dispositivo: ${z}.`, z => `Dates are read in this device's time zone: ${z}.`],
+  grading: ["Calificación", "Grading"],
+  grade: ["Nota máxima", "Maximum grade"],
+  gradePass: ["Nota para aprobar (0 = sin nota)", "Grade to pass (0 = none)"],
+  attempts: ["Intentos permitidos", "Attempts allowed"],
+  unlimited: ["Ilimitados", "Unlimited"],
+  maxmark: ["Puntaje por pregunta", "Points per question"],
+  security: ["Seguridad (opcional)", "Security (optional)"],
+  shuffle: ["Mezclar las respuestas", "Shuffle the answers"],
+  password: ["Contraseña", "Password"],
+  results: ["Resultados", "Results"],
+  reviewMode: ["Cuándo ve el alumno la nota y las respuestas", "When students see the grade and answers"],
+  afterclose: ["Después del cierre", "After the exam closes"],
+  immediately: ["Apenas entrega", "As soon as they submit"],
+  never: ["Nunca (ni nota ni respuestas)", "Never (no grade, no answers)"],
+  notice: ["Aviso", "Notification"],
+  notify: ["Notificar a los alumnos", "Notify students"],
+  warnNoDates: ["Sin fechas, el examen no aparece en el calendario.", "Without dates, the exam won't show up in the calendar."],
+  warnHidden: ["El examen queda oculto: el aviso a los alumnos sale cuando lo hagas visible.", "The exam stays hidden: students are notified once you make it visible."],
+  warnOpen: ["Hay preguntas abiertas: las vas a tener que corregir a mano.", "There are open questions: you will have to grade them manually."],
+  submit: ["Crear examen", "Create exam"],
+  creating: ["Creando examen...", "Creating exam..."],
+  genericError: ["No se pudo crear el examen. Intentá de nuevo.", "Couldn't create the exam. Try again."],
+  success: ["El examen se creó en Moodle.", "The exam was created in Moodle."],
+  alreadyCreated: ["Este examen ya se había creado con el primer envío; los cambios que hiciste después no se aplicaron. Revisalo desde Moodle.", "This exam had already been created by the first submission; later changes were not applied. Check it in Moodle."],
+  hiddenNote: ["Está oculto para los alumnos.", "It is hidden from students."],
+  view: ["Ver examen", "View exam"],
+  more: ["Más opciones en Moodle", "More options in Moodle"],
+  another: ["Generar otro examen", "Generate another exam"],
+  newTab: ["(se abre en una pestaña nueva)", "(opens in a new tab)"]
+};
+const ERROR_TEXT = {
+  nameRequired: ["Poné un nombre al examen.", "Give the exam a name."],
+  dateIncomplete: ["Completá la fecha y la hora, o dejá el campo vacío.", "Fill in both the date and the time, or leave the field empty."],
+  numberInvalid: ["Escribí un número válido.", "Enter a valid number."],
+  nameTooLong: ["El nombre puede tener hasta 255 caracteres.", "The name can have up to 255 characters."],
+  nameHtml: ["El nombre no puede tener etiquetas HTML. Si usás “<”, dejá un espacio después.", "The name can't contain HTML tags. If you use “<”, leave a space after it."],
+  closeBeforeOpen: ["El cierre tiene que ser posterior a la apertura.", "The closing date must be after the opening date."],
+  closeInPast: ["El cierre tiene que ser una fecha futura.", "The closing date must be in the future."],
+  closeRequired: ["Para mostrar los resultados después del cierre hace falta una fecha de cierre.", "A closing date is needed to show results after the exam closes."],
+  timeLimitInvalid: ["La duración tiene que ser un número entero de minutos.", "The duration must be a whole number of minutes."],
+  gradeInvalid: ["La nota máxima tiene que ser mayor que 0.", "The maximum grade must be greater than 0."],
+  gradePassInvalid: ["La nota para aprobar va de 0 a la nota máxima.", "The grade to pass goes from 0 to the maximum grade."],
+  maxmarkInvalid: ["El puntaje tiene que ser mayor que 0.", "The points must be greater than 0."]
+};
+function textsFor(lang) {
+  const index = lang === "en" ? 1 : 0;
+  const pick = texts => Object.fromEntries(Object.entries(texts).map(([key, pair]) => [key, pair[index]]));
+  return {
+    ...pick(TEXT),
+    errors: pick(ERROR_TEXT)
+  };
+}
+function ExamCreateForm({
+  courseId,
+  lang = "es",
+  questions,
+  hidden = false,
+  onBack,
+  onNewExam
+}) {
+  const L = textsFor(lang);
+  const [values, setValues] = (0,react.useState)(INITIAL_VALUES);
+  const [sections, setSections] = (0,react.useState)([]);
+  const [attempted, setAttempted] = (0,react.useState)(false);
+  const [badFields, setBadFields] = (0,react.useState)({});
+  const [busy, setBusy] = (0,react.useState)(false);
+  const [error, setError] = (0,react.useState)(null);
+  const [result, setResult] = (0,react.useState)(null);
+  const [requestId] = (0,react.useState)(uuidV4);
+  const busyRef = (0,react.useRef)(false);
+  const formRef = (0,react.useRef)(null);
+  const titleRef = (0,react.useRef)(null);
+  const successRef = (0,react.useRef)(null);
+  const errorRef = (0,react.useRef)(null);
+  (0,react.useEffect)(() => {
+    let cancelled = false;
+    listCourseSections(courseId).then(list => {
+      if (!cancelled) setSections(list || []);
+    })
+    // Without the list the exam goes to General (0), like the material upload.
+    .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [courseId]);
+  (0,react.useEffect)(() => {
+    if (!hidden) titleRef.current?.focus();
+  }, [hidden]);
+  (0,react.useEffect)(() => {
+    if (result) successRef.current?.focus();
+  }, [result]);
+  (0,react.useEffect)(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
+  const errors = {
+    ...(attempted ? validate(values) : {}),
+    ...badFields
+  };
+
+  // Drops the bad input error of a field once the browser accepts it again.
+  const recheck = field => e => {
+    if (e.target.validity.badInput || !badFields[field]) return;
+    setBadFields(prev => {
+      const next = {
+        ...prev
+      };
+      delete next[field];
+      return next;
+    });
+  };
+  const set = field => e => {
+    const {
+      type,
+      checked,
+      value
+    } = e.target;
+    setValues(prev => ({
+      ...prev,
+      [field]: type === "checkbox" ? checked : value
+    }));
+  };
+  const inputProps = field => ({
+    id: `nexusai-exam-${field}`,
+    value: values[field],
+    onChange: e => {
+      set(field)(e);
+      recheck(field)(e);
+    },
+    onBlur: recheck(field),
+    "aria-invalid": !!errors[field],
+    "aria-describedby": errors[field] ? `nexusai-exam-${field}-error` : undefined
+  });
+
+  // Label + control + error message; the label wraps only its own text so the
+  // accessible name does not include the error.
+  const field = (name, label, control, wide = false) => /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+    className: `nexusai-exam__field${wide ? " nexusai-exam__field--wide" : ""}`,
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("label", {
+      htmlFor: `nexusai-exam-${name}`,
+      children: label
+    }), control, errors[name] && /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+      id: `nexusai-exam-${name}-error`,
+      className: "nexusai-exam__field-error",
+      role: "alert",
+      children: L.errors[errors[name]]
+    })]
+  });
+  const check = (name, label) => /*#__PURE__*/(0,jsx_runtime.jsxs)("label", {
+    className: "nexusai-exam__check",
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+      type: "checkbox",
+      checked: values[name],
+      onChange: set(name)
+    }), label]
+  });
+  const handleSubmit = async e => {
+    e.preventDefault();
+    // The ref blocks a second submit fired before React disables the button.
+    if (busyRef.current) return;
+    setAttempted(true);
+    const bad = {};
+    Object.entries(BAD_INPUT_ERRORS).forEach(([name, key]) => {
+      if (formRef.current?.querySelector(`#nexusai-exam-${name}`)?.validity.badInput) bad[name] = key;
+    });
+    setBadFields(bad);
+    const found = {
+      ...validate(values),
+      ...bad
+    };
+    const invalid = VALIDATED_FIELDS.find(name => found[name]);
+    if (invalid) {
+      formRef.current?.querySelector(`#nexusai-exam-${invalid}`)?.focus();
+      return;
+    }
+    busyRef.current = true;
+    setBusy(true);
+    setError(null);
+    try {
+      setResult(await createExam({
+        courseId,
+        requestId,
+        section: Number(values.section),
+        name: values.name.trim(),
+        intro: values.intro.trim(),
+        visible: values.visible,
+        timeOpen: toUnix(values.timeOpen),
+        timeClose: toUnix(values.timeClose),
+        timeLimit: Number(values.timeLimit || 0) * 60,
+        grade: Number(values.grade),
+        gradePass: Number(values.gradePass || 0),
+        attempts: Number(values.attempts),
+        shuffleAnswers: values.shuffleAnswers,
+        password: values.password,
+        reviewMode: values.reviewMode,
+        notifyStudents: values.notifyStudents,
+        questions: toExamQuestions(questions, Number(values.maxmark), lang)
+      }));
+    } catch (err) {
+      setError(createErrorMessage(err, L.genericError, lang));
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  };
+  if (result) {
+    const link = (href, label, className) => /*#__PURE__*/(0,jsx_runtime.jsx)("a", {
+      className: className,
+      href: href,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      title: `${label} ${L.newTab}`,
+      children: label
+    });
+    return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      className: "nexusai-exam__create",
+      hidden: hidden,
+      children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        className: "nexusai-exam__success",
+        role: "status",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("h3", {
+          className: "nexusai-documents__heading",
+          tabIndex: -1,
+          ref: successRef,
+          children: L.success
+        }), !result.created && /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+          children: L.alreadyCreated
+        }), !result.visible && /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+          children: L.hiddenNote
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        className: "nexusai-exam__preview-actions nexusai-exam__result-actions",
+        children: [link(result.url, L.view, "nexusai-btn nexusai-btn--primary"), link(result.editurl, L.more, "nexusai-btn nexusai-btn--secondary"), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+          type: "button",
+          className: "nexusai-btn nexusai-btn--secondary",
+          onClick: onNewExam,
+          children: L.another
+        })]
+      })]
+    });
+  }
+  const warnings = [!values.timeOpen && !values.timeClose && L.warnNoDates, !values.visible && values.notifyStudents && L.warnHidden, questions.some(q => q.question_type === "open") && L.warnOpen].filter(Boolean);
+  const sectionList = sections.length ? sections : [{
+    section: 0,
+    name: L.generalSection
+  }];
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+    className: "nexusai-exam__create",
+    hidden: hidden,
+    children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      className: "nexusai-exam__preview-header",
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)("h3", {
+        className: "nexusai-documents__heading",
+        tabIndex: -1,
+        ref: titleRef,
+        children: L.title
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+        type: "button",
+        className: "nexusai-btn nexusai-btn--secondary",
+        onClick: onBack,
+        disabled: busy,
+        children: L.back
+      })]
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+      className: "nexusai-exam__hint",
+      children: L.summary(questions.length)
+    }), /*#__PURE__*/(0,jsx_runtime.jsxs)("form", {
+      ref: formRef,
+      onSubmit: handleSubmit,
+      noValidate: true,
+      "aria-busy": busy,
+      children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("fieldset", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("legend", {
+          children: L.general
+        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: "nexusai-exam__form",
+          children: [field("name", L.name, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "text",
+            maxLength: 255,
+            required: true,
+            ...inputProps("name")
+          }), true), field("intro", L.intro, /*#__PURE__*/(0,jsx_runtime.jsx)("textarea", {
+            rows: 2,
+            ...inputProps("intro")
+          }), true), field("section", L.section, /*#__PURE__*/(0,jsx_runtime.jsx)("select", {
+            ...inputProps("section"),
+            children: sectionList.map(s => /*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: s.section,
+              children: s.name
+            }, s.section))
+          }))]
+        }), check("visible", L.visible), /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+          className: "nexusai-exam__hint",
+          children: L.visibleHint
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("fieldset", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("legend", {
+          children: L.time
+        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: "nexusai-exam__form nexusai-exam__form--dates",
+          children: [field("timeOpen", L.timeOpen, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "datetime-local",
+            ...inputProps("timeOpen")
+          })), field("timeClose", L.timeClose, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "datetime-local",
+            ...inputProps("timeClose")
+          })), field("timeLimit", L.timeLimit, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "number",
+            min: 0,
+            step: 1,
+            ...inputProps("timeLimit")
+          }))]
+        }), /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+          className: "nexusai-exam__hint",
+          children: L.zone(browserZone())
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("fieldset", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("legend", {
+          children: L.grading
+        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: "nexusai-exam__form",
+          children: [field("grade", L.grade, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "number",
+            min: 0,
+            step: "any",
+            ...inputProps("grade")
+          })), field("gradePass", L.gradePass, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "number",
+            min: 0,
+            step: "any",
+            ...inputProps("gradePass")
+          })), field("attempts", L.attempts, /*#__PURE__*/(0,jsx_runtime.jsxs)("select", {
+            ...inputProps("attempts"),
+            children: [/*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: "0",
+              children: L.unlimited
+            }), Array.from({
+              length: 10
+            }, (_, i) => /*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: i + 1,
+              children: i + 1
+            }, i + 1))]
+          })), field("maxmark", L.maxmark, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "number",
+            min: 0,
+            step: "any",
+            ...inputProps("maxmark")
+          }))]
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("details", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("summary", {
+          children: L.security
+        }), check("shuffleAnswers", L.shuffle), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          className: "nexusai-exam__form",
+          children: field("password", L.password, /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+            type: "password",
+            autoComplete: "new-password",
+            ...inputProps("password")
+          }))
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("fieldset", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("legend", {
+          children: L.results
+        }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          className: "nexusai-exam__form",
+          children: field("reviewMode", L.reviewMode, /*#__PURE__*/(0,jsx_runtime.jsxs)("select", {
+            ...inputProps("reviewMode"),
+            children: [/*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: "afterclose",
+              children: L.afterclose
+            }), /*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: "immediately",
+              children: L.immediately
+            }), /*#__PURE__*/(0,jsx_runtime.jsx)("option", {
+              value: "never",
+              children: L.never
+            })]
+          }), true)
+        })]
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("fieldset", {
+        className: "nexusai-exam__group",
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("legend", {
+          children: L.notice
+        }), check("notifyStudents", L.notify)]
+      }), warnings.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)("ul", {
+        className: "nexusai-exam__warnings",
+        children: warnings.map(w => /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
+          children: w
+        }, w))
+      }), error && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "nexusai-alert nexusai-alert--error",
+        role: "alert",
+        tabIndex: -1,
+        ref: errorRef,
+        children: /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+          children: error
+        })
+      }), /*#__PURE__*/(0,jsx_runtime.jsxs)("button", {
+        type: "submit",
+        className: "nexusai-btn nexusai-btn--primary",
+        disabled: busy || !questions.length,
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)(IconClipboardList, {
+          size: 15
+        }), busy ? L.creating : L.submit]
+      })]
+    })]
+  });
+}
 ;// ./src/documents/ExamGeneratorPanel.jsx
 // This file is part of Moodle - https://moodle.org/
 //
@@ -6047,11 +6795,14 @@ function downloadGiftFile(questions, filename, lang = "es") {
  * The teacher picks course files + question type + difficulty + count,
  * generates a question bank with the same engine as the student's practice
  * quiz (services/api/app/quiz/router.py::generate-exam), previews it with
- * inline editing, and exports it as a .txt in GIFT format to import into
- * Moodle's question bank.
+ * inline editing, and creates the Moodle quiz from the same screen (#738,
+ * ExamCreateForm). Exporting as GIFT remains to take questions to another course.
  *
  * States: "setup" (pick files + config) → "loading" → "preview" (editable) → "error".
+ * Inside "preview": the question list, or the "create in Moodle" form.
  */
+
+
 
 
 
@@ -6162,6 +6913,15 @@ function ExamGeneratorPanel({
   const [questions, setQuestions] = (0,react.useState)([]);
   const [error, setError] = (0,react.useState)(null);
 
+  // #738: the form stays mounted (hidden) once opened, so going back to edit
+  // the questions does not lose what the teacher already filled in.
+  const [formOpened, setFormOpened] = (0,react.useState)(false);
+  const [showForm, setShowForm] = (0,react.useState)(false);
+  const [checkQuestions, setCheckQuestions] = (0,react.useState)(false);
+  const createButtonRef = (0,react.useRef)(null);
+  const previewRef = (0,react.useRef)(null);
+  const returningRef = (0,react.useRef)(false);
+
   // DOC-D09 (#390): "include topics with detected difficulty" (Gaps/FAQ).
   const [includeFocusTopics, setIncludeFocusTopics] = (0,react.useState)(false);
   const [focusTopics, setFocusTopics] = (0,react.useState)([]); // candidatos {label, source, count}
@@ -6170,7 +6930,7 @@ function ExamGeneratorPanel({
   const [selectedFocusTopics, setSelectedFocusTopics] = (0,react.useState)({}); // key(label+source) -> bool
 
   const L = lang === "es" ? {
-    intro: "Elegí de qué archivos del curso querés generar preguntas de examen. El banco generado se puede editar acá mismo y exportar como .txt en formato GIFT para importarlo directamente al banco de preguntas de Moodle.",
+    intro: "Elegí de qué archivos del curso querés generar preguntas de examen. El banco generado se puede editar acá mismo y crear el examen en Moodle sin salir de esta pantalla. También podés exportarlo como .txt en formato GIFT para llevar las preguntas a otro curso.",
     stepFiles: "Archivos",
     stepConfigure: "Configurar",
     chooseFiles: n => `Elegí los archivos (${n} seleccionados)`,
@@ -6194,13 +6954,21 @@ function ExamGeneratorPanel({
     bankGenerated: n => `Banco generado (${n} preguntas)`,
     backToConfigure: "Volver a configurar",
     exportGift: "Exportar como GIFT (Moodle)",
+    createExam: "Crear examen en Moodle",
+    questionLabel: n => `Enunciado de la pregunta ${n}`,
+    optionLabel: (n, o) => `Pregunta ${n}, opción ${o}`,
+    correctLabel: (n, o) => `Pregunta ${n}: la opción ${o} es la correcta`,
+    explanationLabel: n => `Explicación de la pregunta ${n}`,
+    errorStatement: "Escribí el enunciado.",
+    errorOptions: "No puede haber opciones vacías (se necesitan al menos dos).",
+    errorCorrect: "Marcá cuál es la respuesta correcta.",
     removeQuestion: "Eliminar pregunta",
     explanationPlaceholder: "Explicación / respuesta modelo",
     source: name => `Fuente: ${name}`,
     sourceTopic: topic => `Tema con dificultad detectada: ${topic}`,
     genericError: "No se pudo generar el examen. Intentá de nuevo."
   } : {
-    intro: "Choose which course files you want to generate exam questions from. You can edit the generated bank right here and export it as a .txt in GIFT format to import directly into Moodle's question bank.",
+    intro: "Choose which course files you want to generate exam questions from. You can edit the generated bank right here and create the exam in Moodle without leaving this screen. You can also export it as a .txt in GIFT format to take the questions to another course.",
     stepFiles: "Files",
     stepConfigure: "Configure",
     chooseFiles: n => `Choose the files (${n} selected)`,
@@ -6224,6 +6992,14 @@ function ExamGeneratorPanel({
     bankGenerated: n => `Bank generated (${n} questions)`,
     backToConfigure: "Back to configuration",
     exportGift: "Export as GIFT (Moodle)",
+    createExam: "Create exam in Moodle",
+    questionLabel: n => `Text of question ${n}`,
+    optionLabel: (n, o) => `Question ${n}, option ${o}`,
+    correctLabel: (n, o) => `Question ${n}: option ${o} is correct`,
+    explanationLabel: n => `Explanation of question ${n}`,
+    errorStatement: "Write the question text.",
+    errorOptions: "Options can't be empty (at least two are needed).",
+    errorCorrect: "Mark the correct answer.",
     removeQuestion: "Remove question",
     explanationPlaceholder: "Explanation / model answer",
     source: name => `Source: ${name}`,
@@ -6292,7 +7068,7 @@ function ExamGeneratorPanel({
         difficulty,
         focusTopics: chosenFocusTopics
       });
-      setQuestions(result.questions || []);
+      setQuestions((result.questions || []).map(q => normalizeQuestion(q, lang)));
       setStage("preview");
     } catch (err) {
       setError(getFriendlyErrorMessage(err, L.genericError, lang));
@@ -6320,10 +7096,43 @@ function ExamGeneratorPanel({
     setQuestions(prev => prev.filter((_, i) => i !== index));
   };
   const handleExport = () => {
+    // GIFT has no "unmarked" answer: a true/false without one would export as False.
+    if (blockedByQuestions(q => questionErrors(q).includes("correct"))) return;
     const filename = lang === "es" ? `examen-nexusai-curso-${courseId}.txt` : `exam-nexusai-course-${courseId}.txt`;
     downloadGiftFile(questions, filename, lang);
   };
+  const questionErrorText = {
+    statement: L.errorStatement,
+    options: L.errorOptions,
+    correct: L.errorCorrect
+  };
+
+  // Shows the errors and focuses the first question that `isInvalid`.
+  const blockedByQuestions = isInvalid => {
+    const invalid = questions.findIndex(isInvalid);
+    if (invalid < 0) return false;
+    setCheckQuestions(true);
+    previewRef.current?.querySelectorAll(".nexusai-exam__question-text")[invalid]?.focus();
+    return true;
+  };
+  const openCreateForm = () => {
+    if (blockedByQuestions(q => questionErrors(q).length > 0)) return;
+    setFormOpened(true);
+    setShowForm(true);
+  };
+  const closeCreateForm = () => {
+    returningRef.current = true;
+    setShowForm(false);
+  };
+  (0,react.useEffect)(() => {
+    if (showForm || !returningRef.current) return;
+    returningRef.current = false;
+    createButtonRef.current?.focus();
+  }, [showForm]);
   const handleReset = () => {
+    setFormOpened(false);
+    setShowForm(false);
+    setCheckQuestions(false);
     setStage("setup");
     setWizardStep("files");
     setQuestions([]);
@@ -6503,8 +7312,16 @@ function ExamGeneratorPanel({
         onClick: handleReset,
         children: L.goBack
       })]
-    }), stage === "preview" && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+    }), stage === "preview" && formOpened && /*#__PURE__*/(0,jsx_runtime.jsx)(ExamCreateForm, {
+      courseId: courseId,
+      lang: lang,
+      questions: questions,
+      hidden: !showForm,
+      onBack: closeCreateForm,
+      onNewExam: handleReset
+    }), stage === "preview" && !showForm && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
       className: "nexusai-exam__preview",
+      ref: previewRef,
       children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         className: "nexusai-exam__preview-header",
         children: [/*#__PURE__*/(0,jsx_runtime.jsx)("h3", {
@@ -6519,61 +7336,88 @@ function ExamGeneratorPanel({
             children: L.backToConfigure
           }), /*#__PURE__*/(0,jsx_runtime.jsxs)("button", {
             type: "button",
-            className: "nexusai-btn nexusai-btn--primary",
+            className: "nexusai-btn nexusai-btn--secondary",
             disabled: !questions.length,
             onClick: handleExport,
             children: [/*#__PURE__*/(0,jsx_runtime.jsx)(IconDownload, {
               size: 15
             }), L.exportGift]
-          })]
-        })]
-      }), questions.map((q, i) => /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-        className: "nexusai-exam__question",
-        children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-          className: "nexusai-exam__question-head",
-          children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
-            className: "nexusai-exam__question-number",
-            children: ["#", i + 1, " \xB7 ", q.question_type]
-          }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+          }), /*#__PURE__*/(0,jsx_runtime.jsxs)("button", {
             type: "button",
-            className: "nexusai-exam__remove",
-            onClick: () => removeQuestion(i),
-            "aria-label": L.removeQuestion,
-            children: "\xD7"
+            ref: createButtonRef,
+            className: "nexusai-btn nexusai-btn--primary",
+            disabled: !questions.length,
+            onClick: openCreateForm,
+            children: [/*#__PURE__*/(0,jsx_runtime.jsx)(IconClipboardList, {
+              size: 15
+            }), L.createExam]
           })]
-        }), /*#__PURE__*/(0,jsx_runtime.jsx)("textarea", {
-          className: "nexusai-exam__question-text",
-          value: q.question,
-          onChange: e => updateQuestion(i, "question", e.target.value),
-          rows: 2
-        }), q.question_type !== "open" && q.options?.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-          className: "nexusai-exam__options",
-          children: q.options.map((opt, oi) => /*#__PURE__*/(0,jsx_runtime.jsxs)("label", {
-            className: "nexusai-exam__option",
-            children: [/*#__PURE__*/(0,jsx_runtime.jsx)("input", {
-              type: "radio",
-              checked: q.correct_index === oi,
-              onChange: () => updateQuestion(i, "correct_index", oi)
-            }), /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
-              type: "text",
-              value: opt,
-              onChange: e => updateOption(i, oi, e.target.value)
-            })]
-          }, oi))
-        }), /*#__PURE__*/(0,jsx_runtime.jsx)("textarea", {
-          className: "nexusai-exam__explanation",
-          value: q.explanation,
-          onChange: e => updateQuestion(i, "explanation", e.target.value),
-          rows: 2,
-          placeholder: L.explanationPlaceholder
-        }), q.source_filename && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-          className: "nexusai-exam__source",
-          children: L.source(q.source_filename)
-        }), q.source_topic && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-          className: "nexusai-exam__source nexusai-exam__source--topic",
-          children: L.sourceTopic(q.source_topic)
         })]
-      }, i))]
+      }), questions.map((q, i) => {
+        const errors = checkQuestions ? questionErrors(q) : [];
+        const errorId = errors.length ? `nexusai-exam-q${i}-error` : undefined;
+        return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: "nexusai-exam__question",
+          children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+            className: "nexusai-exam__question-head",
+            children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
+              className: "nexusai-exam__question-number",
+              children: ["#", i + 1, " \xB7 ", q.question_type]
+            }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+              type: "button",
+              className: "nexusai-exam__remove",
+              onClick: () => removeQuestion(i),
+              "aria-label": L.removeQuestion,
+              children: "\xD7"
+            })]
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)("textarea", {
+            className: "nexusai-exam__question-text",
+            value: q.question,
+            onChange: e => updateQuestion(i, "question", e.target.value),
+            rows: 2,
+            "aria-label": L.questionLabel(i + 1),
+            "aria-invalid": errors.length > 0,
+            "aria-describedby": errorId
+          }), q.question_type !== "open" && q.options?.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+            className: "nexusai-exam__options",
+            children: q.options.map((opt, oi) => /*#__PURE__*/(0,jsx_runtime.jsxs)("label", {
+              className: "nexusai-exam__option",
+              children: [/*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+                type: "radio",
+                name: `nexusai-exam-q${i}-correct`,
+                "aria-label": L.correctLabel(i + 1, oi + 1),
+                checked: q.correct_index === oi,
+                onChange: () => updateQuestion(i, "correct_index", oi)
+              }), q.question_type === "true_false" ? /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+                children: opt
+              }) : /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+                type: "text",
+                value: opt,
+                onChange: e => updateOption(i, oi, e.target.value),
+                "aria-label": L.optionLabel(i + 1, oi + 1)
+              })]
+            }, oi))
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)("textarea", {
+            className: "nexusai-exam__explanation",
+            value: q.explanation,
+            onChange: e => updateQuestion(i, "explanation", e.target.value),
+            rows: 2,
+            placeholder: L.explanationPlaceholder,
+            "aria-label": L.explanationLabel(i + 1)
+          }), errorId && /*#__PURE__*/(0,jsx_runtime.jsx)("p", {
+            id: errorId,
+            className: "nexusai-exam__field-error",
+            role: "alert",
+            children: errors.map(key => questionErrorText[key]).join(" ")
+          }), q.source_filename && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+            className: "nexusai-exam__source",
+            children: L.source(q.source_filename)
+          }), q.source_topic && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+            className: "nexusai-exam__source nexusai-exam__source--topic",
+            children: L.sourceTopic(q.source_topic)
+          })]
+        }, i);
+      })]
     })]
   });
 }
@@ -6626,7 +7470,7 @@ const T = {
       body: "Uso del asistente en tu curso: cuántas consultas, en qué unidades se concentran, evolución en el tiempo. Sirve para ver qué temas generan más dudas."
     }, {
       title: "Generar examen",
-      body: "Crea un borrador de examen (múltiple choice, V/F, desarrollo) a partir del material indexado. Exportable en formato GIFT para importar a Moodle. Siempre revisá y editá las preguntas antes de usarlas."
+      body: "Crea un borrador de examen (múltiple choice, V/F, desarrollo) a partir del material indexado. Revisá y editá las preguntas y usá “Crear examen en Moodle”: en la misma pantalla elegís nombre, unidad, fechas, calificación y aviso. El examen queda oculto si no lo marcás visible. “Exportar como GIFT” sirve para llevar las preguntas a otro curso. Siempre revisá las preguntas antes de usarlas."
     }, {
       title: "Buscar",
       body: "Búsqueda semántica sobre todo el material del curso: encontrás dónde se explica un concepto aunque no sepas el nombre exacto del archivo."
@@ -6645,7 +7489,7 @@ const T = {
       body: "Assistant usage in your course: how many queries, which units they concentrate on, evolution over time. Useful for seeing which topics generate the most doubts."
     }, {
       title: "Generate exam",
-      body: "Creates a draft exam (multiple choice, true/false, open-ended) from the indexed material. Exportable as GIFT to import into Moodle. Always review and edit the questions before using them."
+      body: "Creates a draft exam (multiple choice, true/false, open-ended) from the indexed material. Review and edit the questions, then use “Create exam in Moodle”: on the same screen you choose the name, unit, dates, grading and notification. The exam stays hidden unless you mark it visible. “Export as GIFT” takes the questions to another course. Always review the questions before using them."
     }, {
       title: "Search",
       body: "Semantic search across all the course material: find where a concept is explained even if you don't know the exact file name."
@@ -7627,14 +8471,14 @@ function navTooltips(lang) {
     material: "Subir y gestionar el material indexado del curso",
     questions: "Preguntas frecuentes y sin responder detectadas en el chat",
     analytics: "Estadísticas de uso e interacciones de los alumnos",
-    exam: "Generar un examen exportable a partir del material",
+    exam: "Generar un examen a partir del material y crearlo en Moodle",
     search: "Buscar dentro del material indexado",
     help: "Qué hace cada herramienta de NexusAI"
   } : {
     material: "Upload and manage the course's indexed material",
     questions: "Frequent and unanswered questions detected in the chat",
     analytics: "Usage stats and student interactions",
-    exam: "Generate an exportable exam from the material",
+    exam: "Generate an exam from the material and create it in Moodle",
     search: "Search within the indexed material",
     help: "What each NexusAI tool does"
   };

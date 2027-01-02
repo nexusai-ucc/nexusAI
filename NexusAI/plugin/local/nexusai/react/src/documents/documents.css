@@ -1654,6 +1654,7 @@
 }
 .nexusai-exam__preview-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
 }
 
@@ -1727,6 +1728,106 @@
     font-size: 11px;
     color: var(--nexusai-fg-muted);
     font-style: italic;
+}
+
+/* Create the quiz in Moodle (#738) */
+.nexusai-exam__group {
+    min-width: 0;
+    margin: 0 0 14px;
+    padding: 10px 12px 0;
+    border: 1px solid var(--nexusai-border);
+    border-radius: var(--nexusai-radius, 8px);
+}
+.nexusai-exam__group legend,
+.nexusai-exam__group summary {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 4px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--nexusai-fg);
+}
+.nexusai-exam__group summary {
+    cursor: pointer;
+    padding-bottom: 10px;
+}
+.nexusai-exam__group .nexusai-exam__form {
+    margin-bottom: 10px;
+    align-items: start;
+}
+/* A date and time needs more room than the other fields: stack them on phones. */
+.nexusai-exam__group .nexusai-exam__form--dates {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.nexusai-exam__form--dates input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+}
+.nexusai-exam__field--wide {
+    grid-column: 1 / -1;
+}
+.nexusai-exam__field textarea {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--nexusai-fg);
+    padding: 6px 8px;
+    border: 1px solid var(--nexusai-border);
+    border-radius: var(--nexusai-radius-sm);
+    background: var(--nexusai-bg);
+    resize: vertical;
+}
+.nexusai-exam__field [aria-invalid="true"],
+.nexusai-exam__question-text[aria-invalid="true"] {
+    border-color: var(--nexusai-danger-solid, #dc2626);
+}
+.nexusai-exam__check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--nexusai-fg);
+}
+.nexusai-exam__hint {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    color: var(--nexusai-fg-muted);
+}
+.nexusai-exam__field-error {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--nexusai-danger-fg, #991b1b);
+}
+.nexusai-exam__warnings {
+    margin: 0 0 12px;
+    padding: 8px 12px 8px 28px;
+    font-size: 12px;
+    color: var(--nexusai-warning-fg, #92400e);
+    background: var(--nexusai-warning-bg, #fef3c7);
+    border: 1px solid var(--nexusai-warning-border, #fde68a);
+    border-radius: var(--nexusai-radius, 8px);
+}
+.nexusai-exam__success {
+    padding: 12px;
+    font-size: 13px;
+    color: var(--nexusai-success-fg, #166534);
+    background: var(--nexusai-success-bg, #f0fdf4);
+    border: 1px solid var(--nexusai-success-border, #bbf7d0);
+    border-radius: var(--nexusai-radius, 8px);
+}
+
+.nexusai-exam__result-actions {
+    margin-top: 12px;
+}
+.nexusai-exam__result-actions a {
+    text-decoration: none;
+}
+.nexusai-documents .nexusai-exam__result-actions a.nexusai-btn--primary {
+    color: #fff;
 }
 
 /* Fix: .nexusai-btn--primary in styles.css is meant for the chat
