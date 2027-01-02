@@ -30,6 +30,8 @@
 
 Los 3 quedan con IDs específicos ignorados en `backend-ci.yml` (`--ignore-vuln <ID>` para cada uno) — **no se silencia el scanner entero**, así que cualquier vulnerabilidad nueva en cualquier otro paquete sigue rompiendo el build. Revisar este documento y esos `--ignore-vuln` cuando se decida abordar alguno de los tres (típicamente: al bumpear FastAPI o pdfplumber por otro motivo, aprovechar y sacar el ignore correspondiente).
 
+**Actualización 28/12/2026 — `Pillow` 13.0.0, `CVE-2026-137940`.** Se ignora por ID porque no hay versión corregida (13.0.0 es la última). La falla está en `ImageMath`, que puede cortar el proceso al dividir por −1 una imagen TIFF manipulada. No nos alcanza: `documents/extractor.py` solo usa `Image.open` para el OCR, y ninguna dependencia instalada usa `ImageMath`. **Sacar el ignore apenas se publique un Pillow corregido.**
+
 ### Frontend (`npm audit` sobre `plugin/local/nexusai/react/`)
 
 **Antes:** 6 vulnerabilidades (1 low, 1 moderate, 4 high) — `@babel/core`, `@babel/plugin-transform-modules-systemjs`, `dompurify`, `fast-uri`, `nanoid`, `postcss`.

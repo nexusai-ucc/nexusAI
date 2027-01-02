@@ -49,7 +49,7 @@ const T = {
             },
             {
                 title: "Generar examen",
-                body: "Crea un borrador de examen (múltiple choice, V/F, desarrollo) a partir del material indexado. Exportable en formato GIFT para importar a Moodle. Siempre revisá y editá las preguntas antes de usarlas.",
+                body: "Crea un borrador de examen (múltiple choice, V/F, desarrollo) a partir del material indexado. Revisá y editá las preguntas y usá “Crear examen en Moodle”: en la misma pantalla elegís nombre, unidad, fechas, calificación y aviso. El examen queda oculto si no lo marcás visible. “Exportar como GIFT” sirve para llevar las preguntas a otro curso. Siempre revisá las preguntas antes de usarlas.",
             },
             {
                 title: "Buscar",
@@ -74,7 +74,7 @@ const T = {
             },
             {
                 title: "Generate exam",
-                body: "Creates a draft exam (multiple choice, true/false, open-ended) from the indexed material. Exportable as GIFT to import into Moodle. Always review and edit the questions before using them.",
+                body: "Creates a draft exam (multiple choice, true/false, open-ended) from the indexed material. Review and edit the questions, then use “Create exam in Moodle”: on the same screen you choose the name, unit, dates, grading and notification. The exam stays hidden unless you mark it visible. “Export as GIFT” takes the questions to another course. Always review the questions before using them.",
             },
             {
                 title: "Search",

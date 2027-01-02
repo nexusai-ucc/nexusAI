@@ -491,5 +491,22 @@ function xmldb_local_nexusai_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120100, 'local', 'nexusai');
     }
 
+    if ($oldversion < 2026122900) {
+        // DOC-D10: the quiz created from an exam and the notice to the students.
+        $table = new xmldb_table('local_nexusai_exams');
+        $newfields = [
+            new xmldb_field('cmid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'timecreated'),
+            new xmldb_field('notifystudents', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'cmid'),
+            new xmldb_field('timenotified', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'notifystudents'),
+        ];
+        foreach ($newfields as $field) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+
+        upgrade_plugin_savepoint(true, 2026122900, 'local', 'nexusai');
+    }
+
     return true;
 }

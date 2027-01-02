@@ -5,6 +5,39 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Added: students get a notification (bell and email by default, `newexam`) when an
+  exam created from NexusAI with that option becomes visible to them. A new task,
+  "Announce new exams to students", checks every 5 minutes; only students who can
+  take the quiz and pass its group and access restrictions are told, once (#739).
+  An exam nobody can see yet is checked again every 15 minutes, so one that can only be
+  seen for less than that may close before the notice goes out.
+  Known limits: there is one notice per exam, so a student who can only see it later
+  does not get it; and if the teacher adds or removes the opening date, Moodle reuses
+  the calendar event ids, so a reminder may move to the other date or be lost.
+- Fixed: the general notices of a course show again in the calendar of the widget
+  (#319), and so does the opening of a quiz that also has a closing date (#739). The
+  widget asked a core web service that is not available through AJAX; it now uses
+  `local_nexusai_calendar_course_events`.
+- Fixed: calendar reminders used the date and name saved when they were set. They now
+  use the event as it is in Moodle when they are sent; reminders of deleted events are
+  removed, and hidden or past events send nothing (#739).
+- Added: "Create exam in Moodle" in Materials > Generate exam creates the quiz from the
+  same screen; the GIFT export stays as a secondary button (#738).
+- Fixed: a generated true/false question whose options came in another order could mark
+  the wrong answer as correct in the GIFT export (#738).
+- Added: the web service `local_nexusai_exam_create` creates a Moodle quiz from
+  the reviewed exam questions, in the chosen unit, with its questions in the
+  quiz's own bank. It is created hidden, with one attempt and the answers shown
+  after it closes, unless the teacher chooses otherwise. `local_nexusai_exams`
+  has the new fields `cmid`, `notifystudents` and `timenotified` (#737).
+- Fixed: the "questions left today" counter only looked at the token limit. It
+  now shows the lowest of the tokens left and the chat questions left in the
+  day, and says so when the questions run out, also with "My API key"
+  (DEF-12). With an older backend, Moodle counts the questions itself.
+- Fixed: the streamed chat stored its usage without a request id, so the
+  counter hardly ever used the student's own average of tokens per question.
+- Updated: DOMPurify 3.5.1, which cleans the HTML of the chat answers
+  (GHSA-hrxw-jjj6-2g2j). The plugin does not use the affected option.
 - Fixed: a chat question rejected by the backend's moderation stayed in the
   conversation and was sent to the model as history with the next question.
   It is now deleted, with and without streaming, and so is the conversation

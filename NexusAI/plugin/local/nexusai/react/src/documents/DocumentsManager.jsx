@@ -107,14 +107,14 @@ function navTooltips(lang) {
         material:  "Subir y gestionar el material indexado del curso",
         questions: "Preguntas frecuentes y sin responder detectadas en el chat",
         analytics: "Estadísticas de uso e interacciones de los alumnos",
-        exam:      "Generar un examen exportable a partir del material",
+        exam:      "Generar un examen a partir del material y crearlo en Moodle",
         search:    "Buscar dentro del material indexado",
         help:      "Qué hace cada herramienta de NexusAI",
     } : {
         material:  "Upload and manage the course's indexed material",
         questions: "Frequent and unanswered questions detected in the chat",
         analytics: "Usage stats and student interactions",
-        exam:      "Generate an exportable exam from the material",
+        exam:      "Generate an exam from the material and create it in Moodle",
         search:    "Search within the indexed material",
         help:      "What each NexusAI tool does",
     };

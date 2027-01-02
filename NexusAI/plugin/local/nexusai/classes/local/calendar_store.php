@@ -103,17 +103,42 @@ class calendar_store {
     /**
      * Reminders whose moment has come and were not sent yet.
      *
+     * The date and name come from Moodle's event as it is now, not from the copy saved with
+     * the reminder. Left out, and still pending: events that are hidden, deleted, from another
+     * course than the reminder (and not the user's own), or that already started
+     * ("coming up soon" would be false; a reminder is due at least a day before, and if the
+     * date moves forward again it goes out).
+     *
      * @param int $now Unix time.
-     * @return \stdClass[]
+     * @return \stdClass[] With id, userid, courseid, groupid and eventname.
      */
     public static function due(int $now): array {
         global $DB;
-        return array_values($DB->get_records_select(
-            'local_nexusai_cal_alerts',
-            'daysbefore > 0 AND notified = 0 AND eventtimestamp - daysbefore * :day <= :now',
-            ['day' => DAYSECS, 'now' => $now],
-            'id'
+        // The event id comes from the browser, so the event has to be of the reminder's course:
+        // otherwise the reminder would reveal the name of an event of another course or user.
+        // Moodle saves user overrides (an extension of a quiz or assignment) with course 0.
+        $sql = "SELECT a.id, a.userid, a.courseid, e.groupid, e.name AS eventname
+                  FROM {local_nexusai_cal_alerts} a
+                  JOIN {event} e ON e.id = a.eventid
+                       AND (e.courseid = a.courseid OR (e.courseid = 0 AND e.userid = a.userid))
+                 WHERE a.daysbefore > 0 AND a.notified = 0 AND e.visible = 1
+                       AND e.timestart - a.daysbefore * :day <= :now AND e.timestart > :started
+              ORDER BY a.id";
+        return array_values($DB->get_records_sql(
+            $sql,
+            ['day' => DAYSECS, 'now' => $now, 'started' => $now]
         ));
+    }
+
+    /**
+     * Removes the reminders of events that no longer exist.
+     */
+    public static function delete_orphans(): void {
+        global $DB;
+        $DB->delete_records_select(
+            'local_nexusai_cal_alerts',
+            'NOT EXISTS (SELECT 1 FROM {event} e WHERE e.id = {local_nexusai_cal_alerts}.eventid)'
+        );
     }
 
     /**

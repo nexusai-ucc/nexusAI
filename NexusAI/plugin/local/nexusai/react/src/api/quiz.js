@@ -175,6 +175,69 @@ export async function generateExam({ courseId, documentIds, topic = "", numQuest
 }
 
 /**
+ * Creates a Moodle quiz in the course from the previewed questions (#738).
+ *
+ * @param {Object} params
+ * @param {number} params.courseId
+ * @param {string} params.requestId       UUID v4, one per exam: resending it returns the same quiz.
+ * @param {number} params.section         Course section number.
+ * @param {string} params.name
+ * @param {string} [params.intro]
+ * @param {boolean} [params.visible]
+ * @param {number} [params.timeOpen]      Unix seconds, 0 = no date.
+ * @param {number} [params.timeClose]     Unix seconds, 0 = no date.
+ * @param {number} [params.timeLimit]     Seconds, 0 = no limit.
+ * @param {number} [params.grade]
+ * @param {number} [params.gradePass]
+ * @param {number} [params.attempts]      0 = unlimited.
+ * @param {boolean} [params.shuffleAnswers]
+ * @param {string} [params.password]
+ * @param {string} [params.reviewMode]    afterclose | immediately | never
+ * @param {boolean} [params.notifyStudents]
+ * @param {Array<{question_type:string, question:string, options:string[], correct_index:number,
+ *   explanation:string, maxmark:number}>} params.questions
+ * @returns {Promise<{cmid:number, url:string, editurl:string, visible:boolean, created:boolean}>}
+ */
+export async function createExam({
+    courseId, requestId, section, name, intro = "", visible = false, timeOpen = 0, timeClose = 0,
+    timeLimit = 0, grade = 10, gradePass = 0, attempts = 1, shuffleAnswers = true, password = "",
+    reviewMode = "afterclose", notifyStudents = true, questions,
+}) {
+    const ajax = await getMoodleAjax();
+
+    if (!ajax) {
+        await new Promise((r) => setTimeout(r, 400 + randomFloat() * 400));
+        return { cmid: 1, url: "#", editurl: "#", visible, created: true };
+    }
+
+    const [responsePromise] = ajax.call([{
+        methodname: "local_nexusai_exam_create",
+        args: {
+            courseid:       courseId,
+            requestid:      requestId,
+            section,
+            name,
+            intro,
+            visible,
+            timeopen:       timeOpen,
+            timeclose:      timeClose,
+            timelimit:      timeLimit,
+            grade,
+            gradepass:      gradePass,
+            attempts,
+            shuffleanswers: shuffleAnswers,
+            password,
+            reviewmode:     reviewMode,
+            notifystudents: notifyStudents,
+            questions,
+        },
+    }]);
+    const response = await responsePromise;
+
+    return response;
+}
+
+/**
  * Grades a student's free answer to an open question (SP-05).
  *
  * @param {Object} params

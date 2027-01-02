@@ -289,6 +289,17 @@ $functions = [
         'loginrequired' => true,
     ],
 
+    // Creates a native quiz from the questions reviewed by the teacher (DOC-D10, issue #737).
+    'local_nexusai_exam_create' => [
+        'classname'     => '\local_nexusai\external\exam_create',
+        'methodname'    => 'execute',
+        'description'   => 'Create a Moodle quiz from the reviewed exam questions.',
+        'type'          => 'write',
+        'ajax'          => true,
+        'capabilities'  => 'local/nexusai:manage, moodle/course:manageactivities, mod/quiz:addinstance, moodle/question:add',
+        'loginrequired' => true,
+    ],
+
     // Error review — persists questions answered wrong in a quiz (SP-10).
     'local_nexusai_quiz_errors_record' => [
         'classname'     => '\local_nexusai\external\quiz_errors_record',
@@ -475,6 +486,17 @@ $functions = [
         'classname'     => '\local_nexusai\external\calendar_alerts_list',
         'methodname'    => 'execute',
         'description'   => 'List active calendar event alerts for the current student in a course.',
+        'type'          => 'read',
+        'ajax'          => true,
+        'capabilities'  => 'local/nexusai:use',
+        'loginrequired' => true,
+    ],
+
+    // Course notices and quiz openings for the NexusAI calendar (CAL-04, CAL-08).
+    'local_nexusai_calendar_course_events' => [
+        'classname'     => '\local_nexusai\external\calendar_course_events',
+        'methodname'    => 'execute',
+        'description'   => 'List the course notices and quiz openings the current user can see.',
         'type'          => 'read',
         'ajax'          => true,
         'capabilities'  => 'local/nexusai:use',

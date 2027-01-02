@@ -35,7 +35,7 @@ use core_external\external_value;
 use local_nexusai\local\usage_store;
 
 /**
- * The user's remaining token budget per hour and per day.
+ * The user's remaining token budget per hour and per day, and the chat questions left today.
  */
 class budget_status extends external_api {
     /**
@@ -77,6 +77,13 @@ class budget_status extends external_api {
             'source' => new external_value(PARAM_ALPHA, 'backend (latest reported value) or estimate'),
             'hourly' => self::window('hour'),
             'daily' => self::window('day'),
+            'requests' => new external_single_structure([
+                'limit' => new external_value(PARAM_INT, 'Chat questions allowed per day'),
+                'used' => new external_value(PARAM_INT, 'Chat questions asked today'),
+                'remaining' => new external_value(PARAM_INT, 'Chat questions left today'),
+                'percentused' => new external_value(PARAM_INT, 'Percentage used, 0..100'),
+                'resetsinsec' => new external_value(PARAM_INT, 'Seconds until the day renews'),
+            ], 'Limit of chat questions per day'),
             'userllm' => new external_single_structure([
                 'active' => new external_value(PARAM_BOOL, 'Whether the user\'s own API key takes over at the limit'),
                 'providerlabel' => new external_value(PARAM_TEXT, 'Name of the user\'s provider, empty without a key'),
@@ -122,6 +129,16 @@ class budget_status extends external_api {
                 'questionsleft' => intdiv($w['remaining'], max(1, $pertoken)),
             ];
         }
+        // The chat stops at whichever limit comes first (DEF-12).
+        $requests = $budget['requests'];
+        $out['daily']['questionsleft'] = min($out['daily']['questionsleft'], $requests['remaining']);
+        $out['requests'] = [
+            'limit' => $requests['limit'],
+            'used' => $requests['used'],
+            'remaining' => $requests['remaining'],
+            'percentused' => $requests['percent_used'],
+            'resetsinsec' => $requests['resets_in_sec'],
+        ];
         return $out;
     }
 }

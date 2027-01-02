@@ -1,6 +1,6 @@
 # Registro de defectos (TPC-06)
 
-> Issue [#578](https://github.com/nexusai-ucc/nexusAI/issues/578) · Épica [#584](https://github.com/nexusai-ucc/nexusAI/issues/584) · Versión 1.6, 24/10/2026
+> Issue [#578](https://github.com/nexusai-ucc/nexusAI/issues/578) · Épica [#584](https://github.com/nexusai-ucc/nexusAI/issues/584) · Versión 1.7, 28/12/2026
 
 El registro de defectos de NexusAI vive en **GitHub Issues**, con el formulario **🐞 Defecto** (`.github/ISSUE_TEMPLATE/defecto.yml`) y las labels `bug`, `tipo:defecto` y `severidad:*`. Este documento es la vista consolidada para el TP: lista cada defecto con su origen, su fix, su test de regresión y las corridas de CI que lo muestran.
 
@@ -39,6 +39,8 @@ Abierto ──► En curso ──► Test de regresión en ROJO ──► Fix �
 | [DEF-08](#def-08) | El quiz con un tema sin material responde siempre en español cuando la similitud es baja (no sigue el idioma de la interfaz) | HU-031 | Backend (quiz) | Baja | **Tabla de decisión** de HU-031 (TPC-04, 19/10) | Corregido | [#632](https://github.com/nexusai-ucc/nexusAI/pull/632) · issue [#673](https://github.com/nexusai-ucc/nexusAI/issues/673) | `tests/test_quiz_router.py::test_cp_quiz_19_tema_sin_material_responde_en_el_idioma_de_la_interfaz` |
 | [DEF-09](#def-09) | Con ~40 alumnos simultáneos el chat colapsa (p95 de 60 s, 32 % de chats sin respuesta) y se pierden registros de consumo: el request retiene su conexión durante el LLM y el registro pide otra del mismo pool | HU-001 · objetivo de rendimiento | Backend (base de datos / registro de consumo) | Alta | **Prueba de stress** (TPC-09, 19/10) | Corregido | [#644](https://github.com/nexusai-ucc/nexusAI/pull/644) · issue [#674](https://github.com/nexusai-ucc/nexusAI/issues/674) | `tests/test_db_pool_contention.py` (Postgres real) · `tests/test_chat_stateless.py::test_messages_releases_the_db_connection_before_calling_the_llm`, `test_stream_releases_the_db_connection_before_streaming` |
 | [DEF-10](#def-10) | Dependencias con vulnerabilidades publicadas el 21/10: Pillow 12.3.0 (8 CVE, backend en producción) y vite 8.2.2 (`launch-editor`, solo desarrollo) | — (dependencias) | Backend + widget | Media | **Pipeline** (auditoría de dependencias) | Corregido | [#654](https://github.com/nexusai-ucc/nexusAI/pull/654) · issue [#675](https://github.com/nexusai-ucc/nexusAI/issues/675) | `pip-audit` y `npm audit` en `backend-ci` / `frontend-ci` |
+| [DEF-11](#def-11) | El chat acepta insultos dirigidos a personas, y los mensajes que bloquea la moderación quedan en la conversación y vuelven al LLM como historial | HU-001 | Backend (moderación) + plugin | Alta | Prueba manual y revisión de código (30/11) | Corregido | [#723](https://github.com/nexusai-ucc/nexusAI/pull/723) y [#724](https://github.com/nexusai-ucc/nexusAI/pull/724) · issue [#722](https://github.com/nexusai-ucc/nexusAI/issues/722) | `services/api/tests/test_moderation.py`, `test_chat_moderation.py`, `tests/moderation_test.php` |
+| [DEF-12](#def-12) | El contador de preguntas restantes ignora el tope de consultas por día, y el promedio de tokens por pregunta casi nunca se usa | HU-001 | Plugin + backend + widget | Baja | Devolución del informe (Figura 3a) y revisión de código (28/12) | Corregido | [#735](https://github.com/nexusai-ucc/nexusAI/pull/735) · issue [#734](https://github.com/nexusai-ucc/nexusAI/issues/734) | `services/api/tests/test_rate_limit.py`, `tests/local_data_test.php`, `react/src/components/BudgetBar.test.jsx` |
 
 ### DEF-01
 
@@ -193,6 +195,29 @@ El 21/10, el PR que lleva `development` a `staging` (#647) dio **rojo en las dos
 | Auditorías en el PR #647 | Backend CI [39604642181](https://github.com/nexusai-ucc/nexusAI/actions/runs/39604642181) · Frontend CI [39604642306](https://github.com/nexusai-ucc/nexusAI/actions/runs/39604642306) | 🔴 Pillow (8 CVE) y vite/`launch-editor` (3 high) |
 | Fix (PR #654) | Backend CI [39607129446](https://github.com/nexusai-ucc/nexusAI/actions/runs/39607129446) · Frontend CI [39607129306](https://github.com/nexusai-ucc/nexusAI/actions/runs/39607129306) | 🟢 Pillow 13.0.0 y vite 8.3.5; auditorías limpias |
 
+### DEF-11
+
+**Descripción.**
+- El clasificador de moderación no incluía los insultos a personas, y pedía no marcar ante la duda.
+- `moderation.py` mandaba siempre `reasoning_effort="none"`. `gpt-4o-mini` lo rechaza con un 400 y, con `MODERATION_FAIL_OPEN=true`, el mensaje pasaba sin moderar. Los tests no lo veían porque simulaban el `LLMProvider`.
+- `chat_turn` guardaba la pregunta antes de moderarla y no la borraba si se bloqueaba, así que volvía al modelo como historial.
+
+**Corrección.** El backend respeta `LLM_REASONING_EFFORT` y bloquea insultos solo en el chat (#723). El plugin borra la pregunta rechazada y muestra al docente solo la cantidad de bloqueos (#724).
+
+### DEF-12
+
+**Descripción.**
+- `budget_status` calculaba las preguntas restantes como tokens restantes sobre tokens por pregunta, sin mirar el tope de 50 consultas por día. Por eso una captura del informe mostraba 66.
+- Con las 50 consultas usadas y tokens disponibles, la barra decía que quedaban preguntas y el chat respondía 429. Con clave propia decía que se podía seguir.
+- El chat en streaming guardaba el consumo sin `requestid`, y el promedio de tokens por pregunta de cada usuario casi nunca se usaba.
+
+**Corrección.** El backend informa las consultas del día junto con el presupuesto, y el contador muestra el menor de los dos límites.
+
+| Paso | Corrida | Resultado |
+|---|---|---|
+| Tests de regresión, sin fix (`5a071eb`) | Backend CI [52301146642](https://github.com/nexusai-ucc/nexusAI/actions/runs/52301146642) · Quality Gate [52301146638](https://github.com/nexusai-ucc/nexusAI/actions/runs/52301146638) | 🔴 Fallan los tests nuevos del backend y del widget |
+| Fix (`78c53f8`) | Moodle Plugin CI [52301718122](https://github.com/nexusai-ucc/nexusAI/actions/runs/52301718122) (7 combinaciones) · Quality Gate [52301718141](https://github.com/nexusai-ucc/nexusAI/actions/runs/52301718141) | 🟢 Pasan los tests del backend, el widget y el plugin |
+
 ## Ejecución fallida que detectó un problema real
 
 **DEF-05. "Sync derived repos"** publica el plugin y el backend en sus repos derivados (`moodle-local_nexusai`, `nexusai-backend`) en cada push a `development`.
@@ -227,3 +252,4 @@ También DEF-10 (vulnerabilidades nuevas en dependencias, detectadas por las aud
 | 1.4 | 21/10/2026 | DEF-10 (vulnerabilidades nuevas en dependencias, detectadas por el pipeline) |
 | 1.5 | 21/10/2026 | Corridas verdes del fix de DEF-10 |
 | 1.6 | 24/10/2026 | Los 10 defectos también como issues (`tipo:defecto`): DEF-03 a DEF-10 en #668–#675; DEF-02 es #590. DEF-04: el fix real es #589 (#572 no funcionaba en un borrado real) |
+| 1.7 | 28/12/2026 | DEF-11 (moderación del chat) y DEF-12 (contador de preguntas restantes) |

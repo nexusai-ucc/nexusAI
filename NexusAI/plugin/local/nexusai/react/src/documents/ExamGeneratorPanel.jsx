@@ -26,16 +26,19 @@
  * The teacher picks course files + question type + difficulty + count,
  * generates a question bank with the same engine as the student's practice
  * quiz (services/api/app/quiz/router.py::generate-exam), previews it with
- * inline editing, and exports it as a .txt in GIFT format to import into
- * Moodle's question bank.
+ * inline editing, and creates the Moodle quiz from the same screen (#738,
+ * ExamCreateForm). Exporting as GIFT remains to take questions to another course.
  *
  * States: "setup" (pick files + config) → "loading" → "preview" (editable) → "error".
+ * Inside "preview": the question list, or the "create in Moodle" form.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { listDocuments, listGaps, getFaqTopics } from "./api.js";
 import { generateExam } from "../api/quiz.js";
 import { downloadGiftFile } from "./gift.js";
+import ExamCreateForm from "./ExamCreateForm.jsx";
+import { normalizeQuestion, questionErrors } from "./examQuestions.js";
 import { IconClipboardList, IconDownload, IconFileText } from "../components/icons.jsx";
 import { getFriendlyErrorMessage } from "../components/errors.js";
 
@@ -117,6 +120,15 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
     const [questions, setQuestions] = useState([]);
     const [error, setError] = useState(null);
 
+    // #738: the form stays mounted (hidden) once opened, so going back to edit
+    // the questions does not lose what the teacher already filled in.
+    const [formOpened, setFormOpened] = useState(false);
+    const [showForm, setShowForm] = useState(false);
+    const [checkQuestions, setCheckQuestions] = useState(false);
+    const createButtonRef = useRef(null);
+    const previewRef = useRef(null);
+    const returningRef = useRef(false);
+
     // DOC-D09 (#390): "include topics with detected difficulty" (Gaps/FAQ).
     const [includeFocusTopics, setIncludeFocusTopics] = useState(false);
     const [focusTopics, setFocusTopics] = useState([]); // candidatos {label, source, count}
@@ -125,7 +137,7 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
     const [selectedFocusTopics, setSelectedFocusTopics] = useState({}); // key(label+source) -> bool
 
     const L = lang === "es" ? {
-        intro:            "Elegí de qué archivos del curso querés generar preguntas de examen. El banco generado se puede editar acá mismo y exportar como .txt en formato GIFT para importarlo directamente al banco de preguntas de Moodle.",
+        intro:            "Elegí de qué archivos del curso querés generar preguntas de examen. El banco generado se puede editar acá mismo y crear el examen en Moodle sin salir de esta pantalla. También podés exportarlo como .txt en formato GIFT para llevar las preguntas a otro curso.",
         stepFiles:        "Archivos",
         stepConfigure:    "Configurar",
         chooseFiles:      (n) => `Elegí los archivos (${n} seleccionados)`,
@@ -149,13 +161,21 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
         bankGenerated:    (n) => `Banco generado (${n} preguntas)`,
         backToConfigure:  "Volver a configurar",
         exportGift:       "Exportar como GIFT (Moodle)",
+        createExam:       "Crear examen en Moodle",
+        questionLabel:    (n) => `Enunciado de la pregunta ${n}`,
+        optionLabel:      (n, o) => `Pregunta ${n}, opción ${o}`,
+        correctLabel:     (n, o) => `Pregunta ${n}: la opción ${o} es la correcta`,
+        explanationLabel: (n) => `Explicación de la pregunta ${n}`,
+        errorStatement:   "Escribí el enunciado.",
+        errorOptions:     "No puede haber opciones vacías (se necesitan al menos dos).",
+        errorCorrect:     "Marcá cuál es la respuesta correcta.",
         removeQuestion:   "Eliminar pregunta",
         explanationPlaceholder: "Explicación / respuesta modelo",
         source:           (name) => `Fuente: ${name}`,
         sourceTopic:      (topic) => `Tema con dificultad detectada: ${topic}`,
         genericError:     "No se pudo generar el examen. Intentá de nuevo.",
     } : {
-        intro:            "Choose which course files you want to generate exam questions from. You can edit the generated bank right here and export it as a .txt in GIFT format to import directly into Moodle's question bank.",
+        intro:            "Choose which course files you want to generate exam questions from. You can edit the generated bank right here and create the exam in Moodle without leaving this screen. You can also export it as a .txt in GIFT format to take the questions to another course.",
         stepFiles:        "Files",
         stepConfigure:    "Configure",
         chooseFiles:      (n) => `Choose the files (${n} selected)`,
@@ -179,6 +199,14 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
         bankGenerated:    (n) => `Bank generated (${n} questions)`,
         backToConfigure:  "Back to configuration",
         exportGift:       "Export as GIFT (Moodle)",
+        createExam:       "Create exam in Moodle",
+        questionLabel:    (n) => `Text of question ${n}`,
+        optionLabel:      (n, o) => `Question ${n}, option ${o}`,
+        correctLabel:     (n, o) => `Question ${n}: option ${o} is correct`,
+        explanationLabel: (n) => `Explanation of question ${n}`,
+        errorStatement:   "Write the question text.",
+        errorOptions:     "Options can't be empty (at least two are needed).",
+        errorCorrect:     "Mark the correct answer.",
         removeQuestion:   "Remove question",
         explanationPlaceholder: "Explanation / model answer",
         source:           (name) => `Source: ${name}`,
@@ -257,7 +285,7 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                 difficulty,
                 focusTopics: chosenFocusTopics,
             });
-            setQuestions(result.questions || []);
+            setQuestions((result.questions || []).map((q) => normalizeQuestion(q, lang)));
             setStage("preview");
         } catch (err) {
             setError(getFriendlyErrorMessage(err, L.genericError, lang));
@@ -287,13 +315,50 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
     };
 
     const handleExport = () => {
+        // GIFT has no "unmarked" answer: a true/false without one would export as False.
+        if (blockedByQuestions((q) => questionErrors(q).includes("correct"))) return;
         const filename = lang === "es"
             ? `examen-nexusai-curso-${courseId}.txt`
             : `exam-nexusai-course-${courseId}.txt`;
         downloadGiftFile(questions, filename, lang);
     };
 
+    const questionErrorText = {
+        statement: L.errorStatement,
+        options: L.errorOptions,
+        correct: L.errorCorrect,
+    };
+
+    // Shows the errors and focuses the first question that `isInvalid`.
+    const blockedByQuestions = (isInvalid) => {
+        const invalid = questions.findIndex(isInvalid);
+        if (invalid < 0) return false;
+        setCheckQuestions(true);
+        previewRef.current?.querySelectorAll(".nexusai-exam__question-text")[invalid]?.focus();
+        return true;
+    };
+
+    const openCreateForm = () => {
+        if (blockedByQuestions((q) => questionErrors(q).length > 0)) return;
+        setFormOpened(true);
+        setShowForm(true);
+    };
+
+    const closeCreateForm = () => {
+        returningRef.current = true;
+        setShowForm(false);
+    };
+
+    useEffect(() => {
+        if (showForm || !returningRef.current) return;
+        returningRef.current = false;
+        createButtonRef.current?.focus();
+    }, [showForm]);
+
     const handleReset = () => {
+        setFormOpened(false);
+        setShowForm(false);
+        setCheckQuestions(false);
         setStage("setup");
         setWizardStep("files");
         setQuestions([]);
@@ -484,8 +549,19 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                 </div>
             )}
 
-            {stage === "preview" && (
-                <div className="nexusai-exam__preview">
+            {stage === "preview" && formOpened && (
+                <ExamCreateForm
+                    courseId={courseId}
+                    lang={lang}
+                    questions={questions}
+                    hidden={!showForm}
+                    onBack={closeCreateForm}
+                    onNewExam={handleReset}
+                />
+            )}
+
+            {stage === "preview" && !showForm && (
+                <div className="nexusai-exam__preview" ref={previewRef}>
                     <div className="nexusai-exam__preview-header">
                         <h3 className="nexusai-documents__heading">
                             {L.bankGenerated(questions.length)}
@@ -496,17 +572,30 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                             </button>
                             <button
                                 type="button"
-                                className="nexusai-btn nexusai-btn--primary"
+                                className="nexusai-btn nexusai-btn--secondary"
                                 disabled={!questions.length}
                                 onClick={handleExport}
                             >
                                 <IconDownload size={15} />
                                 {L.exportGift}
                             </button>
+                            <button
+                                type="button"
+                                ref={createButtonRef}
+                                className="nexusai-btn nexusai-btn--primary"
+                                disabled={!questions.length}
+                                onClick={openCreateForm}
+                            >
+                                <IconClipboardList size={15} />
+                                {L.createExam}
+                            </button>
                         </div>
                     </div>
 
-                    {questions.map((q, i) => (
+                    {questions.map((q, i) => {
+                        const errors = checkQuestions ? questionErrors(q) : [];
+                        const errorId = errors.length ? `nexusai-exam-q${i}-error` : undefined;
+                        return (
                         <div key={i} className="nexusai-exam__question">
                             <div className="nexusai-exam__question-head">
                                 <span className="nexusai-exam__question-number">#{i + 1} · {q.question_type}</span>
@@ -525,6 +614,9 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                                 value={q.question}
                                 onChange={(e) => updateQuestion(i, "question", e.target.value)}
                                 rows={2}
+                                aria-label={L.questionLabel(i + 1)}
+                                aria-invalid={errors.length > 0}
+                                aria-describedby={errorId}
                             />
 
                             {q.question_type !== "open" && q.options?.length > 0 && (
@@ -533,14 +625,21 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                                         <label key={oi} className="nexusai-exam__option">
                                             <input
                                                 type="radio"
+                                                name={`nexusai-exam-q${i}-correct`}
+                                                aria-label={L.correctLabel(i + 1, oi + 1)}
                                                 checked={q.correct_index === oi}
                                                 onChange={() => updateQuestion(i, "correct_index", oi)}
                                             />
-                                            <input
-                                                type="text"
-                                                value={opt}
-                                                onChange={(e) => updateOption(i, oi, e.target.value)}
-                                            />
+                                            {q.question_type === "true_false" ? (
+                                                <span>{opt}</span>
+                                            ) : (
+                                                <input
+                                                    type="text"
+                                                    value={opt}
+                                                    onChange={(e) => updateOption(i, oi, e.target.value)}
+                                                    aria-label={L.optionLabel(i + 1, oi + 1)}
+                                                />
+                                            )}
                                         </label>
                                     ))}
                                 </div>
@@ -552,7 +651,14 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                                 onChange={(e) => updateQuestion(i, "explanation", e.target.value)}
                                 rows={2}
                                 placeholder={L.explanationPlaceholder}
+                                aria-label={L.explanationLabel(i + 1)}
                             />
+
+                            {errorId && (
+                                <p id={errorId} className="nexusai-exam__field-error" role="alert">
+                                    {errors.map((key) => questionErrorText[key]).join(" ")}
+                                </p>
+                            )}
 
                             {q.source_filename && (
                                 <div className="nexusai-exam__source">{L.source(q.source_filename)}</div>
@@ -563,7 +669,8 @@ export default function ExamGeneratorPanel({ courseId, lang = "es" }) {
                                 </div>
                             )}
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
         </div>
