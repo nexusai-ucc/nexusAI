@@ -34,12 +34,12 @@
  * ONLY returns "action events" — events tied to a module with an action
  * provider (an Assignment due date, a Quiz closing). A generic event
  * created directly from Moodle's native calendar (e.g. "Holiday", a one-off
- * notice with no activity attached) never shows up there.
- * It is combined with `core_calendar_get_calendar_events` (returns raw events,
- * checked against Moodle's real source code —
- * calendar/externallib.php), dropping from that second response the rows
- * that ALREADY come from the first one (they have `modulename` set) so real
- * due dates/exams are not duplicated.
+ * notice with no activity attached) never shows up there, and neither does the
+ * opening of a quiz that also has a closing date (#739). Those two come from
+ * the plugin's own `local_nexusai_calendar_course_events`, because Moodle's
+ * `core_calendar_get_calendar_events` is not available through ajax. With only
+ * an opening date the event comes through both calls, so they are
+ * deduplicated by event id.
  */
 
 const MOCK_EVENTS = [
@@ -85,40 +85,35 @@ async function getMoodleAjax() {
     }
 }
 
+// Action event names arrive HTML-escaped (Moodle's exporter), and React would
+// show the entities literally. A textarea decodes them without ever creating
+// elements, so an escaped tag stays as plain text.
+function decodeEntities(text) {
+    if (typeof text !== "string") return text;
+    const textarea = document.createElement("textarea");
+    textarea.innerHTML = text;
+    return textarea.value;
+}
+
 /**
- * Fetches the generic course events (CAL-04) — the ones
- * `get_action_events_by_course` does not return because they are not tied to
- * a module with a calendar action provider. Drops the rows with
- * `modulename` set (the other call already returns those) and normalizes the
- * rest to the same shape CalendarPanel.jsx already consumes.
+ * Fetches the course notices (CAL-04) and quiz openings (#739) that
+ * `get_action_events_by_course` may not return, in the shape CalendarPanel.jsx
+ * already consumes.
  */
-async function fetchGenericCourseEvents(ajax, courseId, timestart, timeend) {
+async function fetchCourseEvents(ajax, courseId, timestart, timeend) {
     const [responsePromise] = ajax.call([{
-        methodname: "core_calendar_get_calendar_events",
-        args: {
-            events: { courseids: [courseId] },
-            options: { userevents: false, siteevents: false, timestart, timeend, ignorehidden: true },
-        },
+        methodname: "local_nexusai_calendar_course_events",
+        args: { courseid: courseId, timestart, timeend },
     }]);
     const response = await responsePromise;
-    const wwwroot = window.M?.cfg?.wwwroot || "";
 
-    return (response?.events || [])
-        .filter((e) => !e.modulename)
-        .map((e) => ({
-            id: e.id,
-            name: e.name,
-            timestart: e.timestart,
-            timesort: e.timestart,
-            overdue: false,
-            component: "course",
-            url: `${wwwroot}/calendar/view.php?view=day&course=${courseId}&time=${e.timestart}`,
-        }));
+    return (response?.events || []).map((e) => ({ ...e, timesort: e.timestart, overdue: false }));
 }
 
 /**
  * Upcoming course events: real due dates/exams (action events) +
- * generic notices created by hand in the native calendar (CAL-04, #319).
+ * generic notices created by hand in the native calendar (CAL-04, #319) +
+ * quiz openings (#739).
  *
  * @param {number} courseId
  * @param {number} [days] Window ahead in days (default 30).
@@ -146,12 +141,19 @@ export async function getUpcomingEvents(courseId, days = 30) {
         args: { courseid: courseId, timesortfrom, timesortto, limitnum: 20 },
     }]);
 
-    const [actionResponse, genericEvents] = await Promise.all([
+    const [actionResponse, courseEvents] = await Promise.all([
         actionEventsPromise,
-        fetchGenericCourseEvents(ajax, courseId, timesortfrom, timesortto).catch(() => []),
+        // A failure here must not take down the due dates, but it must not be silent.
+        fetchCourseEvents(ajax, courseId, timesortfrom, timesortto).catch((err) => {
+            console.warn("[NexusAI/calendar] course events failed:", err);
+            return [];
+        }),
     ]);
 
-    const actionEvents = actionResponse?.events || [];
+    const actionEvents = (actionResponse?.events || []).map((e) => ({ ...e, name: decodeEntities(e.name) }));
 
-    return [...actionEvents, ...genericEvents].sort((a, b) => a.timesort - b.timesort);
+    const actionIds = new Set(actionEvents.map((e) => e.id));
+    const extraEvents = courseEvents.filter((e) => !actionIds.has(e.id));
+
+    return [...actionEvents, ...extraEvents].sort((a, b) => a.timesort - b.timesort);
 }

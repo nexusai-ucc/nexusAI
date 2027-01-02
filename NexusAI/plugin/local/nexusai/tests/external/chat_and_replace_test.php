@@ -134,7 +134,11 @@ final class chat_and_replace_test extends external_testcase {
         // Arrange.
         $data = $this->setup_course();
         $courseid = (int) $data->course->id;
-        \local_nexusai\local\calendar_store::save((int) $data->user->id, $courseid, 77, 'Parcial 2', time() + DAYSECS, 3);
+        $this->setAdminUser();
+        $eventid = (int) $this->getDataGenerator()->create_event(
+            ['courseid' => $courseid, 'eventtype' => 'course', 'name' => 'Parcial 2', 'timestart' => time() + DAYSECS]
+        )->id;
+        \local_nexusai\local\calendar_store::save((int) $data->user->id, $courseid, $eventid, 'Parcial 2', time() + DAYSECS, 3);
         $sink = $this->redirectMessages();
         $task = new \local_nexusai\task\send_calendar_alerts();
 
@@ -155,7 +159,11 @@ final class chat_and_replace_test extends external_testcase {
         // Arrange.
         $data = $this->setup_course();
         $courseid = (int) $data->course->id;
-        \local_nexusai\local\calendar_store::save((int) $data->user->id, $courseid, 78, 'Final', time() + DAYSECS, 7);
+        $this->setAdminUser();
+        $eventid = (int) $this->getDataGenerator()->create_event(
+            ['courseid' => $courseid, 'eventtype' => 'course', 'name' => 'Final', 'timestart' => time() + DAYSECS]
+        )->id;
+        \local_nexusai\local\calendar_store::save((int) $data->user->id, $courseid, $eventid, 'Final', time() + DAYSECS, 7);
         $this->disable_course($courseid);
         $sink = $this->redirectMessages();
 

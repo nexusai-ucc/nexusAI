@@ -274,15 +274,27 @@ final class local_data_test extends \advanced_testcase {
      */
     public function test_calendar_reminders_ignore_the_userid_parameter(): void {
         global $DB;
-        $this->setUser($this->student);
         $cid = (int) $this->course->id;
-        $saved = external\calendar_alert_save::execute((int) $this->teacher->id, $cid, 55, 'Parcial', time() + DAYSECS, 2);
+        $this->setAdminUser();
+        $eventid = (int) $this->getDataGenerator()->create_event(
+            ['courseid' => $cid, 'eventtype' => 'course', 'timestart' => time() + DAYSECS]
+        )->id;
+        $this->setUser($this->student);
+        $saved = external\calendar_alert_save::execute(
+            (int) $this->teacher->id,
+            $cid,
+            $eventid,
+            'Parcial',
+            time() + DAYSECS,
+            2
+        );
         $this->assertNotNull($saved['id']);
-        $this->assertSame((int) $this->student->id, (int) $DB->get_field('local_nexusai_cal_alerts', 'userid', ['eventid' => 55]));
+        $owner = $DB->get_field('local_nexusai_cal_alerts', 'userid', ['eventid' => $eventid]);
+        $this->assertSame((int) $this->student->id, (int) $owner);
         $this->assertCount(1, external\calendar_alerts_list::execute((int) $this->teacher->id, $cid)['alerts']);
         $this->assertCount(1, local\calendar_store::due(time()));
 
-        external\calendar_alert_save::execute(0, $cid, 55, 'Parcial', time() + DAYSECS, 0);
+        external\calendar_alert_save::execute(0, $cid, $eventid, 'Parcial', time() + DAYSECS, 0);
         $this->assertSame(0, $DB->count_records('local_nexusai_cal_alerts'));
     }
 

@@ -5,6 +5,22 @@ file. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- Added: students get a notification (bell and email by default, `newexam`) when an
+  exam created from NexusAI with that option becomes visible to them. A new task,
+  "Announce new exams to students", checks every 5 minutes; only students who can
+  take the quiz and pass its group and access restrictions are told, once (#739).
+  An exam nobody can see yet is checked again every 15 minutes, so one that can only be
+  seen for less than that may close before the notice goes out.
+  Known limits: there is one notice per exam, so a student who can only see it later
+  does not get it; and if the teacher adds or removes the opening date, Moodle reuses
+  the calendar event ids, so a reminder may move to the other date or be lost.
+- Fixed: the general notices of a course show again in the calendar of the widget
+  (#319), and so does the opening of a quiz that also has a closing date (#739). The
+  widget asked a core web service that is not available through AJAX; it now uses
+  `local_nexusai_calendar_course_events`.
+- Fixed: calendar reminders used the date and name saved when they were set. They now
+  use the event as it is in Moodle when they are sent; reminders of deleted events are
+  removed, and hidden or past events send nothing (#739).
 - Added: "Create exam in Moodle" in Materials > Generate exam creates the quiz from the
   same screen; the GIFT export stays as a secondary button (#738).
 - Fixed: a generated true/false question whose options came in another order could mark
